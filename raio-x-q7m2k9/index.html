@@ -225,6 +225,16 @@ body.wiz{padding-bottom:30px}
 .wnav .btn{flex:1;min-height:52px;font-size:17px}
 .tip{font-size:14px;color:var(--mute);margin:4px 0 0}
 .big2{font:700 26px Sora,sans-serif;color:var(--ok)}
+.srow{padding:12px 0;border-bottom:1px solid var(--line)}
+.sn{display:flex;gap:8px;align-items:center}
+.sn .num{flex:none;width:28px;height:28px;border-radius:9px;background:var(--blush);display:grid;place-items:center;font:600 14px Sora,sans-serif;color:var(--berry)}
+.sn input{flex:1;font-size:16px;font-weight:600;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:var(--ink);min-height:48px}
+.sf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0 36px}
+.sf label{margin:0;font-size:13px;font-weight:500;color:var(--mute)}
+.pre{display:flex;align-items:center;gap:6px;margin-top:4px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.06);padding:0 10px;min-height:46px}
+.pre i{font-style:normal;color:var(--mute);font-size:14px}
+.sf .pre input{border:0!important;background:transparent!important;box-shadow:none!important;padding:10px 0!important;min-height:0!important;margin:0!important;width:100%;font-size:16px;color:var(--ink)}
+.pre:focus-within,.sn input:focus{border-color:var(--berry)!important;box-shadow:0 0 0 3px rgba(255,79,139,.25)}
 </style>
 
 <style>
@@ -828,13 +838,13 @@ let W = null;
 function novoW(){
   W = {step:1, nome: S.config.nome === DEFAULT_CONFIG.nome ? '' : S.config.nome, prof:S.config.profissional || '', areas:{}, sv:{}, pd:{}, rd:{}, us:{}, calc:{}, cartao:'sim',
     deb:String(S.config.taxaDebito || 1.99).replace('.', ','), cre:String(S.config.taxaCredito || 4.99).replace('.', ','), n:0};
-  for (const [k, a, n, d] of SV_PRE) W.sv[k] = {nome:n, area:a, dur:String(d), preco:'', on:false};
+  for (let i = 1; i <= 3; i++) W.sv['s' + i] = {nome:'', dur:'', preco:''};
+  W.n = 3;
   for (const [k, a, n, e, t, m, u] of PD_PRE) W.pd[k] = {nome:n, area:a, emb:e, tam:t ? String(t) : '', med:m, preco:'', qtd:'1', on:false, usa:u};
 }
 function abrirWizard(){ novoW(); modo = 'wizard'; render(); scrollTo(0, 0); }
 function setW(path, val){ const ks = path.split('.'); let o = W; for (const k of ks.slice(0, -1)) o = o[k] = o[k] || {}; o[ks[ks.length - 1]] = val; }
-const wSvs = () => Object.entries(W.sv).filter(([, v]) => W.areas[v.area] || v.area === 'outro');
-const wSvOn = () => Object.entries(W.sv).filter(([, v]) => v.on && v.nome.trim() && (W.areas[v.area] || v.area === 'outro'));
+const wSvOn = () => Object.entries(W.sv).filter(([, v]) => v.nome.trim());
 const wPdOn = () => Object.entries(W.pd).filter(([, v]) => v.on && v.nome.trim() && (W.areas[v.area] || v.area === 'outro'));
 const wProd = v => ({unidade:v.emb || 'embalagem', tamanho:num(v.tam), medida:v.med, custo:num(v.preco)});
 
@@ -864,15 +874,16 @@ function renderWizard(){
       <div class="pick">${Object.entries(AREAS).map(([k, l]) => `<button data-act="wArea" data-id="${k}" aria-pressed="${!!W.areas[k]}">${l}</button>`).join('')}</div></div>` + nav();
   }
   if (st === 2) {
-    const grupos = Object.entries(AREAS).filter(([k]) => W.areas[k]).concat([['outro', 'Outros serviços']]);
-    h = top('Quais serviços você faz?', 'Marque os seus e coloque quanto você cobra hoje.') + grupos.map(([a, l]) => {
-      const itens = Object.entries(W.sv).filter(([, v]) => v.area === a);
-      if (a === 'outro' && !itens.length) return '';
-      return `<div class="wcard"><h3>${l}</h3>${itens.map(([k, v]) => `<div class="opt"><input type="checkbox" data-w="sv.${k}.on" ${v.on ? 'checked' : ''} aria-label="${esc(v.nome)}"><div>
-        ${a === 'outro' ? `<input data-w="sv.${k}.nome" value="${esc(v.nome)}" placeholder="Nome do serviço" style="width:100%;font-size:16px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:44px">` : `<b>${esc(v.nome)}</b>`}
-        ${v.on ? `<div class="f"><label>Cobra (R$)<input data-w="sv.${k}.preco" inputmode="decimal" value="${esc(v.preco)}" placeholder="Ex.: 150"></label><label>Leva (minutos)<input data-w="sv.${k}.dur" inputmode="numeric" value="${esc(v.dur)}"></label></div>` : ''}</div></div>`).join('')}</div>`;
-    }).join('') + `<button class="btn2" data-act="wAddServ" style="width:100%;justify-content:center">+ Outro serviço que não está na lista</button>
-      <p class="tip" style="margin-top:10px">Dica: use o mesmo nome que está no seu site de agendamento.</p>` + nav();
+    const usados = new Set(Object.values(W.sv).map(v => norm(v.nome)));
+    const ideias = SV_PRE.filter(([, ar, n]) => W.areas[ar] && !usados.has(norm(n))).map(([, , n, d]) => [n, d]);
+    const linhas = Object.entries(W.sv).map(([k, v], i) => `<div class="srow">
+      <div class="sn"><span class="num">${i + 1}</span><input data-w="sv.${k}.nome" value="${esc(v.nome)}" placeholder="Nome do serviço, do seu jeito" aria-label="Nome do serviço ${i + 1}"><button class="x" data-act="wTirarServ" data-id="${k}" aria-label="Tirar serviço">✕</button></div>
+      <div class="sf"><label>Você cobra<span class="pre"><i>R$</i><input data-w="sv.${k}.preco" inputmode="decimal" value="${esc(v.preco)}" placeholder="0,00"></span></label>
+      <label>Leva quanto tempo<span class="pre"><input data-w="sv.${k}.dur" inputmode="numeric" value="${esc(v.dur)}" placeholder="60"><i>min</i></span></label></div></div>`).join('');
+    h = top('Quais serviços você faz?', 'Escreva cada serviço do jeito que você chama, com o preço que você cobra hoje.') +
+      `<div class="wcard">${linhas}<button class="btn2" data-act="wAddServ" style="width:100%;justify-content:center;margin-top:12px">+ Adicionar outro serviço</button></div>
+      ${ideias.length ? `<div class="wcard"><h3 style="font-size:16px">Sem ideia de nome? Toque para adicionar</h3><p class="tip" style="margin-bottom:10px">Depois você pode mudar o nome como quiser.</p><div class="pick">${ideias.map(([n, d]) => `<button data-act="wIdeia" data-id="${esc(n)}|${d}">+ ${esc(n)}</button>`).join('')}</div></div>` : ''}
+      <p class="tip">Dica: use o mesmo nome que está no seu site de agendamento. Linhas em branco são ignoradas.</p>` + nav();
   }
   if (st === 3) {
     const grupos = Object.entries(AREAS).filter(([k]) => W.areas[k]).concat([['outro', 'Outros produtos']]);
@@ -893,12 +904,12 @@ function renderWizard(){
       return `<div class="wcard"><h3>${esc(v.nome)}</h3><p class="tip">1 ${esc(v.emb)}${num(v.tam) ? ` de ${esc(v.tam)} ${esc(v.med)}` : ''}${num(v.preco) ? ` · pagou ${brl(v.preco)}` : ''}</p>
         <div class="calc"><div class="row" style="gap:6px">1 ${esc(v.emb)} dura <input data-w="calc.${pk}.sem" inputmode="decimal" value="${esc(c.sem || '')}" placeholder="3" aria-label="Semanas"> semanas, e eu atendo <input data-w="calc.${pk}.cli" inputmode="decimal" value="${esc(c.cli || '')}" placeholder="8" aria-label="Clientes por semana"> clientes por semana com ele.</div>
           <div class="row" style="margin-top:8px"><span class="mute" data-calc="${pk}">${r ? `Rende uns <b>${r}</b> atendimentos` : ''}</span><button class="btn sm" data-act="wCalc" data-id="${pk}">Calcular</button></div></div>
-        <div style="font-size:14px;font-weight:600;margin-bottom:6px">Usa em:</div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:2px">Em quais serviços você usa?</div><p class="tip" style="margin:0 0 8px">Toque nos serviços que gastam este produto.</p>
         ${svs.map(([sk, s]) => { const on = !!(W.us[pk] || {})[sk], rv = (W.rd[pk] || {})[sk] || '';
           return `<div class="uso${on ? ' on' : ''}"><label class="ck" style="margin:0"><input type="checkbox" data-w="us.${pk}.${sk}" ${on ? 'checked' : ''}>${esc(s.nome)}</label>
             ${on ? `<div class="row" style="margin-top:8px;gap:8px"><span class="mute">rende</span><input class="n" data-w="rd.${pk}.${sk}" inputmode="decimal" value="${esc(rv)}" aria-label="Atendimentos de ${esc(s.nome)}"><span class="mute">atendimentos</span></div><div class="res" data-res="${pk}.${sk}">${num(rv) ? esc(usoTxt(wProd(v), rv)) : ''}</div>` : ''}</div>`; }).join('')}</div>`;
     }).join('') : `<div class="wcard"><p>Você não marcou nenhum produto. Tudo bem: o painel vai mostrar o lucro sem descontar material. Dá para cadastrar depois no Estoque.</p></div>`)
-      + `<p class="tip">Volume russo gasta mais cola que fio a fio? Mude o número só naquele serviço.</p>` + nav();
+      + `<p class="tip">Um serviço gasta mais produto que outro? Mude o número só nele.</p>` + nav();
   }
   if (st === 5) {
     h = top('Você aceita cartão?', 'A maquininha fica com um pedacinho de cada venda. O painel desconta isso pra você.') + `<div class="wcard">
@@ -936,13 +947,13 @@ document.addEventListener('change', wHandler);
 function wValida(){
   if (W.step === 1 && !Object.values(W.areas).some(Boolean)) { toast('Toque em pelo menos uma área que você trabalha.'); return false; }
   if (W.step === 2) {
-    const on = wSvOn(); if (!on.length) { toast('Marque pelo menos um serviço.'); return false; }
+    const on = wSvOn(); if (!on.length) { toast('Escreva pelo menos um serviço.'); return false; }
     const sem = on.filter(([, v]) => !num(v.preco)); if (sem.length) { toast(`Coloque quanto você cobra em: ${sem[0][1].nome}`); return false; }
+    const semT = on.filter(([, v]) => !num(v.dur)); if (semT.length) { toast(`Coloque quanto tempo leva: ${semT[0][1].nome}`); const i = document.querySelector(`[data-w="sv.${semT[0][0]}.dur"]`); i && i.focus(); return false; }
   }
   if (W.step === 3) {
     const semP = wPdOn().filter(([, v]) => !num(v.preco)); if (semP.length) { toast(`Coloque quanto você pagou em: ${semP[0][1].nome}`); return false; }
-    const svKeys = wSvOn().map(([k]) => k);
-    for (const [pk, v] of wPdOn()) if (!W.us[pk]) { W.us[pk] = {}; for (const sk of (v.usa || [])) if (svKeys.includes(sk)) W.us[pk][sk] = true; }
+    for (const [pk] of wPdOn()) if (!W.us[pk]) W.us[pk] = {};
   }
   return true;
 }
@@ -963,7 +974,15 @@ Object.assign(ACTIONS, {
   wProximo(){ if (!wValida()) return; if (W.step === 5) { concluirWizard(); return; } W.step++; if (W.step === 4 && !wPdOn().length) {} renderWizard(); scrollTo(0, 0); },
   wVoltar(){ W.step--; renderWizard(); scrollTo(0, 0); },
   wSair(){ if (S.servicos.length) { modo = 'app'; render(); } else { modo = 'boasvindas'; render(); } },
-  wAddServ(){ const k = 'xs' + (++W.n); W.sv[k] = {nome:'', area:'outro', dur:'60', preco:'', on:true}; renderWizard(); const i = document.querySelector(`[data-w="sv.${k}.nome"]`); i && (i.scrollIntoView({block:'center'}), i.focus()); },
+  wAddServ(){ const k = 's' + (++W.n); W.sv[k] = {nome:'', dur:'', preco:''}; renderWizard(); const i = document.querySelector(`[data-w="sv.${k}.nome"]`); i && (i.scrollIntoView({block:'center'}), i.focus()); },
+  wTirarServ(k){ delete W.sv[k]; if (!Object.keys(W.sv).length) W.sv['s' + (++W.n)] = {nome:'', dur:'', preco:''}; const y = scrollY; renderWizard(); scrollTo(0, y); },
+  wIdeia(v){
+    const [n, d] = v.split('|'); let k = Object.keys(W.sv).find(x => !W.sv[x].nome.trim());
+    if (!k) { k = 's' + (++W.n); W.sv[k] = {nome:'', dur:'', preco:''}; }
+    W.sv[k].nome = n; if (!W.sv[k].dur) W.sv[k].dur = d;
+    const y = scrollY; renderWizard(); scrollTo(0, y);
+    const i = document.querySelector(`[data-w="sv.${k}.preco"]`); i && i.focus({preventScroll:true});
+  },
   wAddProd(){ const k = 'xp' + (++W.n); W.pd[k] = {nome:'', area:'outro', emb:'unidade', tam:'', med:'ml', preco:'', qtd:'1', on:true, usa:[]}; renderWizard(); const i = document.querySelector(`[data-w="pd.${k}.nome"]`); i && (i.scrollIntoView({block:'center'}), i.focus()); },
   wCartao(v){ W.cartao = v; renderWizard(); },
   wCalc(pk){
