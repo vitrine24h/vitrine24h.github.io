@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kit Vitrine 24h — Loja de iPhone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10143a;--acc:#ff5a3c;--bg:#f6f4f0;--card:#fff;--ink:#14183a;--mute:#5a5f80;--line:#e3e0da;--ok:#1fae6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;border:0;font:800 16px Manrope,sans-serif;cursor:pointer;background:var(--acc);color:#fff;text-decoration:none}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.s{min-height:40px;padding:0 16px;font-size:14px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.opt:focus-visible,.tab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+header{background:var(--navy);color:#fff;padding:20px 16px 0}
+header .w{max-width:860px;margin:auto}
+.brand{font-weight:800;display:flex;gap:10px;align-items:center}.brand b{width:32px;height:32px;border-radius:10px;background:var(--acc);display:grid;place-items:center}
+header h1{font-size:clamp(26px,5vw,36px);margin:16px 0 6px}header p{margin:0 0 18px;color:#c9cdf0}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tab{flex:none;padding:12px 18px;border:0;border-radius:14px 14px 0 0;background:transparent;color:#c9cdf0;font:800 15px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:auto;padding:26px 16px 120px}
+.pane{display:none}.pane.on{display:block}
+.lead{color:var(--mute);margin:0 0 20px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:16px}
+.prog{height:10px;border-radius:99px;background:#e4e2ec;overflow:hidden;margin-bottom:8px}.prog i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.stp{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:18px}
+.q label{display:block;font-weight:800;font-size:18px;margin-bottom:4px}
+.q .ex{color:var(--mute);font-size:14px;margin-bottom:10px}.q .ex b{color:var(--acc)}
+input,textarea{width:100%;font:16px Manrope,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
+textarea{min-height:120px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer}
+.opt[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.nav{position:sticky;bottom:0;background:var(--bg);padding:14px 0;display:flex;gap:12px}.nav .btn{flex:1}
+pre{white-space:pre-wrap;background:#0f1230;color:#e8eaff;border-radius:16px;padding:18px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:420px;overflow:auto;margin:12px 0 0}
+.ok{background:#e6f7ec;color:#11633a;border-radius:14px;padding:12px 16px;font-weight:700;margin:12px 0;display:none}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hd h3{font-size:19px}
+.tip{background:#fff4e8;border:1px solid #ffd9b8;border-radius:16px;padding:14px 16px;font-size:15px;margin-bottom:16px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{width:24px;height:24px;min-height:0;flex:none;margin-top:2px;accent-color:var(--ok)}
+.ck b{display:block}.ck span{color:var(--mute);font-size:15px}
+.ck.done b{text-decoration:line-through;color:var(--mute)}
+h2{font-size:24px;margin:26px 0 12px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="brand"><b>V</b>Vitrine 24h</div>
+<h1>Kit Loja de iPhone</h1>
+<p>Tudo o que você precisa para criar o site da sua loja. Siga as abas na ordem.</p>
+<nav class="tabs" role="tablist">
+<a class="tab" href="#ficha" data-t="ficha" role="tab">1. Ficha da Loja</a>
+<a class="tab" href="#prompt" data-t="prompt" role="tab">2. Prompt Mestre</a>
+<a class="tab" href="#ajustes" data-t="ajustes" role="tab">3. Prompts de ajuste</a>
+<a class="tab" href="#checklist" data-t="checklist" role="tab">4. Checklist de publicação</a>
+</nav>
+</div></header>
+<main>
+
+<section class="pane" id="p-ficha">
+<div class="prog"><i id="bar"></i></div>
+<div class="stp"><span id="stepTxt"></span><span>Suas respostas ficam salvas neste aparelho</span></div>
+<div id="wiz"></div>
+<div class="nav"><button class="btn o" id="back" type="button">Voltar</button><button class="btn" id="next" type="button">Próximo</button></div>
+</section>
+
+<section class="pane" id="p-prompt">
+<p class="lead">O Prompt Mestre é o comando que cria o seu site. O jeito mais fácil é preencher a Ficha (aba 1) e tocar em "Copiar tudo", que já junta a Ficha com este prompt. Se preferir, copie aqui e cole a sua Ficha no final.</p>
+<div class="card"><div class="hd"><h3>Prompt Mestre — Loja de iPhone</h3><button class="btn s" data-copy="pm" type="button">Copiar prompt</button></div><pre id="pm"></pre></div>
+</section>
+
+<section class="pane" id="p-ajustes">
+<p class="lead">Depois que o site ficar pronto, use estes comandos na <b>mesma conversa</b> do Claude para mudar o que quiser. Copie, troque o que está entre colchetes e envie.</p>
+<div class="tip">Dica: peça uma mudança por vez. No final de cada ajuste, peça "me mande o arquivo index.html completo atualizado".</div>
+<div id="aj"></div>
+</section>
+
+<section class="pane" id="p-checklist">
+<p class="lead">Siga na ordem para colocar o site no ar de graça e fazer os clientes encontrarem você. Os itens marcados ficam salvos.</p>
+<div class="card" id="cl"></div>
+</section>
+</main>
+<footer style="max-width:860px;margin:0 auto;padding:0 16px 40px;text-align:center;color:#5a5f80;font-size:15px">Dúvidas sobre o método? <a href="https://wa.me/5519997658836?text=Ol%C3%A1!%20Sou%20aluno%20do%20Vitrine%2024h%20e%20tenho%20uma%20d%C3%BAvida." style="color:#ff5a3c;font-weight:800">Chame o suporte no WhatsApp: (19) 99765-8836</a></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+async function copy(t,okEl,pre){try{await navigator.clipboard.writeText(t);if(okEl){okEl.textContent='Copiado! Agora é só colar no Claude.';okEl.style.display='block'}return true}
+ catch(e){if(pre){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r)}if(okEl){okEl.textContent='Texto selecionado: toque e segure para copiar.';okEl.style.display='block'}return false}}
+
+const PROMPT=`Você é um web designer sênior especialista em lojas de iPhone. Crie o site completo da loja descrita na FICHA abaixo.
+
+REGRAS
+- Um único arquivo index.html com CSS e JavaScript dentro, pronto para publicar no GitHub Pages.
+- Primeiro para celular: rápido, botões grandes, menu fixo no topo.
+- Use SOMENTE as informações da Ficha. Nunca invente preço, número de vendas, nota, avaliação, endereço ou telefone. Se algo importante faltar ou parecer contraditório (ex.: prazos de garantia diferentes), me pergunte ANTES de criar.
+- Não use o logo da Apple. Deixe espaços marcados para as minhas fotos.
+- Visual premium nas cores da Ficha, com cantos arredondados, sombras suaves e animações leves ao rolar.
+- Todo botão de WhatsApp deve funcionar de verdade: link wa.me com o número da Ficha e mensagem já preenchida, adequada a cada botão. Nenhum link pode ficar "#".
+- Os preços e o estoque ficam numa lista no topo do código (JavaScript), fácil de editar sem mexer no resto.
+- Se a Ficha não tiver estoque com preço ("só consulta"), use o MODO CONSULTA: um card por modelo com o botão "Consultar preço" no WhatsApp, e o carrinho vira uma "lista de interesse" que pede os preços de uma vez.
+- Se a loja vender outros produtos (TV, videogame, eletro), crie a seção "Outros produtos" com um botão de consulta para cada um.
+- Se eu anexar um logo com a maçã da Apple, me avise e use só o nome da loja.
+
+SEÇÕES (nesta ordem)
+1. Topo fixo: logo, nome, menu com âncoras e ícone de carrinho.
+2. Abertura: frase principal, botões "Ver iPhones" e "Falar no WhatsApp", selos (garantia, procedência, parcelamento, brindes).
+3. Por que comprar aqui: contadores animados com os números da Ficha, texto sobre a loja e brindes.
+4. Avaliações: depoimentos reais e link para o Google. Se a Ficha não tiver, não crie a seção.
+5. iPhones à pronta entrega: um card por aparelho com foto, modelo, GB, cor, estado, bateria, preço à vista, parcela no cartão, botão "Quero este" (WhatsApp) e "Adicionar ao carrinho". Mostre a data do estoque. Filtro por lacrado/seminovo.
+6. [OPCIONAL] Monte sua encomenda: formulário (condição, modelo, GB, cor, usado na troca) que monta a mensagem e abre o WhatsApp.
+7. [OPCIONAL] Simule no cartão: calculadora que, a partir do valor, mostra o preço no Pix e TODAS as parcelas, de 1x até o máximo de vezes da loja (pode ser até 24x), usando a tabela de taxas da Ficha; o cliente escolhe a parcela e o botão manda pelo WhatsApp. Nos cards da vitrine, mostre também "ou Nx de R$ …" com o máximo de parcelas. Sem tabela de taxas, o simulador manda o valor e o número de parcelas para a loja calcular pelo WhatsApp.
+8. [OPCIONAL] Avalie seu usado: formulário (aparelho, GB, estado, bateria) que envia o pedido de avaliação pelo WhatsApp.
+9. [OPCIONAL] Acessórios: produtos e preços da Ficha, com botão de compra.
+10. Como funciona a troca: 3 passos.
+11. Onde estamos: endereço, horário, botão do Google Maps e Instagram.
+12. Perguntas frequentes em sanfona: garantia, pagamento, troca, envio, devolução e transferência de dados, usando as regras da Ficha.
+13. Rodapé: WhatsApp, Instagram, horário e CNPJ.
+14. Carrinho lateral: lista os itens e o total, com o botão "Finalizar pedido no WhatsApp" que envia a lista na mensagem.
+15. Botão flutuante de WhatsApp sempre visível.
+
+VERSÃO: {VERSAO}
+
+No fim, me explique em poucos passos como trocar preços, fotos e estoque.
+
+FICHA:
+{FICHA}`;
+$('pm').textContent=PROMPT.replace('{VERSAO}','[COMPLETA ou ESSENCIAL]').replace('{FICHA}','[cole aqui a Ficha preenchida]');
+
+// ===== Ficha =====
+const STEPS=[
+ {t:'A cara da sua loja',d:'Comece pelo básico: como sua loja se apresenta.',q:[
+  ['nome','Nome da loja','Drago Import'],
+  ['logo','Tem logo?','Anexe o logo no Claude junto com a Ficha. Não use a maçã da Apple.',['Sim, vou anexar a imagem no Claude','Ainda não tenho logo']],
+  ['cores','Cores da marca','Vinho e dourado, ou "pode escolher"'],
+  ['frase','Frase principal do site','Seu próximo iPhone começa aqui.']]},
+ {t:'Contato e endereço',d:'Como o cliente fala com você e onde te encontra.',q:[
+  ['whats','WhatsApp com DDD','(19) 99999-9999'],['insta','Instagram','@minhaloja'],
+  ['end','Endereço completo','Rua das Flores, 100 – Centro – Serra Negra/SP, ou "só online"'],
+  ['maps','Link do Google Maps','Cole o link da sua loja no Maps'],
+  ['hor','Horário de funcionamento','Seg a sex 9h–18h, sáb 9h–13h'],['cnpj','CNPJ (opcional)','00.000.000/0001-00']]},
+ {t:'Por que confiar em você',d:'Só escreva o que for verdade. Número inventado vira problema.',q:[
+  ['anos','Há quantos anos a loja existe?','5 anos'],['vendidos','Quantos aparelhos já vendeu?','Mais de 6 mil'],
+  ['nota','Nota e número de avaliações no Google','5,0 com 300 avaliações'],['linkav','Link das avaliações no Google','Cole o link'],
+  ['brindes','Brindes na compra','Capinha, película e carregador']]},
+ {t:'O que você vende',d:'Sua vitrine. Um aparelho por linha.',q:[
+  ['vende','O que você vende?','Toque em tudo que vale',['Lacrado','Seminovo','Encomenda','Acessórios','Outros produtos (TV, videogame, eletro)'],true],
+  ['outros','Outros produtos (se tiver)','Smart TVs, PlayStation 5, ar-condicionado'],
+  ['estoque','Aparelhos à pronta entrega','iPhone 15 – 128GB – preto – seminovo – 89% – R$ 3.299. Sem estoque fixo? Escreva "só consulta"',null,false,true],
+  ['dataest','Data desta lista de estoque','13/12/2026'],['encom','Modelos que aceita por encomenda','Do iPhone 13 ao 17 Pro Max'],
+  ['acess','Acessórios ou marca própria (nome e preço)','Capa de silicone – R$ 79',null,false,true]]},
+ {t:'Suas regras',d:'Garantia, troca, pagamento e envio. Isso evita dúvida e reclamação.',q:[
+  ['garl','Garantia do lacrado','1 ano'],['gars','Garantia do seminovo','90 dias para todos os modelos'],
+  ['troca','Aceita o usado na troca? Como funciona?','Sim: o cliente manda os dados, traz na loja e paga a diferença'],
+  ['pix','Pix tem desconto?','Sim, preço à vista no Pix'],['cartao','Cartão: até quantas vezes (até 24x) e qual a taxa de cada parcela?','Até 21x. Taxas da maquininha: 1x 4,3% · 2x 5,5% · 3x 6,4% · … · 21x 23,5%'],
+  ['envio','Faz envio? Para onde?','Sim, para todo o Brasil, com seguro'],['devol','Política de devolução','7 dias para compras online']]},
+ {t:'O que os clientes dizem',d:'Depoimentos reais deixam o site muito mais forte. Se não tiver, pode pular.',q:[
+  ['depo','Depoimentos reais (nome + texto, com permissão)','Ana: "Comprei meu 15 e chegou perfeito!"',null,false,true],
+  ['videos','Links de vídeos ou destaques do Instagram','Cole os links',null,false,true]]},
+ {t:'Pronto para gerar o site',d:'Escolha a versão e copie tudo para o Claude.',q:[['versao','Qual versão do site você quer?','',['COMPLETA','ESSENCIAL']]]}
+];
+const KEY='vitrine24h-ficha';let A=load(KEY),cur=0;
+const ficha=()=>STEPS.slice(0,6).map(s=>`— ${s.t.toUpperCase()}\n`+s.q.map(([k,l])=>`${l}: ${(A[k]||'').trim()||'(não informado)'}`).join('\n')).join('\n\n');
+const texto=()=>{const v=A.versao||'COMPLETA';return PROMPT.replace('{VERSAO}',v==='COMPLETA'?'COMPLETA (com todas as seções, inclusive as OPCIONAIS)':'ESSENCIAL (sem as seções OPCIONAIS)').replace('{FICHA}',ficha())};
+function field([k,l,ex,opts,multi,big]){
+ if(opts){const sel=multi?(A[k]||'').split(', ').filter(Boolean):[A[k]||(k==='versao'?'COMPLETA':'')];
+  return `<div class="card q"><label>${esc(l)}</label>${ex?`<div class="ex">${esc(ex)}</div>`:''}<div class="opts" data-k="${k}" data-m="${multi?1:0}">${opts.map(o=>`<button class="opt" type="button" aria-pressed="${sel.includes(o)}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`}
+ const tag=big?`<textarea id="f_${k}" data-k="${k}" placeholder="${esc(ex)}">${esc(A[k])}</textarea>`:`<input id="f_${k}" data-k="${k}" placeholder="${esc(ex)}" value="${esc(A[k])}">`;
+ return `<div class="card q"><label for="f_${k}">${esc(l)}</label><div class="ex">Exemplo: <b>${esc(ex)}</b></div>${tag}</div>`}
+function show(){const s=STEPS[cur],last=cur===STEPS.length-1;
+ $('stepTxt').textContent=`Passo ${cur+1} de ${STEPS.length}: ${s.t}`;$('bar').style.width=((cur+1)/STEPS.length*100)+'%';
+ let h=`<p class="lead">${esc(s.d)}</p>`+s.q.map(field).join('');
+ if(last){const falt=STEPS.slice(0,6).flatMap(x=>x.q).filter(([k])=>!(A[k]||'').trim()).length;
+  h+=`<p class="lead">${falt?`${falt} campo(s) ficaram em branco. Tudo bem: o Claude vai perguntar o que precisar.`:'Tudo preenchido!'}</p>
+  <div class="card"><b>Agora:</b><ol style="margin:8px 0 0;padding-left:20px"><li>Toque em <b>Copiar tudo</b> abaixo.</li><li>Abra uma conversa nova no Claude (claude.ai).</li><li>Cole, anexe o seu logo (se tiver) e envie.</li></ol></div>
+  <div class="ok" id="ok"></div><pre id="out">${esc(texto())}</pre>`}
+ $('wiz').innerHTML=h;$('back').style.visibility=cur?'visible':'hidden';$('next').textContent=last?'Copiar tudo':'Próximo'}
+$('wiz').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){A[k]=e.target.value;save(KEY,A)}});
+$('wiz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,k=box.dataset.k;
+ if(box.dataset.m==='1'){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');A[k]=[...box.querySelectorAll('[aria-pressed=true]')].map(x=>x.dataset.v).join(', ')}
+ else{box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));A[k]=b.dataset.v}
+ save(KEY,A);if(k==='versao')$('out').textContent=texto()});
+$('back').addEventListener('click',()=>{if(cur>0){cur--;show();scrollTo(0,0)}});
+$('next').addEventListener('click',()=>{if(cur<STEPS.length-1){cur++;show();scrollTo(0,0);return}copy(texto(),$('ok'),$('out'))});
+show();
+
+// ===== Ajustes =====
+const AJ=[
+ ['Atualizar preços e estoque','Atualize a lista de aparelhos do site. A lista nova é esta (um por linha: modelo – GB – cor – estado – bateria – preço à vista):\n[cole a lista nova]\nMude também a data do estoque para [data]. Não mude mais nada. Me mande o index.html completo atualizado.'],
+ ['Adicionar um aparelho','Adicione este aparelho na vitrine: [modelo – GB – cor – estado – bateria – preço]. Mantenha todo o resto igual. Me mande o index.html completo atualizado.'],
+ ['Remover um aparelho vendido','Tire da vitrine o aparelho [modelo e cor], porque já foi vendido. Mantenha todo o resto igual. Me mande o index.html completo atualizado.'],
+ ['Colocar as fotos dos aparelhos','Vou colocar as fotos numa pasta chamada "fotos" junto do site, com estes nomes: [iphone15-preto.jpg, iphone14-azul.jpg…]. Ligue cada foto ao aparelho certo na vitrine, usando o caminho fotos/NOME-DO-ARQUIVO. Me mande o index.html completo atualizado.'],
+ ['Trocar as cores','Troque as cores do site para [ex.: preto e dourado], mantendo o visual premium e o texto fácil de ler. Me mande o index.html completo atualizado.'],
+ ['Mudar a frase principal ou um texto','Troque o texto "[texto atual]" por "[texto novo]". Não mude mais nada. Me mande o index.html completo atualizado.'],
+ ['Criar uma faixa de promoção','Crie uma faixa de promoção no topo do site com o texto "[ex.: Black Friday: até 10% off no Pix até domingo]" e um botão que abre o WhatsApp com a mensagem "Quero aproveitar a promoção". Me mande o index.html completo atualizado.'],
+ ['Corrigir algo que não funciona','No celular, [descreva o problema: ex. o botão "Quero este" do iPhone 15 não abre o WhatsApp]. Encontre o erro e corrija, sem mudar o resto. Me mande o index.html completo atualizado.'],
+ ['Deixar mais rápido no celular','O site está pesado no celular. Deixe mais leve e rápido: diminua animações pesadas, otimize o código e mantenha o mesmo visual. Me mande o index.html completo atualizado.'],
+ ['Receber o arquivo final','Me mande agora o arquivo index.html completo e final, num único bloco de código, pronto para eu salvar e publicar.']
+];
+$('aj').innerHTML=AJ.map(([t,p],i)=>`<div class="card"><div class="hd"><h3>${esc(t)}</h3><button class="btn s" data-copy="aj${i}" type="button">Copiar</button></div><pre id="aj${i}">${esc(p)}</pre></div>`).join('');
+
+// ===== Checklist =====
+const CL=[
+ ['Salvar o arquivo do site','No Claude, peça o arquivo final (aba 3, último comando). Baixe ou copie o código e salve como index.html no seu computador.'],
+ ['Criar uma conta no GitHub','Entre em github.com e crie uma conta grátis. Escolha um nome de usuário curto, de preferência o nome da loja: ele vira o endereço do site.'],
+ ['Criar o repositório do site','Clique em "New repository" e dê o nome SEUUSUARIO.github.io, com o seu usuário exato. Deixe como Public e crie.'],
+ ['Enviar o site','No repositório, clique em "Add file" > "Upload files", arraste o index.html (e a pasta fotos, se tiver) e clique em "Commit changes".'],
+ ['Conferir o endereço','Em 1 a 2 minutos, o site abre em https://SEUUSUARIO.github.io. Se não abrir, vá em Settings > Pages e confira se está publicando a partir da branch main.'],
+ ['Testar tudo no celular','Abra o site no celular e toque em cada botão de WhatsApp, no carrinho e no simulador. Confira preços, endereço e horário.'],
+ ['Domínio próprio (opcional)','Quer um endereço como www.minhaloja.com.br? Registre em registro.br e, no GitHub, vá em Settings > Pages > Custom domain. A aula 7 mostra o passo a passo.'],
+ ['Colocar no Google','No seu perfil do Google Meu Negócio (Google Business Profile), adicione o link do site. Assim ele aparece quando pesquisam a sua loja.'],
+ ['Colocar na bio do Instagram','Edite o perfil do Instagram e coloque o link do site. Faça um story apresentando o site novo.'],
+ ['Colocar no WhatsApp Business','No perfil do WhatsApp Business, adicione o site. Use o link nas mensagens para mostrar o estoque.'],
+ ['Atualizar toda semana','Separe 10 minutos por semana para atualizar o estoque com o comando "Atualizar preços e estoque" e enviar o arquivo novo no GitHub.']
+];
+const CK='vitrine24h-checklist';let C=load(CK);
+function cl(){$('cl').innerHTML=CL.map(([t,d],i)=>`<label class="ck ${C[i]?'done':''}"><input type="checkbox" data-i="${i}" ${C[i]?'checked':''}><div><b>${i+1}. ${esc(t)}</b><span>${esc(d)}</span></div></label>`).join('')}
+cl();$('cl').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;C[i]=e.target.checked;save(CK,C);cl()});
+
+// ===== cópia e abas =====
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const pre=$(b.dataset.copy);const ok=await copy(pre.textContent,null,pre);b.textContent=ok?'Copiado!':'Selecionado';setTimeout(()=>b.textContent=b.dataset.copy==='pm'?'Copiar prompt':'Copiar',2000)});
+function route(){const t=(location.hash||'#ficha').slice(1);const v=['ficha','prompt','ajustes','checklist'].includes(t)?t:'ficha';
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+v));document.querySelectorAll('.tab').forEach(a=>a.setAttribute('aria-selected',a.dataset.t===v))}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

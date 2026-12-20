@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Modelo Pronto Editável — Vitrine 24h</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<style>:root{--navy:#10143a;--acc:#ff5a3c;--bg:#f6f4f0;--ink:#14183a;--mute:#5a5f80;--line:#e3dfd6}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:22px 16px}header .w,main{max-width:860px;margin:auto}
+.brand{font-weight:800;display:flex;gap:10px;align-items:center}.brand b{width:32px;height:32px;border-radius:10px;background:var(--acc);display:grid;place-items:center}
+h1{font-size:clamp(26px,5vw,36px);margin:14px 0 8px;line-height:1.1}header p{margin:0;color:#c9cdf0}
+main{padding:24px 16px 60px}.tip{background:#fff4e8;border:1px solid #ffd9b8;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}.nav a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+h2{font-size:22px;margin:34px 0 12px;scroll-margin-top:16px}h2 i{font-style:normal;color:var(--acc)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.hd{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.hd h3{margin:0;font-size:18px}
+button,.bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--acc);color:#fff;font:800 15px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.bt.gh{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre{white-space:pre-wrap;background:#0f1230;color:#e8eaff;border-radius:14px;padding:16px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:12px 0 0;max-height:380px;overflow:auto}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.form input{min-height:46px;border-radius:12px;border:1.5px solid var(--line);padding:0 12px;font:16px Manrope,sans-serif;background:#fbfaf7}
+.form .full{grid-column:1/-1}@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
+.logo-prev[hidden]{display:none}.logo-prev{display:flex;align-items:center;gap:12px}.logo-prev img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#22080d}
+#st{margin-top:12px;font-weight:700}ol{padding-left:22px}ol li{margin:8px 0}code{background:#efeae0;border-radius:6px;padding:1px 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:var(--mute);font-size:15px;padding:0 16px 40px}footer a{color:var(--acc);font-weight:800}</style></head><body>
+<header><div class="w"><div class="brand"><b>V</b>Vitrine 24h</div><h1>Modelo Pronto Editável</h1><p>O site de loja de iPhone já pronto, com vitrine, encomenda, simulador de troca, parcelamento, manutenção, comparador, acessórios com carrinho e dúvidas. Você só coloca os dados da sua loja.</p></div></header>
+<main>
+<div class="tip">Caminho mais rápido: veja o modelo, preencha o Personalizador e baixe o seu site pronto. Depois é só publicar.</div>
+<nav class="nav"><a href="#ver">1. Ver o modelo</a><a href="#pers">2. Personalizar</a><a href="#pub">3. Publicar</a><a href="#est">4. Estoque e preços</a><a href="#aj">5. Ajustes com o Claude</a></nav>
+
+<h2 id="ver"><i>1.</i> Veja o modelo funcionando</h2>
+<div class="card"><p style="margin:0 0 12px">Este é o modelo com dados de exemplo. Teste tudo: a vitrine, a encomenda, o simulador de troca e o carrinho de acessórios.</p><div class="row"><a class="bt" href="../modelo-demo/" target="_blank" rel="noopener">Abrir o modelo</a><a class="bt gh" href="modelo-pronto-editavel.zip" download>Baixar o modelo em branco (.zip)</a></div></div>
+
+<h2 id="pers"><i>2.</i> Personalize em 2 minutos</h2>
+<div class="card"><p style="margin:0 0 14px">Preencha os dados da sua loja. O Personalizador troca o nome, o WhatsApp, o endereço, o Instagram, os números da loja e a logo em todas as páginas, e baixa o site pronto num arquivo .zip.</p>
+<form id="pf" class="form"><label><span>Nome da loja *</span><input id="f_nome" placeholder="Ex.: Fênix Cell" required></label><label><span>WhatsApp com DDD *</span><input id="f_wa" placeholder="Ex.: (11) 98765-4321" required></label><label><span>Instagram</span><input id="f_insta" placeholder="Ex.: @fenixcell"></label><label><span>Rua e número *</span><input id="f_end" placeholder="Ex.: Av. Brasil, 500" required></label><label><span>Bairro</span><input id="f_bairro" placeholder="Ex.: Centro"></label><label><span>Cidade *</span><input id="f_cid" placeholder="Ex.: Campinas" required></label><label><span>Estado (sigla) *</span><input id="f_uf" placeholder="Ex.: SP" required></label><label><span>CNPJ (opcional)</span><input id="f_cnpj" placeholder="Ex.: 12.345.678/0001-90"></label><label><span>Anos de loja</span><input id="f_anos" placeholder="Ex.: 3"></label><label><span>iPhones vendidos</span><input id="f_vend" placeholder="Ex.: 2 mil"></label><label><span>Número de avaliações no Google</span><input id="f_aval" placeholder="Ex.: 120"></label><label><span>Horário de segunda a sexta</span><input id="f_hs" placeholder="Ex.: 9h às 18h"></label><label><span>Horário de sábado</span><input id="f_hsab" placeholder="Ex.: 9h às 13h"></label>
+<label class="full"><span>Logo da loja (PNG ou JPG, de preferência com fundo transparente)</span><input id="f_logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+<div class="full logo-prev" id="lp" hidden><img id="lpi" alt="Prévia da logo"><span>Logo carregada.</span></div>
+<div class="full"><button type="submit" id="go">Baixar meu site pronto (.zip)</button><div id="st" role="status"></div></div>
+</form></div>
+
+<h2 id="pub"><i>3.</i> Publique de graça no GitHub Pages</h2>
+<div class="card"><ol>
+<li>Descompacte o .zip no computador. Vai aparecer a pasta <code>meu-site</code> (ou <code>modelo-pronto-editavel</code>, se você baixou o modelo em branco).</li>
+<li>Crie uma conta grátis em <b>github.com</b> (Sign up).</li>
+<li>Clique em <b>New repository</b> e dê o nome <code>seuusuario.github.io</code> (troque "seuusuario" pelo seu usuário do GitHub). Deixe <b>Public</b> e clique em <b>Create repository</b>.</li>
+<li>Clique em <b>uploading an existing file</b> e arraste <b>tudo o que está dentro</b> da pasta (o <code>index.html</code>, a pasta <code>img</code> e os outros arquivos). Clique em <b>Commit changes</b>.</li>
+<li>Vá em <b>Settings → Pages</b>, em "Branch" escolha <b>main</b> e salve.</li>
+<li>Em 1 a 2 minutos o site está no ar em <code>https://seuusuario.github.io</code>. Coloque esse link na bio do Instagram e no Google Meu Negócio.</li>
+</ol><p style="margin:8px 0 0;color:var(--mute)">Para atualizar depois: no repositório, clique no arquivo, no lápis, faça a mudança e clique em Commit changes. Ou envie o arquivo novo por cima.</p></div>
+
+<h2 id="est"><i>4.</i> Estoque e preços</h2>
+<div class="card"><p style="margin-top:0">No <code>index.html</code>, procure <code>const ST=[</code>. Cada linha é um iPhone à pronta entrega:</p>
+<pre>['iPhone 16','Branco','128 GB',90,4090],
+['iPhone 18 Pro','Preto','256 GB',null,8890,'Lacrado'],</pre>
+<p>Modelo, cor, armazenamento, saúde da bateria (use <code>null</code> para lacrado), preço e, se for lacrado, <code>'Lacrado'</code> no fim. Para vender, apague a linha. Para entrar aparelho, copie uma linha e troque os dados.</p>
+<p style="margin-bottom:0">Os preços de encomenda ficam em <code>const EP=</code>, os valores da troca em <code>const TV=[</code> e os acessórios em <code>const P=[</code>. Se preferir, use os comandos do Claude logo abaixo.</p></div>
+
+<h2 id="aj"><i>5.</i> Ajustes com o Claude</h2>
+<div class="tip">Anexe o seu <code>index.html</code> numa conversa nova do Claude e cole o comando. O arquivo é grande, então os comandos pedem só os trechos que mudam, prontos para colar.</div>
+<div class="card"><div class="hd"><h3>Trocar as cores do site</h3><button type="button" data-c="q0">Copiar</button></div><pre id="q0">Anexei o index.html do meu site. Quero trocar as cores para combinar com a minha logo: cor principal [ex.: azul #1e5eff], cor de destaque [ex.: dourado] e fundo [escuro ou claro]. As cores ficam no :root do primeiro &lt;style&gt; e em alguns degradês. Me devolva SÓ os trechos que mudam, cada um com o texto exato que eu devo procurar no arquivo e o texto novo para colar no lugar.</pre></div><div class="card"><div class="hd"><h3>Atualizar o estoque à pronta entrega</h3><button type="button" data-c="q1">Copiar</button></div><pre id="q1">Anexei o index.html do meu site. Atualize a lista const ST=[ ... ] (iPhones à pronta entrega) com o meu estoque abaixo. Cada linha é [&#x27;Modelo&#x27;,&#x27;Cor&#x27;,&#x27;Armazenamento&#x27;,saúde da bateria ou null,preço,&#x27;Lacrado&#x27; se for lacrado]. Me devolva a lista completa nova, do const ST=[ até o ];, para eu colar no lugar da antiga.
+MEU ESTOQUE:
+[modelo – cor – GB – bateria – preço]</pre></div><div class="card"><div class="hd"><h3>Atualizar os acessórios</h3><button type="button" data-c="q2">Copiar</button></div><pre id="q2">Anexei o index.html do meu site. Atualize a lista const P=[ ... ] (acessórios) com os meus produtos abaixo, no mesmo formato (n = nome, c = categoria, p = preço, d = descrição, m = modelos compatíveis). Me devolva a lista completa nova, do const P=[ até o ];, para eu colar no lugar da antiga.
+MEUS ACESSÓRIOS:
+[nome – categoria – preço – modelos]</pre></div><div class="card"><div class="hd"><h3>Mudar um texto ou uma seção</h3><button type="button" data-c="q3">Copiar</button></div><pre id="q3">Anexei o index.html do meu site. Quero mudar o seguinte: [descreva, ex.: tirar a seção de manutenção, trocar o texto da garantia, mudar o frete grátis de SP para MG]. Me devolva SÓ os trechos que mudam, cada um com o texto exato que eu devo procurar no arquivo e o texto novo para colar no lugar.</pre></div><div class="card"><div class="hd"><h3>Trocar as avaliações</h3><button type="button" data-c="q4">Copiar</button></div><pre id="q4">Anexei o index.html do meu site. Troque a lista const RV=[ ... ] pelas avaliações reais dos meus clientes abaixo, no formato [&quot;Nome&quot;, &quot;Texto&quot;]. Me devolva a lista completa nova, do const RV=[ até o ];.
+AVALIAÇÕES:
+[nome – texto]</pre></div>
+</main>
+<footer>Dúvida? Fale com o suporte: <a href="https://wa.me/5519997658836" target="_blank" rel="noopener">(19) 99765-8836</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent).then(()=>{const t=b.textContent;b.textContent='Copiado!';setTimeout(()=>b.textContent=t,1500)})});
+const $=id=>document.getElementById(id),v=k=>($('f_'+k).value||'').trim();
+let logo=null;
+$('f_logo').onchange=()=>{const f=$('f_logo').files[0];if(!f)return;logo=f;$('lpi').src=URL.createObjectURL(f);$('lp').hidden=false};
+const rep=(s,a,b)=>s.split(a).join(b);
+function personalizar(s,o){
+  const R=[
+   ['<meta name="robots" content="noindex, nofollow">\n',''],
+   ['Rua Exemplo, 123, Centro',o.endB],['Rua Exemplo, 123 · Centro',o.endP],
+   ['Sua%20Loja%20Rua%20Exemplo%20123',encodeURIComponent(o.nome+' '+o.end+' '+o.cid)],['query=Sua%20Loja','query='+encodeURIComponent(o.nome+' '+o.cid)],
+   ['Rua Exemplo, 123',o.end],['Sua Cidade - SP',o.cid+' - '+o.uf],['"addressRegion":"SP"','"addressRegion":"'+o.uf+'"'],['Sua Cidade',o.cid],
+   ['5511999999999',o.wa],['+55-11-99999-9999','+55-'+o.ddd+'-'+o.num],['(11) 99999-9999',o.waF],
+   ['sualoja',o.insta],['00.000.000/0001-00',o.cnpj],
+   ['SUA<br>LOJA',o.nome2],['SUA LOJA',o.nome.toUpperCase()],['Sua Loja',o.nome],
+   ['+5 anos','+'+o.anos+' anos'],['há mais de 5 anos','há mais de '+o.anos+' anos'],['+6 mil','+'+o.vend],['Mais de 6 mil','Mais de '+o.vend],['Mais de 300 avaliações','Mais de '+o.aval+' avaliações'],
+   ['9h às 18h',o.hs],['9h às 16h',o.hsab]];
+  if(o.logo){R.push(['img/logo.svg',o.logo],['img/logo-mini.svg',o.logo],['img/icon.svg',o.logo])}
+  s=s.replace(/<!-- MODELO PRONTO[\s\S]*?-->\n/,'');
+  for(const [a,b] of R) if(b!==undefined&&b!==null) s=rep(s,a,b);
+  return s}
+$('pf').onsubmit=async e=>{e.preventDefault();const st=$('st');
+  const d=v('wa').replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');
+  if(d.length<10){st.textContent='Confira o WhatsApp: coloque o DDD e o número.';return}
+  const nome=v('nome'),w=nome.split(/\s+/),h=Math.ceil(w.length/2);
+  const o={nome,nome2:w.length>1?(w.slice(0,h).join(' ')+'<br>'+w.slice(h).join(' ')).toUpperCase():nome.toUpperCase(),
+    wa:'55'+d,ddd:d.slice(0,2),num:d.slice(2,-4)+'-'+d.slice(-4),waF:'('+d.slice(0,2)+') '+d.slice(2,-4)+'-'+d.slice(-4),
+    end:v('end'),cid:v('cid'),uf:v('uf').toUpperCase()||'SP',insta:v('insta').replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/\/.*$/,'')||'sualoja',
+    cnpj:v('cnpj')||'00.000.000/0001-00',anos:v('anos')||'5',vend:v('vend')||'6 mil',aval:v('aval')||'300',hs:v('hs')||'9h às 18h',hsab:v('hsab')||'9h às 16h'};
+  const b=v('bairro');o.endB=b?o.end+', '+b:o.end;o.endP=b?o.end+' · '+b:o.end;
+  if(logo){const ext=(logo.name.split('.').pop()||'png').toLowerCase();o.logo='img/sua-logo.'+ext}
+  $('go').disabled=true;st.textContent='Montando o seu site...';
+  try{const lista=await (await fetch('arquivos.json')).json();const zip=new JSZip(),pasta=zip.folder('meu-site');let n=0;
+    for(const f of lista){const r=await fetch('../modelo-demo/'+f);if(!r.ok)throw new Error(f);
+      if(f.endsWith('.html'))pasta.file(f,personalizar(await r.text(),o));else pasta.file(f,await r.blob());
+      st.textContent='Montando o seu site... '+Math.round(++n/lista.length*100)+'%'}
+    if(logo)pasta.file(o.logo,logo);
+    const out=await zip.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(out);a.download='meu-site.zip';document.body.appendChild(a);a.click();a.remove();
+    st.textContent='Pronto! O arquivo meu-site.zip foi baixado. Agora siga o passo 3 para publicar.'}
+  catch(err){st.textContent='Não consegui montar agora. Confira a internet e tente de novo.'}
+  $('go').disabled=false};
+</script></body></html>
