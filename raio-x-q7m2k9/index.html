@@ -233,6 +233,7 @@ body.wiz{padding-bottom:30px}
 .sf label{margin:0;font-size:13px;font-weight:500;color:var(--mute)}
 .pre{display:flex;align-items:center;gap:6px;margin-top:4px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.06);padding:0 10px;min-height:46px}
 .pre i{font-style:normal;color:var(--mute);font-size:14px}
+.sf .pre select{border:0!important;background:transparent!important;box-shadow:none!important;padding:10px 0!important;min-height:0!important;margin:0!important;width:100%;font-size:16px;color:var(--ink)}
 .sf .pre input{border:0!important;background:transparent!important;box-shadow:none!important;padding:10px 0!important;min-height:0!important;margin:0!important;width:100%;font-size:16px;color:var(--ink)}
 .pre:focus-within,.sn input:focus{border-color:var(--berry)!important;box-shadow:0 0 0 3px rgba(255,79,139,.25)}
 </style>
@@ -277,6 +278,10 @@ const num = v => { let t = String(v ?? '').trim().replace(/[^\d.,-]/g, ''); if (
 const brl = n => (Number(n) || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const qtdFmt = n => (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('pt-BR');
 const pad = n => String(n).padStart(2, '0');
+const fmtDur = m => { m = Math.round(Number(m) || 0); if (!m) return ''; const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h}h${pad(r)}` : `${h}h`) : `${r} min`; };
+const DURS = [15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 210, 240, 270, 300, 360, 420, 480];
+const durOpts = v => { v = Math.round(Number(v) || 0); const l = DURS.includes(v) || !v ? DURS : [...DURS, v].sort((a, b) => a - b);
+  return `<option value="" ${v ? '' : 'selected'} disabled>Escolha</option>` + l.map(m => `<option value="${m}" ${m === v ? 'selected' : ''}>${fmtDur(m)}</option>`).join(''); };
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parseYmd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate()+n); return ymd(d); };
@@ -407,7 +412,7 @@ atendimentos(){
     const acts = a.status === 'agendado'
       ? `<button class="btn sm" data-act="concluir" data-id="${esc(a.id)}">Concluir e receber</button><button class="btn2 sm" data-act="editar" data-id="${esc(a.id)}">Editar</button><button class="btn2 sm" data-act="cancelar" data-id="${esc(a.id)}">Cancelar</button>${lembrete ? `<a class="btn2 sm" href="${esc(lembrete)}" target="_blank" rel="noopener">Lembrar no WhatsApp</a>` : ''}`
       : `<button class="btn2 sm" data-act="${a.status === 'concluido' ? 'desfazer' : 'reativar'}" data-id="${esc(a.id)}">${a.status === 'concluido' ? 'Desfazer pagamento' : 'Reativar'}</button><button class="btn2 sm" data-act="apagarAt" data-id="${esc(a.id)}">Apagar</button>`;
-    return `<article class="appt ${a.status}"><div class="h">${esc(a.hora)}<small>${esc(a.duracao)} min</small></div><div>
+    return `<article class="appt ${a.status}"><div class="h">${esc(a.hora)}<small>${esc(fmtDur(a.duracao))}</small></div><div>
       <div class="row sp"><h3>${esc(a.cliente)}</h3><span>${st}${on}</span></div>
       <div class="mute">${esc(a.servico)}${a.telefone ? ' · ' + esc(a.telefone) : ''}</div>
       <div class="money"><b>${brl(a.valor)}</b> <span class="mute">· material ${brl(custoAt(a))}${num(a.taxa) ? ' · taxa ' + brl(a.taxa) : ''} · sobra <b style="color:var(--ok)">${brl(sobraAt(a))}</b></span></div>
@@ -479,7 +484,7 @@ servicos(){
   const rows = S.servicos.slice().sort((a, b) => a.nome.localeCompare(b.nome)).map(s => {
     const c = custoServico(s), sobra = num(s.preco) - c, h = sobra / ((num(s.duracao) || 60) / 60);
     const mats = (s.materiais || []).filter(m => num(m.rende) > 0).map(m => { const p = prodById(m.produtoId); return p ? `${p.nome} (${brl(num(p.custo) / num(m.rende))})` : ''; }).filter(Boolean);
-    return `<div class="it"><div class="grow"><b>${esc(s.nome)}</b> <span class="mute">· ${esc(s.duracao)} min</span>
+    return `<div class="it"><div class="grow"><b>${esc(s.nome)}</b> <span class="mute">· ${esc(fmtDur(s.duracao))}</span>
       <div class="mute">material ${brl(c)} · sobra <b style="color:var(--ok)">${brl(sobra)}</b> · ${brl(h)}/hora</div>
       ${mats.length ? `<div class="mute" style="font-size:13px">Usa: ${esc(mats.join(' · '))}</div>` : ''}</div>
       <b>${brl(s.preco)}</b><button class="x" data-act="editServ" data-id="${esc(s.id)}" aria-label="Editar">✎</button><button class="x" data-act="apagarServ" data-id="${esc(s.id)}" aria-label="Apagar">✕</button></div>`;
@@ -556,7 +561,7 @@ function formServico(s){
   const ms = (s.materiais || []).filter(m => num(m.rende) > 0 && prodById(m.produtoId));
   openModal(novo ? 'Novo serviço' : 'Editar serviço', `
     <label>Nome do serviço (igual ao do site)<input name="nome" value="${esc(s.nome)}" required placeholder="Ex.: Volume russo"></label>
-    <div class="grid2"><label>Quanto você cobra (R$)<input name="preco" inputmode="decimal" value="${esc(s.preco)}" required></label><label>Quanto tempo leva (min)<input type="number" name="duracao" min="5" step="5" value="${esc(s.duracao)}"></label></div>
+    <div class="grid2"><label>Quanto você cobra (R$)<input name="preco" inputmode="decimal" value="${esc(s.preco)}" required></label><label>Quanto tempo leva<select name="duracao">${durOpts(s.duracao)}</select></label></div>
     <div style="font-size:14px;font-weight:600;margin-bottom:6px">Material gasto em cada atendimento</div>
     ${ms.length ? `<div class="preview" style="margin:0 0 10px">${ms.map(m => { const p = prodById(m.produtoId); return `${esc(p.nome)}: ${brl(num(p.custo) / num(m.rende))}`; }).join('<br>')}</div><p class="mute" style="margin-top:0">Para mudar, vá em Estoque e toque no produto.</p>`
       : `<p class="mute" style="margin-top:0">Nenhum produto ligado ainda. Ligue pelo Estoque (mais certinho) ou coloque um valor aproximado:</p><label>Gasto aproximado de material (R$)<input name="custoManual" inputmode="decimal" value="${esc(s.custoManual)}"></label>`}
@@ -879,7 +884,7 @@ function renderWizard(){
     const linhas = Object.entries(W.sv).map(([k, v], i) => `<div class="srow">
       <div class="sn"><span class="num">${i + 1}</span><input data-w="sv.${k}.nome" value="${esc(v.nome)}" placeholder="Nome do serviço, do seu jeito" aria-label="Nome do serviço ${i + 1}"><button class="x" data-act="wTirarServ" data-id="${k}" aria-label="Tirar serviço">✕</button></div>
       <div class="sf"><label>Você cobra<span class="pre"><i>R$</i><input data-w="sv.${k}.preco" inputmode="decimal" value="${esc(v.preco)}" placeholder="0,00"></span></label>
-      <label>Leva quanto tempo<span class="pre"><input data-w="sv.${k}.dur" inputmode="numeric" value="${esc(v.dur)}" placeholder="60"><i>min</i></span></label></div></div>`).join('');
+      <label>Leva quanto tempo<span class="pre"><select data-w="sv.${k}.dur" aria-label="Tempo do serviço ${i + 1}">${durOpts(v.dur)}</select></span></label></div></div>`).join('');
     h = top('Quais serviços você faz?', 'Escreva cada serviço do jeito que você chama, com o preço que você cobra hoje.') +
       `<div class="wcard">${linhas}<button class="btn2" data-act="wAddServ" style="width:100%;justify-content:center;margin-top:12px">+ Adicionar outro serviço</button></div>
       ${ideias.length ? `<div class="wcard"><h3 style="font-size:16px">Sem ideia de nome? Toque para adicionar</h3><p class="tip" style="margin-bottom:10px">Depois você pode mudar o nome como quiser.</p><div class="pick">${ideias.map(([n, d]) => `<button data-act="wIdeia" data-id="${esc(n)}|${d}">+ ${esc(n)}</button>`).join('')}</div></div>` : ''}
