@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="theme-color" content="#0d0911">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Raio-X do Lucro">
+<title>Raio-X do Lucro</title>
+<meta name="claude:search" content="Raio-X do Lucro, painel financeiro para profissionais da beleza: mostra o lucro do mês, quanto sobra em cada atendimento e por hora, controla o estoque de produtos com baixa automática a cada atendimento e monta a lista do que precisa comprar. Puxa os agendamentos da planilha do site de agendamento. Visual rosa escuro, pensado para celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0d0911;--card:rgba(255,255,255,.045);--solid:#1a1220;--ink:#f7eef6;--mute:#b5a2b8;--berry:#ff4f8b;--berry2:#ff8a5c;--berryInk:#fff;--blush:rgba(255,79,139,.13);--line:rgba(255,255,255,.09);--ok:#3fe7ad;--bad:#ff6b7d;--gold:#ffc069;--grad:linear-gradient(135deg,#ff4f8b 0%,#ff7a6b 60%,#ffa45c 100%);--glow:0 10px 30px rgba(255,79,139,.35)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.scroll,pre{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* ===== visual futurista ===== */
+body{background:radial-gradient(900px 500px at 0% -10%,rgba(255,79,139,.28),transparent 60%),radial-gradient(700px 420px at 110% 5%,rgba(255,138,92,.18),transparent 60%),radial-gradient(600px 600px at 50% 120%,rgba(255,79,139,.12),transparent 60%),var(--bg);background-attachment:fixed;letter-spacing:.005em}
+h1,h2,h3{letter-spacing:-.02em}
+header{background:transparent!important;padding:22px 16px 6px!important}
+header h1{font-size:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header small{color:var(--mute);opacity:1!important}
+.ghost{border-color:rgba(255,255,255,.18)!important;background:rgba(255,255,255,.05)!important;backdrop-filter:blur(10px)}
+.card,.wcard,.appt,.kpis div,.day,.uso,.svc{background:var(--card)!important;border:1px solid var(--line)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 30px rgba(0,0,0,.25)}
+.card,.wcard{border-radius:22px!important}
+.appt{border-radius:20px!important;position:relative;overflow:hidden}
+.appt::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--grad)}
+.appt.concluido::before{background:var(--ok)}
+.appt.cancelado::before{background:var(--mute)}
+.btn{background:var(--grad)!important;color:#fff!important;box-shadow:var(--glow);border-radius:14px!important;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(255,79,139,.45)}
+.btn2,.icon{background:rgba(255,255,255,.07)!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:14px!important}
+.fab{border-radius:999px!important;padding:15px 24px!important;bottom:96px!important}
+.day[aria-pressed=true]{background:var(--grad)!important;border-color:transparent!important;box-shadow:var(--glow)}
+.totals div{background:rgba(255,255,255,.05)!important;border:1px solid var(--line);border-radius:16px!important}
+.totals b,.kpis b{font-size:20px}
+.hero,.wtop{background:var(--grad)!important;position:relative;overflow:hidden;box-shadow:var(--glow)}
+.hero::after,.wtop::after{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);pointer-events:none}
+.hero{border-radius:26px!important}
+.hero .big{font-size:48px;text-shadow:0 4px 24px rgba(0,0,0,.18)}
+.wtop{border-radius:0 0 28px 28px}
+.compo{background:rgba(0,0,0,.18)!important}
+.chip{background:rgba(255,255,255,.08)!important}
+.chip.ok{background:rgba(63,231,173,.14)!important}
+.chip.bad{background:rgba(255,107,125,.14)!important}
+.chip.on{background:var(--grad)!important;color:#fff!important}
+.bars .t,.lvl{background:rgba(255,255,255,.07)!important}
+.bars .t span{background:var(--grad)!important;box-shadow:0 0 12px rgba(255,79,139,.6)}
+.lvl span{box-shadow:0 0 10px currentColor}
+.banner{background:rgba(255,79,139,.1)!important;border:1px solid rgba(255,79,139,.25);border-radius:16px!important}
+.banner.warn{background:rgba(255,192,105,.1)!important;border-color:rgba(255,192,105,.3)}
+.preview,.calc{background:rgba(255,255,255,.05)!important;border:1px solid var(--line)}
+label input,label select,label textarea,.addline input,.calc input,.uso input.n,.opt .f input,.opt .f select{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--berry)!important;box-shadow:0 0 0 3px rgba(255,79,139,.25)}
+option{background:var(--solid);color:var(--ink)}
+input::placeholder{color:rgba(255,255,255,.35)}
+nav#tabs{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;max-width:620px;margin:auto;border-radius:24px;background:rgba(26,18,32,.72)!important;border:1px solid var(--line)!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 12px 40px rgba(0,0,0,.5);padding-bottom:0!important}
+nav#tabs button[aria-current=page]{color:#fff!important}
+nav#tabs button[aria-current=page] svg{color:var(--berry);filter:drop-shadow(0 0 8px rgba(255,79,139,.8))}
+body{padding-bottom:110px}
+#modal{background:rgba(5,2,8,.7)!important;backdrop-filter:blur(6px)}
+#modal form{background:linear-gradient(180deg,#22172a,#160f1b)!important;border:1px solid var(--line)}
+.pays label:has(input:checked),.pick button[aria-pressed=true]{background:var(--grad)!important;border-color:transparent!important;color:#fff!important;box-shadow:var(--glow)}
+.pick button{background:rgba(255,255,255,.05)!important;border-color:var(--line)!important}
+.uso.on{border-color:rgba(255,79,139,.6)!important;box-shadow:0 0 0 1px rgba(255,79,139,.25),0 8px 30px rgba(255,79,139,.12)}
+.rend .v,.big2{color:var(--ok);text-shadow:0 0 18px rgba(63,231,173,.35)}
+.prog i.on{box-shadow:0 0 10px rgba(255,255,255,.8)}
+.wnav{background:linear-gradient(180deg,transparent,var(--bg) 30%)!important}
+.x{color:var(--mute)}
+#toast{background:#fff!important;color:#1a1220!important;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--berry);color:var(--berryInk);padding:18px 16px 20px}
+header .in{max-width:760px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:30px}
+header small{display:block;opacity:.85;font-size:14px;margin-top:4px}
+.ghost{background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;color:inherit}
+main{max-width:760px;margin:auto;padding:16px}
+nav#tabs{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav#tabs button{flex:1;max-width:152px;background:none;border:0;padding:10px 2px 12px;min-height:60px;font-size:12.5px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+nav#tabs button svg{width:22px;height:22px}
+nav#tabs button[aria-current=page]{color:var(--berry)}
+nav#tabs .dot{position:absolute;top:6px;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;line-height:18px;padding:0 5px}
+</style>
+<header>
+  <div class="in">
+    <div><h1 id="hNome">Raio-X do Lucro</h1><small id="hSub">Quanto você ganha de verdade</small></div>
+    <button class="ghost" id="hSync" data-act="importar" hidden>Puxar agendamentos do site</button>
+  </div>
+</header>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.mute{color:var(--mute);font-size:14px}
+.btn{background:var(--berry);color:var(--berryInk);border:0;border-radius:12px;padding:11px 18px;min-height:44px;font-weight:600}
+.btn2{background:var(--blush);color:var(--ink);border:0;border-radius:12px;padding:10px 14px;min-height:44px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.btn2.sm,.btn.sm{min-height:38px;padding:7px 12px;font-size:14px}
+.icon{background:var(--blush);border:0;border-radius:12px;width:44px;height:44px;font-size:20px;font-weight:700}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--blush)}
+.chip.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.chip.on{background:var(--berry);color:var(--berryInk)}
+.sec{font-size:20px;margin:26px 0 12px}
+.sub{margin:6px 0 14px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+label input,label select,label textarea{display:block;width:100%;margin-top:5px;font-size:16px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:46px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.banner{background:var(--blush);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14.5px}
+.banner.warn{background:color-mix(in srgb,var(--gold) 18%,var(--card))}
+.fab{position:fixed;right:max(16px,calc(50% - 364px));bottom:84px;z-index:6;box-shadow:0 8px 24px color-mix(in srgb,var(--berry) 35%,transparent);border-radius:999px;padding:14px 22px}
+.empty{text-align:center;padding:26px 12px;color:var(--mute)}
+.list .it{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+.list .it:last-child{border-bottom:0}
+.grow{flex:1}
+.x{background:none;border:0;color:var(--mute);width:40px;height:40px;border-radius:10px;font-size:18px;flex:none}
+</style>
+<main id="view" aria-live="polite"><p class="empty">Carregando…</p></main>
+
+<nav id="tabs" aria-label="Seções">
+  <button data-act="tab" data-id="atendimentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Atendimentos</button>
+  <button data-act="tab" data-id="financeiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Financeiro</button>
+  <button data-act="tab" data-id="estoque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Estoque</button>
+  <button data-act="tab" data-id="servicos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Serviços</button>
+  <button data-act="tab" data-id="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Ajustes</button>
+</nav>
+
+<style>
+.week{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr)) 44px;gap:6px;align-items:center;margin-bottom:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 2px;text-align:center;min-height:62px;font-size:12px;color:var(--mute)}
+.day b{display:block;font:600 19px Sora,sans-serif;color:var(--ink)}
+.day i{display:block;height:6px;width:6px;border-radius:50%;margin:3px auto 0;background:transparent}
+.day.has i{background:var(--berry)}
+.day[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:var(--berryInk)}
+.day[aria-pressed=true] b{color:var(--berryInk)}
+.day[aria-pressed=true] i{background:var(--berryInk)}
+.dayhead h2{font-size:26px}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.totals div{background:var(--blush);border-radius:14px;padding:10px 12px}
+.totals span{display:block;font-size:12.5px;color:var(--mute)}
+.totals b{font:600 19px Sora,sans-serif}
+.appt{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.appt .h{font:700 19px Sora,sans-serif;color:var(--berry)}
+.appt .h small{display:block;font:500 12px Inter,sans-serif;color:var(--mute)}
+.appt h3{font-size:18px}
+.appt .money{font-size:14px;margin:4px 0 8px}
+.appt.cancelado{opacity:.55}
+.appt.cancelado h3{text-decoration:line-through}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+</style>
+
+<style>
+.hero{background:var(--berry);color:var(--berryInk);border-radius:20px;padding:20px}
+.hero .big{font:700 44px/1.05 Sora,sans-serif;margin:6px 0 4px}
+.hero .lbl{font-size:14px;opacity:.9}
+.compo{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:14px 0 8px;background:color-mix(in srgb,var(--berryInk) 25%,transparent)}
+.compo span{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpis span{display:block;font-size:12.5px;color:var(--mute)}
+.kpis b{font:600 20px Sora,sans-serif}
+.bars .r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:14.5px}
+.bars .t{height:12px;border-radius:999px;background:var(--blush);overflow:hidden}
+.bars .t span{display:block;height:100%;background:var(--berry);border-radius:999px}
+.rend{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rend:last-child{border-bottom:0}
+.rend .v{font:600 20px Sora,sans-serif;color:var(--ok);text-align:right}
+.rend .mute{grid-column:1/-1}
+@media(max-width:520px){.kpis,.totals{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .big{font-size:38px}}
+</style>
+
+<style>
+.prod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.prod:last-child{border-bottom:0}
+.lvl{grid-column:1/-1;height:8px;border-radius:999px;background:var(--blush);overflow:hidden}
+.lvl span{display:block;height:100%;border-radius:999px;background:var(--ok)}
+.lvl.low span{background:var(--bad)}
+.lvl.mid span{background:var(--gold)}
+.uso{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.uso.on{border-color:var(--berry)}
+.uso .row{flex-wrap:nowrap}
+.uso input[type=number],.uso input.n{width:84px;font-size:16px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);min-height:44px;text-align:center}
+.uso .res{font-size:13.5px;color:var(--ok);margin-top:6px}
+.calc{background:var(--blush);border-radius:14px;padding:12px;margin:8px 0 12px;font-size:14.5px}
+.calc .row{flex-wrap:wrap}
+.calc input{width:76px;font-size:16px;padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);min-height:44px;text-align:center}
+/* boas-vindas e passo a passo */
+body.wiz nav#tabs,body.wiz header,body.wiz .fab{display:none}
+body.wiz{padding-bottom:30px}
+.wtop{background:var(--berry);color:var(--berryInk);padding:22px 18px 26px;margin:-16px -16px 16px}
+.wtop h1{font-size:clamp(28px,6vw,40px)}
+.wtop p{margin:8px 0 0;opacity:.92;font-size:16.5px}
+.prog{display:flex;gap:6px;margin-bottom:14px}
+.prog i{flex:1;height:6px;border-radius:9px;background:color-mix(in srgb,var(--berryInk) 30%,transparent)}
+.prog i.on{background:var(--berryInk)}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.wcard h3{font-size:19px;margin-bottom:4px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:46px;font-weight:600;font-size:15px}
+.pick button[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:var(--berryInk)}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.opt:last-child{border-bottom:0}
+.opt>input{width:24px;height:24px;margin:3px 0 0;accent-color:var(--berry)}
+.opt .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:8px}
+.opt .f label{margin:0;font-size:13px}
+.opt .f input,.opt .f select{min-height:44px;padding:9px 10px;margin-top:3px}
+.wnav{display:flex;gap:10px;justify-content:space-between;margin-top:16px;position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.wnav .btn{flex:1;min-height:52px;font-size:17px}
+.tip{font-size:14px;color:var(--mute);margin:4px 0 0}
+.big2{font:700 26px Sora,sans-serif;color:var(--ok)}
+</style>
+
+<style>
+#modal{position:fixed;inset:0;background:rgba(20,8,12,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#modal[hidden]{display:none}
+#modal form{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:640px){#modal{align-items:center}#modal form{border-radius:22px}}
+#modal h2{font-size:23px;margin-bottom:14px}
+.mfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.preview{background:var(--blush);border-radius:14px;padding:12px;font-size:14.5px;margin:-2px 0 14px}
+.preview b{font-family:Sora,sans-serif;font-size:17px}
+.pays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.pays label{margin:0;border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center;font-weight:600}
+.pays input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--berry)}
+.pays label:has(input:checked){border-color:var(--berry);background:var(--blush)}
+.ck{display:flex!important;gap:10px;align-items:center;font-weight:500}
+.ck input{width:22px!important;height:22px;min-height:0!important;margin:0!important;accent-color:var(--berry);flex:none}
+#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:14.5px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+</style>
+<div id="modal" hidden>
+  <form id="mForm" novalidate>
+    <h2 id="mTitle"></h2>
+    <div id="mBody"></div>
+    <div class="mfoot"><button type="button" class="btn2" data-act="fecharModal">Voltar</button><button class="btn" id="mSubmit">Salvar</button></div>
+  </form>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* =========================================================
+   RAIO-X DO LUCRO — painel da profissional da beleza
+   Os dados ficam salvos no navegador do celular dela.
+   Use "Baixar cópia de segurança" em Ajustes de vez em quando.
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { let t = String(v ?? '').trim().replace(/[^\d.,-]/g, ''); if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); return Number(t) || 0; };
+const brl = n => (Number(n) || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+const qtdFmt = n => (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('pt-BR');
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseYmd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate()+n); return ymd(d); };
+const toMin = h => { const [a,b] = String(h||'0:0').split(':').map(Number); return (a||0)*60 + (b||0); };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const sum = (arr, k) => arr.reduce((t, x) => t + (Number(typeof k === 'function' ? k(x) : x[k]) || 0), 0);
+const digits = s => String(s||'').replace(/\D/g, '');
+const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const DIAS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const DIAS_L = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const fmtData = s => { const d = parseYmd(s); return `${DIAS_L[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}`; };
+const fmtCurta = s => { const d = parseYmd(s); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}`; };
+const hoje = () => ymd(new Date());
+const PAGS = {pix:'Pix', dinheiro:'Dinheiro', debito:'Cartão de débito', credito:'Cartão de crédito'};
+const CATS = ['Produtos e materiais','Aluguel','Contas (luz, água, internet)','Transporte','Divulgação','Equipamentos','Cursos','Outros'];
+const DEFAULT_CONFIG = {nome:'Meu Espaço', profissional:'', taxaDebito:1.99, taxaCredito:4.99, linkPlanilha:'', ultimaImport:0};
+const KEY = 'belaFinanceiro_v1';
+const COLS = ['servicos','produtos','atendimentos','gastos'];
+
+const S = {config:{...DEFAULT_CONFIG}, servicos:[], produtos:[], atendimentos:[], gastos:[], demo:false};
+let tab = 'atendimentos', dia = hoje(), mes = hoje().slice(0, 7);
+
+/* ---------- armazenamento ---------- */
+function loadLocal(){
+  try {
+    const raw = localStorage.getItem(KEY); if (!raw) return false;
+    const d = JSON.parse(raw);
+    S.config = {...DEFAULT_CONFIG, ...(d.config||{})};
+    for (const k of COLS) S[k] = d[k] || [];
+    S.servicos = S.servicos.map(s => ({...s, materiais:(s.materiais || []).map(m => m.rende != null ? m : {produtoId:m.produtoId, rende: num(m.qtd) ? Math.round(1 / num(m.qtd) * 10) / 10 : 0})}));
+    S.demo = !!d.demo; return true;
+  } catch(e) { return false; }
+}
+function persist(){ try { localStorage.setItem(KEY, JSON.stringify({config:S.config, servicos:S.servicos, produtos:S.produtos, atendimentos:S.atendimentos, gastos:S.gastos, demo:S.demo})); } catch(e) {} }
+function upsert(col, obj){ const a = S[col], i = a.findIndex(x => x.id === obj.id); if (i >= 0) a[i] = obj; else a.push(obj); }
+function save(col, obj){ upsert(col, obj); persist(); render(); }
+function removeItem(col, id){ S[col] = S[col].filter(x => x.id !== id); persist(); render(); }
+
+/* ---------- cálculos ---------- */
+const prodById = id => S.produtos.find(p => p.id === id);
+function custoServico(s){
+  if (!s) return 0;
+  const ms = (s.materiais || []).filter(m => num(m.rende) > 0 && prodById(m.produtoId));
+  if (ms.length) return Math.round(sum(ms, m => num(prodById(m.produtoId).custo) / num(m.rende)) * 100) / 100;
+  return num(s.custoManual);
+}
+/* "rende" = quantos atendimentos 1 embalagem faz. Por atendimento usa 1/rende da embalagem. */
+const embTxt = p => `${p.unidade || 'unidade'}${num(p.tamanho) ? ` de ${qtdFmt(p.tamanho)} ${p.medida || ''}`.trimEnd() : ''}`;
+function usoTxt(p, rende){
+  rende = num(rende); if (!rende || !p) return '';
+  const porAt = num(p.tamanho) ? `${qtdFmt(num(p.tamanho) / rende)} ${p.medida || ''}`.trim() : `${qtdFmt(1 / rende)} ${p.unidade}`;
+  return `cada atendimento usa ${porAt} e custa ${brl(num(p.custo) / rende)}`;
+}
+const baixasDe = s => (s.materiais || []).filter(m => num(m.rende) > 0 && prodById(m.produtoId)).map(m => ({produtoId:m.produtoId, qtd: 1 / num(m.rende)}));
+function taxaDe(pag, valor){
+  const c = S.config, pct = pag === 'debito' ? num(c.taxaDebito) : pag === 'credito' ? num(c.taxaCredito) : 0;
+  return Math.round(valor * pct) / 100;
+}
+const custoAt = a => a.status === 'concluido' ? num(a.custo) : custoServico(S.servicos.find(s => s.id === a.servicoId));
+const sobraAt = a => num(a.valor) - custoAt(a) - num(a.taxa);
+function baixarEstoque(lista, sinal){
+  for (const m of lista || []) { const p = prodById(m.produtoId); if (p) upsert('produtos', {...p, qtd: Math.round((num(p.qtd) - sinal * num(m.qtd)) * 1000) / 1000}); }
+}
+const baixos = () => S.produtos.filter(p => num(p.qtd) <= num(p.minimo));
+function resumoMes(m){
+  const doMes = S.atendimentos.filter(a => a.data.startsWith(m));
+  const feitos = doMes.filter(a => a.status === 'concluido');
+  const prev = doMes.filter(a => a.status === 'agendado');
+  const gastos = S.gastos.filter(g => g.data.startsWith(m));
+  const fat = sum(feitos, 'valor'), mat = sum(feitos, 'custo'), tax = sum(feitos, 'taxa'), gas = sum(gastos, 'valor');
+  return {doMes, feitos, prev, gastos, fat, mat, tax, gas, lucro: fat - tax - gas, margem: fat - mat - tax, aReceber: sum(prev, 'valor')};
+}
+
+/* ---------- ui helpers ---------- */
+let modalSubmit = null, toastT = null;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3000); }
+function openModal(title, html, onSubmit, label = 'Salvar'){
+  $('#mTitle').textContent = title; $('#mBody').innerHTML = html; $('#mSubmit').textContent = label;
+  modalSubmit = onSubmit; $('#modal').hidden = false; $('#mBody').oninput = null; $('#mBody').onchange = null;
+  setTimeout(() => { const f = $('#mBody input:not([type=radio]):not([type=checkbox]), #mBody select'); if (f) f.focus(); }, 30);
+}
+function closeModal(){ $('#modal').hidden = true; modalSubmit = null; }
+function confirmar(title, texto, fn, label = 'Sim'){ openModal(title, `<p>${esc(texto)}</p>`, () => { fn(); }, label); }
+$('#mForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (!modalSubmit) return;
+  const fd = Object.fromEntries(new FormData(e.target));
+  const r = await modalSubmit(fd, e.target);
+  if (r !== false) closeModal();
+});
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
+async function copiar(txt){ try { await navigator.clipboard.writeText(txt); toast('Copiado!'); } catch(e) { toast('Não deu para copiar automaticamente.'); } }
+function waLink(numero, texto){ let d = digits(numero); if (!d) return ''; if (d.length <= 11) d = '55' + d; return `https://wa.me/${d}?text=${encodeURIComponent(texto)}`; }
+
+/* ---------- render ---------- */
+let modo = 'app'; // 'app' | 'boasvindas' | 'wizard'
+function render(){
+  document.body.classList.toggle('wiz', modo !== 'app');
+  if (modo === 'boasvindas') { renderBoasVindas(); return; }
+  if (modo === 'wizard') { renderWizard(); return; }
+  $('#hNome').textContent = 'Raio-X do Lucro';
+  $('#hSub').textContent = [S.config.nome !== DEFAULT_CONFIG.nome ? S.config.nome : '', S.config.profissional].filter(Boolean).join(' · ') || 'Quanto você ganha de verdade';
+  $('#hSync').hidden = !S.config.linkPlanilha;
+  const nb = baixos().length;
+  for (const b of document.querySelectorAll('#tabs button')) {
+    if (b.dataset.id === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    const old = b.querySelector('.dot'); if (old) old.remove();
+    if (b.dataset.id === 'estoque' && nb) { const d = document.createElement('span'); d.className = 'dot'; d.textContent = nb; b.appendChild(d); }
+  }
+  const demo = S.demo ? `<div class="banner"><span>Você está vendo <b>dados de exemplo</b>. Quando quiser, configure com os seus serviços e produtos.</span><button class="btn sm" data-act="zerar">Configurar o meu</button></div>` : '';
+  $('#view').innerHTML = demo + VIEWS[tab]();
+}
+
+const VIEWS = {
+atendimentos(){
+  const sel = parseYmd(dia), seg = new Date(sel); seg.setDate(sel.getDate() - ((sel.getDay() + 6) % 7));
+  const semana = Array.from({length:7}, (_, i) => { const d = new Date(seg); d.setDate(seg.getDate() + i); return ymd(d); });
+  const ativos = S.atendimentos.filter(a => a.status !== 'cancelado');
+  const strip = semana.map(s => { const d = parseYmd(s); return `<button class="day${ativos.some(a => a.data === s) ? ' has' : ''}" data-act="dia" data-id="${s}" aria-pressed="${s === dia}">${DIAS[d.getDay()]}<b>${d.getDate()}</b><i></i></button>`; }).join('');
+  const lista = S.atendimentos.filter(a => a.data === dia).sort((a, b) => toMin(a.hora) - toMin(b.hora));
+  const valid = lista.filter(a => a.status !== 'cancelado');
+  const cards = lista.map(a => {
+    const st = a.status === 'concluido' ? `<span class="chip ok">Pago · ${esc(PAGS[a.pagamento] || '')}</span>` : a.status === 'cancelado' ? '<span class="chip bad">Cancelado</span>' : '<span class="chip">Agendado</span>';
+    const on = a.origem === 'site' ? ' <span class="chip on">Site</span>' : '';
+    const semServ = !S.servicos.some(s => s.id === a.servicoId) && a.status === 'agendado' ? `<div class="banner warn" style="margin:6px 0">Serviço “${esc(a.servico)}” não está cadastrado. Toque em Editar para escolher o serviço e o valor.</div>` : '';
+    const lembrete = waLink(a.telefone, `Oi ${a.cliente}! Passando para lembrar do seu horário de ${a.servico} ${fmtData(a.data)} às ${a.hora}. Te espero!`);
+    const acts = a.status === 'agendado'
+      ? `<button class="btn sm" data-act="concluir" data-id="${esc(a.id)}">Concluir e receber</button><button class="btn2 sm" data-act="editar" data-id="${esc(a.id)}">Editar</button><button class="btn2 sm" data-act="cancelar" data-id="${esc(a.id)}">Cancelar</button>${lembrete ? `<a class="btn2 sm" href="${esc(lembrete)}" target="_blank" rel="noopener">Lembrar no WhatsApp</a>` : ''}`
+      : `<button class="btn2 sm" data-act="${a.status === 'concluido' ? 'desfazer' : 'reativar'}" data-id="${esc(a.id)}">${a.status === 'concluido' ? 'Desfazer pagamento' : 'Reativar'}</button><button class="btn2 sm" data-act="apagarAt" data-id="${esc(a.id)}">Apagar</button>`;
+    return `<article class="appt ${a.status}"><div class="h">${esc(a.hora)}<small>${esc(a.duracao)} min</small></div><div>
+      <div class="row sp"><h3>${esc(a.cliente)}</h3><span>${st}${on}</span></div>
+      <div class="mute">${esc(a.servico)}${a.telefone ? ' · ' + esc(a.telefone) : ''}</div>
+      <div class="money"><b>${brl(a.valor)}</b> <span class="mute">· material ${brl(custoAt(a))}${num(a.taxa) ? ' · taxa ' + brl(a.taxa) : ''} · sobra <b style="color:var(--ok)">${brl(sobraAt(a))}</b></span></div>
+      ${semServ}${a.obs ? `<div class="mute" style="margin-bottom:8px">Obs.: ${esc(a.obs)}</div>` : ''}
+      <div class="acts">${acts}</div></div></article>`;
+  }).join('');
+  return `<div class="week"><button class="icon" data-act="semana" data-id="-7" aria-label="Semana anterior">‹</button>${strip}<button class="icon" data-act="semana" data-id="7" aria-label="Próxima semana">›</button></div>
+  <div class="row sp dayhead"><h2>${dia === hoje() ? 'Hoje, ' : ''}${esc(fmtData(dia))}</h2>${dia !== hoje() ? `<button class="btn2 sm" data-act="dia" data-id="${hoje()}">Ir para hoje</button>` : ''}</div>
+  <div class="totals"><div><span>Atendimentos</span><b>${valid.length}</b></div><div><span>Valor do dia</span><b>${brl(sum(valid, 'valor'))}</b></div><div><span>Sobra do dia</span><b>${brl(sum(valid, sobraAt))}</b></div></div>
+  ${cards || `<div class="empty card">Nenhum atendimento neste dia.${S.config.linkPlanilha ? '' : '<br><span style="font-size:14px">Ligue o site de agendamento em Ajustes para os horários aparecerem aqui sozinhos.</span>'}</div>`}
+  <button class="btn fab" data-act="novo">+ Atendimento</button>`;
+},
+
+financeiro(){
+  const r = resumoMes(mes), [y, m] = mes.split('-').map(Number);
+  const base = Math.max(r.fat, r.tax + r.gas, 1);
+  const seg = [[r.gas, 'var(--gold)', 'Gastos'], [r.tax, '#8a6a75', 'Taxas da maquininha'], [Math.max(r.lucro, 0), 'var(--berryInk)', 'Lucro']];
+  const porServ = {};
+  for (const a of r.feitos) { const k = a.servico; porServ[k] = porServ[k] || {n:0, v:0, s:0, min:0}; porServ[k].n++; porServ[k].v += num(a.valor); porServ[k].s += sobraAt(a); porServ[k].min += num(a.duracao) || 60; }
+  const ps = Object.entries(porServ).sort((a, b) => (b[1].s / b[1].min) - (a[1].s / a[1].min));
+  const rend = ps.map(([k, v]) => `<div class="rend"><div><b>${esc(k)}</b></div><div class="v">${brl(v.s / v.min * 60)}/h</div><div class="mute">${v.n} atendimento${v.n > 1 ? 's' : ''} · recebeu ${brl(v.v)} · sobra média ${brl(v.s / v.n)} por atendimento</div></div>`).join('');
+  const porPag = {}; for (const a of r.feitos) porPag[a.pagamento] = (porPag[a.pagamento] || 0) + num(a.valor);
+  const pp = Object.entries(porPag).sort((a, b) => b[1] - a[1]), maxP = Math.max(1, ...pp.map(x => x[1]));
+  const porCat = {}; for (const g of r.gastos) porCat[g.categoria] = (porCat[g.categoria] || 0) + num(g.valor);
+  const pc = Object.entries(porCat).sort((a, b) => b[1] - a[1]), maxC = Math.max(1, ...pc.map(x => x[1]));
+  const ticket = r.feitos.length ? r.fat / r.feitos.length : 0;
+  const bars = (rows, max) => rows.map(([k, v]) => `<div class="r"><span>${esc(k)}</span><div class="t"><span style="width:${(v / max * 100).toFixed(1)}%"></span></div><b>${brl(v)}</b></div>`).join('');
+  const gastosHtml = r.gastos.slice().sort((a, b) => b.data.localeCompare(a.data)).map(g => `<div class="it"><div class="grow"><b>${esc(g.descricao)}</b><div class="mute">${fmtCurta(g.data)} · ${esc(g.categoria)}</div></div><b>${brl(g.valor)}</b><button class="x" data-act="editGasto" data-id="${esc(g.id)}" aria-label="Editar">✎</button><button class="x" data-act="apagarGasto" data-id="${esc(g.id)}" aria-label="Apagar">✕</button></div>`).join('');
+  const feitosHtml = r.feitos.slice().sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora)).map(a => `<div class="it"><div class="grow"><b>${esc(a.cliente)}</b><div class="mute">${fmtCurta(a.data)} ${esc(a.hora)} · ${esc(a.servico)} · ${esc(PAGS[a.pagamento] || '')}</div></div><div style="text-align:right"><b>${brl(a.valor)}</b><div class="mute" style="color:var(--ok)">sobra ${brl(sobraAt(a))}</div></div></div>`).join('');
+  return `<div class="row sp" style="margin-bottom:14px"><button class="icon" data-act="mes" data-id="-1" aria-label="Mês anterior">‹</button><h2 style="font-size:24px">${MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1)} de ${y}</h2><button class="icon" data-act="mes" data-id="1" aria-label="Próximo mês">›</button></div>
+  <section class="hero"><div class="lbl">Lucro do mês — o que sobrou no seu bolso</div><div class="big">${brl(r.lucro)}</div>
+    <div class="lbl">entrou ${brl(r.fat)} em ${r.feitos.length} atendimento${r.feitos.length === 1 ? '' : 's'} · saiu ${brl(r.gas + r.tax)}</div>
+    <div class="compo" aria-hidden="true">${seg.map(([v, c]) => `<span style="width:${(v / base * 100).toFixed(1)}%;background:${c}"></span>`).join('')}</div>
+    <div class="legend">${seg.map(([v, c, l]) => `<span><i style="background:${c}"></i>${l} ${brl(v)}</span>`).join('')}</div>
+  </section>
+  ${r.lucro < 0 ? '<div class="banner warn" style="margin-top:12px"><span>Neste mês saiu mais dinheiro do que entrou. Confira os gastos abaixo.</span></div>' : ''}
+  <div class="kpis"><div><span>Entrou</span><b>${brl(r.fat)}</b></div><div><span>Gastos</span><b>${brl(r.gas)}</b></div><div><span>Taxas de cartão</span><b>${brl(r.tax)}</b></div><div><span>Ticket médio</span><b>${brl(ticket)}</b></div><div><span>Material usado</span><b>${brl(r.mat)}</b></div><div><span>Ainda agendado</span><b>${brl(r.aReceber)}</b></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="novoGasto">+ Lançar gasto</button><button class="btn2" data-act="copiarResumo">Copiar resumo do mês</button></div>
+  <h2 class="sec">Quanto rende cada atendimento</h2>
+  <p class="mute sub">Sobra = valor recebido − material usado − taxa do cartão. O valor por hora mostra qual serviço paga melhor o seu tempo.</p>
+  <div class="card">${rend || '<div class="empty">Conclua atendimentos para ver quanto cada serviço rende.</div>'}</div>
+  <h2 class="sec">Formas de pagamento</h2><div class="card bars">${bars(pp.map(([k, v]) => [PAGS[k] || 'Outro', v]), maxP) || '<div class="empty">Sem pagamentos ainda.</div>'}</div>
+  <h2 class="sec">Gastos do mês</h2>
+  <p class="mute sub">Compras de produto registradas no Estoque entram aqui sozinhas.</p>
+  ${pc.length ? `<div class="card bars" style="margin-bottom:10px">${bars(pc, maxC)}</div>` : ''}
+  <div class="card list">${gastosHtml || '<div class="empty">Nenhum gasto lançado neste mês.</div>'}</div>
+  <h2 class="sec">Atendimentos feitos</h2><div class="card list">${feitosHtml || '<div class="empty">Quando você concluir um atendimento, ele aparece aqui.</div>'}</div>`;
+},
+
+estoque(){
+  const low = baixos(), valorTotal = sum(S.produtos, p => Math.max(0, num(p.qtd)) * num(p.custo));
+  const usados = id => S.servicos.flatMap(s => (s.materiais || []).filter(m => m.produtoId === id && num(m.rende) > 0).map(m => `${s.nome} (rende ${qtdFmt(m.rende)})`));
+  const item = p => {
+    const q = num(p.qtd), mn = num(p.minimo), pct = Math.min(100, Math.max(3, mn ? q / (mn * 3) * 100 : 100));
+    const cls = q <= mn ? 'low' : q <= mn * 2 ? 'mid' : '';
+    const u = usados(p.id);
+    return `<div class="prod"><div><b>${esc(p.nome)}</b><div class="mute">tem ${qtdFmt(q)} ${esc(p.unidade)} · ${esc(embTxt(p))} por ${brl(p.custo)}</div>${u.length ? `<div class="mute" style="font-size:13px">Usado em: ${esc(u.join(', '))}</div>` : '<div class="mute" style="font-size:13px;color:var(--gold)">Ainda não ligado a nenhum serviço — toque em ✎</div>'}</div>
+      <div class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn2 sm" data-act="comprar" data-id="${esc(p.id)}">+ Compra</button><button class="x" data-act="editProd" data-id="${esc(p.id)}" aria-label="Editar">✎</button></div>
+      <div class="lvl ${cls}"><span style="width:${pct.toFixed(0)}%"></span></div></div>`;
+  };
+  return `<div class="row sp"><h2 style="font-size:26px">Estoque</h2><button class="btn" data-act="novoProd">+ Produto</button></div>
+  <p class="mute sub">Cada atendimento concluído desconta sozinho o material do serviço. Valor parado em produtos: <b>${brl(valorTotal)}</b>.</p>
+  ${low.length ? `<section class="card" style="border-color:var(--bad);margin-bottom:12px"><div class="row sp"><h3 style="font-size:19px;color:var(--bad)">Precisa comprar (${low.length})</h3><button class="btn2 sm" data-act="copiarLista">Copiar lista</button></div>
+    <div class="list">${low.map(p => `<div class="it"><div class="grow"><b>${esc(p.nome)}</b><div class="mute">tem ${qtdFmt(p.qtd)} ${esc(p.unidade)} · mínimo ${qtdFmt(p.minimo)}</div></div><button class="btn sm" data-act="comprar" data-id="${esc(p.id)}">Comprei</button></div>`).join('')}</div></section>` : ''}
+  <div class="card">${S.produtos.slice().sort((a, b) => a.nome.localeCompare(b.nome)).map(item).join('') || '<div class="empty">Cadastre os produtos que você usa nos atendimentos.</div>'}</div>`;
+},
+
+servicos(){
+  const rows = S.servicos.slice().sort((a, b) => a.nome.localeCompare(b.nome)).map(s => {
+    const c = custoServico(s), sobra = num(s.preco) - c, h = sobra / ((num(s.duracao) || 60) / 60);
+    const mats = (s.materiais || []).filter(m => num(m.rende) > 0).map(m => { const p = prodById(m.produtoId); return p ? `${p.nome} (${brl(num(p.custo) / num(m.rende))})` : ''; }).filter(Boolean);
+    return `<div class="it"><div class="grow"><b>${esc(s.nome)}</b> <span class="mute">· ${esc(s.duracao)} min</span>
+      <div class="mute">material ${brl(c)} · sobra <b style="color:var(--ok)">${brl(sobra)}</b> · ${brl(h)}/hora</div>
+      ${mats.length ? `<div class="mute" style="font-size:13px">Usa: ${esc(mats.join(' · '))}</div>` : ''}</div>
+      <b>${brl(s.preco)}</b><button class="x" data-act="editServ" data-id="${esc(s.id)}" aria-label="Editar">✎</button><button class="x" data-act="apagarServ" data-id="${esc(s.id)}" aria-label="Apagar">✕</button></div>`;
+  }).join('');
+  return `<div class="row sp"><h2 style="font-size:26px">Serviços e preços</h2><button class="btn" data-act="novoServ">+ Serviço</button></div>
+  <p class="mute sub">O gasto de material de cada serviço sai sozinho dos produtos do Estoque (lá você diz quanto cada produto rende). Use o mesmo nome do serviço que aparece no seu site.</p>
+  <div class="card list">${rows || '<div class="empty">Cadastre seu primeiro serviço.</div>'}</div>`;
+},
+
+ajustes(){
+  const c = S.config;
+  return `<h2 style="font-size:26px;margin-bottom:14px">Ajustes</h2>
+  <form id="formConfig" class="card">
+    <div class="grid2"><label>Nome do espaço<input name="nome" value="${esc(c.nome)}"></label><label>Seu nome<input name="profissional" value="${esc(c.profissional)}"></label></div>
+    <div class="grid2"><label>Taxa do débito (%)<input name="taxaDebito" inputmode="decimal" value="${esc(c.taxaDebito)}"></label><label>Taxa do crédito (%)<input name="taxaCredito" inputmode="decimal" value="${esc(c.taxaCredito)}"></label></div>
+    <button class="btn">Salvar</button>
+  </form>
+  <h2 class="sec">Ligar com o site de agendamento</h2>
+  <form id="formLink" class="card">
+    <p class="mute" style="margin-top:0">Cole o link da planilha onde o seu site guarda os agendamentos. Os horários marcados pelas clientes aparecem sozinhos em Atendimentos.</p>
+    <label>Link da planilha<input name="link" value="${esc(c.linkPlanilha)}" placeholder="https://docs.google.com/spreadsheets/..."></label>
+    <div class="row"><button class="btn">Salvar e puxar agora</button>${c.ultimaImport ? `<span class="mute">Última atualização: ${new Date(c.ultimaImport).toLocaleString('pt-BR', {dateStyle:'short', timeStyle:'short'})}</span>` : ''}</div>
+    <details style="margin-top:12px"><summary style="font-weight:600;cursor:pointer;min-height:32px">Como pegar esse link</summary>
+      <ol style="padding-left:20px;font-size:15px;margin-bottom:0">
+        <li>Abra a planilha da agenda do site no Google Planilhas.</li>
+        <li>Vá em <b>Arquivo › Compartilhar › Publicar na Web</b>.</li>
+        <li>Escolha a aba dos agendamentos e o formato <b>Valores separados por vírgula (.csv)</b>. Clique em Publicar.</li>
+        <li>Copie o link que aparece e cole aqui.</li>
+      </ol>
+      <p class="mute">A planilha precisa ter colunas de data, hora, nome da cliente e serviço (telefone é opcional). Quem tiver esse link consegue ver os agendamentos, então não o divulgue.</p>
+    </details>
+  </form>
+  <h2 class="sec">Configuração guiada</h2>
+  <div class="card"><p class="mute" style="margin-top:0">Quer montar de novo os seus serviços e produtos, passo a passo?</p><button class="btn2" data-act="refazer">Refazer a configuração</button></div>
+  <h2 class="sec">Cópia de segurança</h2>
+  <div class="card"><p class="mute" style="margin-top:0">Seus dados ficam salvos neste celular. Baixe uma cópia de vez em quando, ou para passar para outro aparelho.</p>
+    <div class="row"><button class="btn2" data-act="baixarBackup">Baixar cópia</button><button class="btn2" data-act="copiarBackup">Copiar dados</button><button class="btn2" data-act="restaurar">Restaurar</button></div></div>
+  <div class="row" style="margin-top:20px"><button class="btn2" data-act="apagarTudo">Apagar todos os dados</button></div>`;
+}
+};
+
+/* ---------- formulários ---------- */
+function formAtendimento(a){
+  if (!S.servicos.length) { toast('Cadastre um serviço primeiro.'); tab = 'servicos'; render(); return; }
+  const novo = !a; a = a || {data:dia, hora:'', servicoId:S.servicos[0].id, cliente:'', telefone:'', valor:'', obs:''};
+  const temServ = S.servicos.some(s => s.id === a.servicoId);
+  const opts = S.servicos.map(s => `<option value="${esc(s.id)}" ${s.id === a.servicoId ? 'selected' : ''}>${esc(s.nome)} — ${brl(s.preco)}</option>`).join('');
+  openModal(novo ? 'Novo atendimento' : 'Editar atendimento', `
+    <label>Cliente<input name="cliente" value="${esc(a.cliente)}" required></label>
+    <label>WhatsApp da cliente<input name="telefone" inputmode="tel" value="${esc(a.telefone)}" placeholder="(00) 00000-0000"></label>
+    <label>Serviço<select name="servicoId">${opts}</select></label>
+    <div class="grid2"><label>Dia<input type="date" name="data" value="${esc(a.data)}" required></label><label>Hora<input type="time" name="hora" value="${esc(a.hora)}" required></label></div>
+    <label>Valor cobrado (R$)<input name="valor" inputmode="decimal" value="${temServ && a.valor !== '' ? esc(a.valor) : ''}" placeholder="Preço do serviço"></label>
+    <div class="preview" id="prev"></div>
+    <label>Observação<input name="obs" value="${esc(a.obs)}"></label>`, fd => {
+      const s = S.servicos.find(x => x.id === fd.servicoId);
+      if (!fd.cliente.trim() || !fd.data || !fd.hora) { toast('Preencha cliente, dia e hora.'); return false; }
+      dia = fd.data;
+      save('atendimentos', {...a, id:a.id || uid(), cliente:fd.cliente.trim(), telefone:fd.telefone.trim(), servicoId:s.id, servico:s.nome, duracao:num(s.duracao) || 60,
+        valor: fd.valor === '' ? num(s.preco) : num(fd.valor), data:fd.data, hora:fd.hora, status:a.status || 'agendado', pagamento:a.pagamento || '', taxa:a.taxa || 0,
+        origem:a.origem || 'manual', obs:fd.obs.trim(), criado:a.criado || Date.now()});
+      toast(novo ? 'Atendimento marcado!' : 'Alterado!');
+    });
+  const upd = () => {
+    const f = $('#mForm'), s = S.servicos.find(x => x.id === f.servicoId.value) || {};
+    const valor = f.valor.value === '' ? num(s.preco) : num(f.valor.value), c = custoServico(s);
+    $('#prev').innerHTML = `Valor <b>${brl(valor)}</b> · Material <b>${brl(c)}</b> · Sobra <b style="color:var(--ok)">${brl(valor - c)}</b>`;
+  };
+  $('#mBody').oninput = upd; upd();
+}
+
+function formServico(s){
+  const novo = !s; s = s || {nome:'', preco:'', duracao:60, custoManual:'', materiais:[]};
+  const ms = (s.materiais || []).filter(m => num(m.rende) > 0 && prodById(m.produtoId));
+  openModal(novo ? 'Novo serviço' : 'Editar serviço', `
+    <label>Nome do serviço (igual ao do site)<input name="nome" value="${esc(s.nome)}" required placeholder="Ex.: Volume russo"></label>
+    <div class="grid2"><label>Quanto você cobra (R$)<input name="preco" inputmode="decimal" value="${esc(s.preco)}" required></label><label>Quanto tempo leva (min)<input type="number" name="duracao" min="5" step="5" value="${esc(s.duracao)}"></label></div>
+    <div style="font-size:14px;font-weight:600;margin-bottom:6px">Material gasto em cada atendimento</div>
+    ${ms.length ? `<div class="preview" style="margin:0 0 10px">${ms.map(m => { const p = prodById(m.produtoId); return `${esc(p.nome)}: ${brl(num(p.custo) / num(m.rende))}`; }).join('<br>')}</div><p class="mute" style="margin-top:0">Para mudar, vá em Estoque e toque no produto.</p>`
+      : `<p class="mute" style="margin-top:0">Nenhum produto ligado ainda. Ligue pelo Estoque (mais certinho) ou coloque um valor aproximado:</p><label>Gasto aproximado de material (R$)<input name="custoManual" inputmode="decimal" value="${esc(s.custoManual)}"></label>`}
+    <div class="preview" id="prev"></div>`, fd => {
+      if (!fd.nome.trim()) { toast('Dê um nome ao serviço.'); return false; }
+      save('servicos', {...s, id:s.id || uid(), nome:fd.nome.trim(), preco:num(fd.preco), duracao:num(fd.duracao) || 60, custoManual:num(fd.custoManual ?? s.custoManual), materiais:s.materiais || []});
+    });
+  const upd = () => {
+    const f = $('#mForm'), p = num(f.preco.value);
+    const c = ms.length ? custoServico(s) : num(f.custoManual ? f.custoManual.value : 0), h = (p - c) / ((num(f.duracao.value) || 60) / 60);
+    $('#prev').innerHTML = `Material <b>${brl(c)}</b> · Sobra <b style="color:var(--ok)">${brl(p - c)}</b> por atendimento · <b>${brl(h)}</b> por hora`;
+  };
+  $('#mBody').oninput = upd; upd();
+}
+
+const MEDIDAS = ['ml', 'g', 'unidades', 'pares', 'metros'];
+function formProduto(p){
+  const novo = !p; p = p || {nome:'', unidade:'frasco', tamanho:'', medida:'ml', qtd:1, minimo:1, custo:''};
+  const svs = S.servicos.slice().sort((a, b) => a.nome.localeCompare(b.nome));
+  const rendeDe = sid => { const s = S.servicos.find(x => x.id === sid); const m = s && (s.materiais || []).find(m => m.produtoId === p.id); return m ? m.rende : ''; };
+  const usoRows = svs.map(s => { const r = p.id ? rendeDe(s.id) : ''; return `<div class="uso${r ? ' on' : ''}" data-sid="${esc(s.id)}">
+      <label class="ck" style="margin:0"><input type="checkbox" name="u_${esc(s.id)}" ${r ? 'checked' : ''}>${esc(s.nome)}</label>
+      <div class="row" style="margin-top:8px;gap:8px"><span class="mute">1 ${esc(p.unidade || 'embalagem')} rende</span><input class="n" name="r_${esc(s.id)}" inputmode="decimal" value="${esc(r)}" aria-label="Rende quantos atendimentos de ${esc(s.nome)}"><span class="mute">atendimentos</span></div>
+      <div class="res" data-res="${esc(s.id)}"></div></div>`; }).join('');
+  openModal(novo ? 'Novo produto' : 'Editar produto', `
+    <label>Nome do produto<input name="nome" value="${esc(p.nome)}" required placeholder="Ex.: Cola para cílios"></label>
+    <div class="grid2"><label>Vem em<input name="unidade" value="${esc(p.unidade)}" placeholder="frasco, caixa, pote"></label><label>Quanto pagou em 1 (R$)<input name="custo" inputmode="decimal" value="${esc(p.custo)}"></label></div>
+    <div class="grid2"><label>Tamanho (se souber)<input name="tamanho" inputmode="decimal" value="${esc(p.tamanho)}" placeholder="Ex.: 5"></label><label>Medida<select name="medida">${MEDIDAS.map(m => `<option ${m === p.medida ? 'selected' : ''}>${m}</option>`).join('')}</select></label></div>
+    <div class="grid2"><label>Quantos você tem agora<input name="qtd" inputmode="decimal" value="${esc(p.qtd)}"></label><label>Me avise quando sobrar<input name="minimo" inputmode="decimal" value="${esc(p.minimo)}"></label></div>
+    <h3 style="font-size:18px;margin:6px 0 4px">Em quais serviços você usa?</h3>
+    <p class="mute" style="margin:0 0 10px">Marque o serviço e diga quantos atendimentos 1 embalagem faz. Não sabe? Use a calculadora.</p>
+    <div class="calc"><b>Calculadora</b><div class="row" style="margin-top:8px;gap:6px">1 embalagem dura <input name="cSem" inputmode="decimal" placeholder="3" aria-label="Semanas"> semanas, e eu atendo <input name="cCli" inputmode="decimal" placeholder="8" aria-label="Clientes por semana"> clientes por semana com ele.</div>
+      <div class="row" style="margin-top:8px"><span id="cRes" class="mute"></span><button type="button" class="btn sm" data-act="usarCalc">Usar nos serviços marcados</button></div>
+      <p class="tip" style="margin-top:6px">Conte até acabar ou até você jogar fora por vencer (a cola, depois de aberta, costuma durar pouco).</p></div>
+    ${usoRows || '<p class="mute">Cadastre seus serviços primeiro para ligar o produto a eles.</p>'}
+    ${novo ? '' : `<button type="button" class="btn2 sm" data-act="apagarProd" data-id="${esc(p.id)}" style="margin-top:8px">Apagar produto</button>`}`, fd => {
+      if (!fd.nome.trim()) { toast('Dê um nome ao produto.'); return false; }
+      const id = p.id || uid();
+      upsert('produtos', {...p, id, nome:fd.nome.trim(), unidade:fd.unidade.trim() || 'unidade', tamanho:num(fd.tamanho), medida:fd.medida, qtd:num(fd.qtd), minimo:num(fd.minimo), custo:num(fd.custo)});
+      S.servicos = S.servicos.map(s => {
+        const outros = (s.materiais || []).filter(m => m.produtoId !== id);
+        const r = num(fd['r_' + s.id]);
+        return {...s, materiais: fd['u_' + s.id] && r > 0 ? [...outros, {produtoId:id, rende:r}] : outros};
+      });
+      persist(); render(); toast('Produto salvo.');
+    });
+  const upd = () => {
+    const f = $('#mForm');
+    const tmp = {unidade:f.unidade.value || 'embalagem', tamanho:num(f.tamanho.value), medida:f.medida.value, custo:num(f.custo.value)};
+    const r = num(f.cSem.value) * num(f.cCli.value);
+    $('#cRes').innerHTML = r ? `Rende uns <b>${qtdFmt(Math.round(r))}</b> atendimentos` : '';
+    for (const el of document.querySelectorAll('.uso')) {
+      const sid = el.dataset.sid, on = f['u_' + sid].checked, v = f['r_' + sid].value;
+      el.classList.toggle('on', on);
+      el.querySelector('.res').textContent = on && num(v) ? usoTxt(tmp, v) : (on ? 'Coloque quantos atendimentos rende.' : '');
+    }
+  };
+  $('#mBody').oninput = upd; $('#mBody').onchange = upd; upd();
+}
+
+
+function formCompra(id){
+  if (!S.produtos.length) { toast('Cadastre um produto primeiro.'); return; }
+  const p0 = prodById(id) || S.produtos[0];
+  const opts = S.produtos.slice().sort((a, b) => a.nome.localeCompare(b.nome)).map(p => `<option value="${esc(p.id)}" ${p.id === p0.id ? 'selected' : ''}>${esc(p.nome)} (${esc(p.unidade)})</option>`).join('');
+  openModal('Registrar compra', `
+    <label>Produto<select name="produtoId">${opts}</select></label>
+    <div class="grid2"><label>Quantidade comprada<input name="qtd" inputmode="decimal" value="1"></label><label>Valor total pago (R$)<input name="total" inputmode="decimal" value="${esc(p0.custo || '')}"></label></div>
+    <label>Data<input type="date" name="data" value="${hoje()}"></label>
+    <label class="ck"><input type="checkbox" name="lancar" checked>Lançar nos gastos do mês</label>
+    <div class="preview" id="prev"></div>`, fd => {
+      const p = prodById(fd.produtoId), q = num(fd.qtd), t = num(fd.total);
+      if (!q) { toast('Coloque a quantidade.'); return false; }
+      upsert('produtos', {...p, qtd: Math.round((num(p.qtd) + q) * 1000) / 1000, custo: t ? Math.round(t / q * 100) / 100 : p.custo});
+      if (fd.lancar && t) upsert('gastos', {id:uid(), descricao:`${p.nome} (${qtdFmt(q)} ${p.unidade})`, valor:t, data:fd.data || hoje(), categoria:CATS[0]});
+      persist(); render(); toast('Estoque atualizado.');
+    }, 'Registrar');
+  const upd = () => { const f = $('#mForm'), p = prodById(f.produtoId.value), q = num(f.qtd.value), t = num(f.total.value);
+    $('#prev').innerHTML = `Fica com <b>${qtdFmt(num(p.qtd) + q)} ${esc(p.unidade)}</b>${q && t ? ` · custo de <b>${brl(t / q)}</b> por ${esc(p.unidade)}` : ''}`; };
+  $('#mBody').oninput = upd; $('#mBody').onchange = upd; upd();
+}
+
+function formGasto(g){
+  const novo = !g; g = g || {descricao:'', valor:'', data:hoje(), categoria:CATS[1]};
+  openModal(novo ? 'Lançar gasto' : 'Editar gasto', `
+    <label>Descrição<input name="descricao" value="${esc(g.descricao)}" required placeholder="Ex.: Aluguel da sala"></label>
+    <div class="grid2"><label>Valor (R$)<input name="valor" inputmode="decimal" value="${esc(g.valor)}" required></label><label>Data<input type="date" name="data" value="${esc(g.data)}"></label></div>
+    <label>Categoria<select name="categoria">${CATS.map(c => `<option ${c === g.categoria ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+    ${novo ? '<p class="mute" style="margin-top:0">Comprou produto? Registre pelo Estoque: ele soma no estoque e lança o gasto junto.</p>' : ''}`, fd => {
+      if (!fd.descricao.trim() || !num(fd.valor)) { toast('Preencha descrição e valor.'); return false; }
+      save('gastos', {id:g.id || uid(), descricao:fd.descricao.trim(), valor:num(fd.valor), data:fd.data || hoje(), categoria:fd.categoria});
+      toast('Gasto lançado.');
+    });
+}
+
+/* ---------- importar do site (planilha Google publicada em CSV) ---------- */
+function parseCSV(t){
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',' || c === ';' && !t.slice(0, 400).includes(',')) { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+    else if (c !== '\r') f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+function csvUrl(u){
+  u = u.trim();
+  const m = u.match(/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+  if (m && !/\/pub|output=csv|tqx=out:csv/.test(u)) { const g = (u.match(/gid=(\d+)/) || [])[1]; return `https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv${g ? '&gid=' + g : ''}`; }
+  return u;
+}
+function lerData(v){
+  v = String(v || '').trim(); let m;
+  if ((m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+  if ((m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/))) return `${m[3].length === 2 ? '20' + m[3] : m[3]}-${pad(m[2])}-${pad(m[1])}`;
+  return '';
+}
+function lerHora(v){ const m = String(v || '').match(/(\d{1,2})[:h](\d{2})/); return m ? `${pad(m[1])}:${m[2]}` : ''; }
+function acharServico(nome){
+  const n = norm(nome); if (!n) return null;
+  return S.servicos.find(s => norm(s.nome) === n) || S.servicos.find(s => n.includes(norm(s.nome)) || norm(s.nome).includes(n)) || null;
+}
+async function importarSite(silencioso){
+  const link = S.config.linkPlanilha; if (!link) { if (!silencioso) { tab = 'ajustes'; render(); toast('Cole o link da planilha do site primeiro.'); } return; }
+  if (!silencioso) toast('Buscando agendamentos do site…');
+  let txt;
+  try { const r = await fetch(csvUrl(link), {cache:'no-store'}); if (!r.ok) throw 0; txt = await r.text(); }
+  catch(e) { if (!silencioso) toast('Não consegui abrir a planilha. Confira se ela está publicada na Web como CSV.'); return; }
+  const rows = parseCSV(txt); if (rows.length < 2) { if (!silencioso) toast('A planilha está vazia.'); return; }
+  const H = rows[0].map(norm);
+  const col = (...nomes) => { for (const n of nomes) { const i = H.findIndex(h => (h === n || h.split(' ').includes(n)) && !/carimbo|criad|timestamp|registr/.test(h)); if (i >= 0) return i; } return -1; };
+  const iData = col('data', 'dia', 'date'), iHora = col('hora', 'horario', 'time', 'inicio'), iNome = col('cliente', 'nome', 'name'),
+        iTel = col('telefone', 'whatsapp', 'celular', 'fone', 'contato'), iServ = col('servico', 'procedimento', 'servicos'), iStatus = col('status', 'situacao'), iId = col('id', 'codigo');
+  if (iData < 0 || iNome < 0) { if (!silencioso) toast('Não achei as colunas de data e nome na planilha.'); return; }
+  let novos = 0, cancel = 0;
+  for (const r of rows.slice(1)) {
+    const data = lerData(r[iData]); if (!data) continue;
+    const hora = lerHora(iHora >= 0 ? r[iHora] : r[iData]) || '00:00';
+    const cliente = (r[iNome] || '').trim() || 'Cliente';
+    const id = 'site-' + (iId >= 0 && r[iId] ? norm(r[iId]).replace(/ /g, '') : norm(data + hora + cliente).replace(/ /g, ''));
+    const cancelado = iStatus >= 0 && /cancel/.test(norm(r[iStatus]));
+    const ex = S.atendimentos.find(a => a.id === id);
+    if (ex) { if (cancelado && ex.status === 'agendado') { upsert('atendimentos', {...ex, status:'cancelado'}); cancel++; } continue; }
+    if (cancelado) continue;
+    const nomeServ = iServ >= 0 ? (r[iServ] || '').trim() : '';
+    const s = acharServico(nomeServ);
+    upsert('atendimentos', {id, cliente, telefone: iTel >= 0 ? (r[iTel] || '').trim() : '', servicoId: s ? s.id : '', servico: s ? s.nome : (nomeServ || 'Serviço do site'),
+      duracao: s ? num(s.duracao) : 60, valor: s ? num(s.preco) : 0, data, hora, status:'agendado', pagamento:'', taxa:0, origem:'site', obs:'', criado:Date.now()});
+    novos++;
+  }
+  S.config.ultimaImport = Date.now(); persist(); render();
+  if (!silencioso || novos || cancel) toast(novos || cancel ? `${novos} novo${novos === 1 ? '' : 's'} agendamento${novos === 1 ? '' : 's'} do site${cancel ? `, ${cancel} cancelado${cancel > 1 ? 's' : ''}` : ''}.` : 'Nenhum agendamento novo no site.');
+}
+
+/* ---------- ações ---------- */
+const findAt = id => S.atendimentos.find(a => a.id === id);
+function backupJson(){ return JSON.stringify({app:'raio-x-do-lucro', config:S.config, servicos:S.servicos, produtos:S.produtos, atendimentos:S.atendimentos, gastos:S.gastos}); }
+const ACTIONS = {
+  tab(id){ tab = id; render(); scrollTo(0, 0); },
+  dia(id){ dia = id; render(); },
+  semana(n){ dia = addDays(dia, Number(n)); render(); },
+  mes(n){ const [y, m] = mes.split('-').map(Number); mes = ymd(new Date(y, m - 1 + Number(n), 1)).slice(0, 7); render(); },
+  novo(){ formAtendimento(); },
+  editar(id){ formAtendimento(findAt(id)); },
+  importar(){ importarSite(false); },
+  concluir(id){
+    const a = findAt(id), s = S.servicos.find(x => x.id === a.servicoId);
+    if (!s) { toast('Escolha o serviço deste atendimento antes de concluir.'); formAtendimento(a); return; }
+    const custo = custoServico(s);
+    openModal('Concluir e receber', `<p style="margin:0 0 12px"><b>${esc(a.cliente)}</b> · ${esc(a.servico)}</p>
+      <label>Valor recebido (R$)<input name="valor" inputmode="decimal" value="${esc(a.valor)}"></label>
+      <div style="font-size:14px;font-weight:600;margin-bottom:8px">Como pagou?</div>
+      <div class="pays">${Object.entries(PAGS).map(([k, l], i) => `<label><input type="radio" name="pag" value="${k}" ${i === 0 ? 'checked' : ''}>${l}</label>`).join('')}</div>
+      <div class="preview" id="prev"></div>
+      ${baixasDe(s).length ? `<p class="mute" style="margin-top:-6px">Sai do estoque: ${esc(baixasDe(s).map(b => { const p = prodById(b.produtoId); return num(p.tamanho) ? `${qtdFmt(num(p.tamanho) * b.qtd)} ${p.medida} de ${p.nome}` : `${qtdFmt(b.qtd)} ${p.unidade} de ${p.nome}`; }).join(', '))}</p>` : ''}`, fd => {
+        const valor = num(fd.valor), baixas = baixasDe(s);
+        baixarEstoque(baixas, 1);
+        save('atendimentos', {...a, status:'concluido', valor, custo, pagamento:fd.pag, taxa:taxaDe(fd.pag, valor), baixas, pagoEm:Date.now()});
+        const falta = baixos().filter(p => baixas.some(b => b.produtoId === p.id));
+        toast(falta.length ? `Concluído! Atenção: ${falta.map(p => p.nome).join(', ')} está acabando.` : 'Concluído e somado ao financeiro.');
+      }, 'Confirmar pagamento');
+    const upd = () => { const f = $('#mForm'), v = num(f.valor.value), t = taxaDe(f.pag.value, v); $('#prev').innerHTML = `Material <b>${brl(custo)}</b>${t ? ` · Taxa <b>${brl(t)}</b>` : ''} · Sobra para você <b style="color:var(--ok)">${brl(v - custo - t)}</b>`; };
+    $('#mBody').oninput = upd; $('#mBody').onchange = upd; upd();
+  },
+  desfazer(id){ const a = findAt(id); baixarEstoque(a.baixas, -1); save('atendimentos', {...a, status:'agendado', pagamento:'', taxa:0, custo:0, baixas:[]}); toast('Pagamento desfeito e material devolvido ao estoque.'); },
+  cancelar(id){ const a = findAt(id); confirmar('Cancelar atendimento?', `${a.cliente} · ${a.servico} às ${a.hora}.`, () => save('atendimentos', {...a, status:'cancelado'}), 'Cancelar atendimento'); },
+  reativar(id){ save('atendimentos', {...findAt(id), status:'agendado'}); },
+  apagarAt(id){ confirmar('Apagar atendimento?', 'Ele sai do financeiro. Se estava pago, o material volta para o estoque.', () => { const a = findAt(id); if (a.status === 'concluido') baixarEstoque(a.baixas, -1); removeItem('atendimentos', id); }, 'Apagar'); },
+  novoGasto(){ formGasto(); },
+  editGasto(id){ formGasto(S.gastos.find(g => g.id === id)); },
+  apagarGasto(id){ confirmar('Apagar gasto?', 'Ele sai do financeiro do mês.', () => removeItem('gastos', id), 'Apagar'); },
+  copiarResumo(){
+    const r = resumoMes(mes), [y, m] = mes.split('-').map(Number);
+    copiar(`Resumo de ${MESES[m - 1]}/${y} — ${S.config.nome}\nAtendimentos: ${r.feitos.length}\nEntrou: ${brl(r.fat)}\nGastos: ${brl(r.gas)}\nTaxas de cartão: ${brl(r.tax)}\nLUCRO: ${brl(r.lucro)}\nMaterial usado: ${brl(r.mat)}\nAinda agendado: ${brl(r.aReceber)}`);
+  },
+  novoProd(){ formProduto(); },
+  editProd(id){ formProduto(prodById(id)); },
+  apagarProd(id){ closeModal(); const p = prodById(id); confirmar('Apagar produto?', `${p.nome} sai do estoque e dos serviços que usam ele.`, () => { S.servicos = S.servicos.map(s => ({...s, materiais:(s.materiais || []).filter(m => m.produtoId !== id)})); removeItem('produtos', id); }, 'Apagar'); },
+  comprar(id){ formCompra(id); },
+  copiarLista(){ copiar(`Lista de compras — ${S.config.nome}\n` + baixos().map(p => `• ${p.nome} (tem ${qtdFmt(p.qtd)} ${p.unidade})`).join('\n')); },
+  novoServ(){ formServico(); },
+  editServ(id){ formServico(S.servicos.find(s => s.id === id)); },
+  apagarServ(id){ const s = S.servicos.find(x => x.id === id); confirmar('Apagar serviço?', `${s.nome} sai da lista. Os atendimentos já feitos continuam no financeiro.`, () => removeItem('servicos', id), 'Apagar'); },
+  usarCalc(){
+    const f = $('#mForm'), r = Math.round(num(f.cSem.value) * num(f.cCli.value));
+    if (!r) { toast('Preencha as semanas e as clientes por semana.'); return; }
+    let n = 0; for (const el of document.querySelectorAll('.uso')) { const sid = el.dataset.sid; if (f['u_' + sid].checked) { f['r_' + sid].value = r; n++; } }
+    if (!n) toast('Marque primeiro os serviços que usam esse produto.'); $('#mBody').oninput();
+  },
+  zerar(){ confirmar('Configurar com os seus dados?', 'Os dados de exemplo serão apagados e vamos montar o painel com os seus serviços e produtos, passo a passo.', () => { for (const k of COLS) S[k] = []; S.config = {...DEFAULT_CONFIG}; S.demo = false; persist(); abrirWizard(); }, 'Vamos lá'); },
+  refazer(){ confirmar('Refazer a configuração?', 'Seus serviços e produtos serão trocados pelos que você escolher agora. Atendimentos e gastos continuam.', () => abrirWizard(), 'Refazer'); },
+  apagarTudo(){ confirmar('Apagar todos os dados?', 'Apaga atendimentos, financeiro, estoque e serviços deste aparelho. Baixe uma cópia antes se quiser guardar.', () => { for (const k of COLS) S[k] = []; S.demo = false; persist(); render(); }, 'Apagar tudo'); },
+  baixarBackup(){
+    try {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([backupJson()], {type:'application/json'}));
+      a.download = `raio-x-do-lucro-${hoje()}.json`; document.body.appendChild(a); a.click(); a.remove(); toast('Cópia baixada.');
+    } catch(e) { toast('Não deu para baixar aqui. Use "Copiar dados".'); }
+  },
+  copiarBackup(){ copiar(backupJson()); },
+  restaurar(){
+    openModal('Restaurar dados', `<label>Escolha o arquivo da cópia<input type="file" name="arq" accept=".json,application/json"></label><label>ou cole os dados copiados<textarea name="json" rows="5"></textarea></label><p class="mute">Isso substitui os dados atuais deste aparelho.</p>`, async (fd, f) => {
+      try {
+        const file = f.arq.files[0], txt = file ? await file.text() : fd.json;
+        const d = JSON.parse(txt); if (!Array.isArray(d.servicos)) throw 0;
+        S.config = {...DEFAULT_CONFIG, ...d.config}; for (const k of COLS) S[k] = d[k] || [];
+        S.demo = false; persist(); render(); toast('Dados restaurados.');
+      } catch(e) { toast('Esse arquivo não parece uma cópia válida.'); return false; }
+    }, 'Restaurar');
+  },
+  fecharModal(){ closeModal(); }
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el || el.tagName === 'A') return;
+  const fn = ACTIONS[el.dataset.act]; if (!fn) return;
+  e.preventDefault(); fn(el.dataset.id, el, e);
+});
+document.addEventListener('submit', e => {
+  const f = e.target; if (f.id === 'mForm') return;
+  e.preventDefault();
+  const fd = Object.fromEntries(new FormData(f));
+  if (f.id === 'formConfig') { S.config = {...S.config, nome:fd.nome.trim() || 'Meu Espaço', profissional:fd.profissional.trim(), taxaDebito:num(fd.taxaDebito), taxaCredito:num(fd.taxaCredito)}; persist(); render(); toast('Salvo.'); }
+  if (f.id === 'formLink') { S.config.linkPlanilha = fd.link.trim(); persist(); render(); if (S.config.linkPlanilha) importarSite(false); else toast('Link removido.'); }
+});
+
+/* ---------- boas-vindas e configuração guiada ---------- */
+const AREAS = {cilios:'Cílios', sobrancelha:'Sobrancelha', unhas:'Unhas', estetica:'Estética e depilação', cabelo:'Cabelo'};
+const SV_PRE = [
+  ['ffa','cilios','Extensão de cílios fio a fio',120],['vbr','cilios','Volume brasileiro',120],['vru','cilios','Volume russo',150],['man','cilios','Manutenção de cílios',75],['lif','cilios','Lash lifting',60],['rem','cilios','Remoção de cílios',30],
+  ['dsg','sobrancelha','Design de sobrancelha',30],['dhe','sobrancelha','Design com henna',45],['bla','sobrancelha','Brow lamination',60],
+  ['mao','unhas','Manicure',45],['pes','unhas','Pedicure',50],['pem','unhas','Pé e mão',90],['agl','unhas','Alongamento em gel',150],['mgl','unhas','Manutenção do alongamento',90],['esg','unhas','Esmaltação em gel',60],
+  ['lpe','estetica','Limpeza de pele',90],['dep','estetica','Depilação com cera',40],
+  ['esc','cabelo','Escova',60],['hid','cabelo','Hidratação',60]];
+const PD_PRE = [
+  ['cola','cilios','Cola para cílios','frasco',5,'ml',['ffa','vbr','vru','man']],
+  ['fios','cilios','Fios de cílios','caixa',0,'unidades',['ffa','vbr','vru','man']],
+  ['prim','cilios','Primer','frasco',15,'ml',['ffa','vbr','vru','man']],
+  ['remv','cilios','Removedor de cola','pote',15,'g',['rem','man']],
+  ['patch','cilios','Adesivo de gel para os olhos','pacote',50,'pares',['ffa','vbr','vru','man','lif']],
+  ['micro','cilios','Microbrush','pacote',100,'unidades',['ffa','vbr','vru','man','lif','rem']],
+  ['klif','cilios','Kit de lash lifting','kit',0,'ml',['lif']],
+  ['henna','sobrancelha','Henna','pote',2,'g',['dhe']],
+  ['linha','sobrancelha','Linha','rolo',0,'metros',['dsg','dhe']],
+  ['kbla','sobrancelha','Kit de brow lamination','kit',0,'ml',['bla']],
+  ['esm','unhas','Esmalte','vidro',8,'ml',['mao','pes','pem']],
+  ['acet','unhas','Acetona / removedor','frasco',500,'ml',['mao','pes','pem','esg','mgl']],
+  ['lixa','unhas','Lixas','pacote',50,'unidades',['mao','pes','pem','agl','mgl','esg']],
+  ['alg','unhas','Algodão','pacote',50,'g',['mao','pes','pem','esg']],
+  ['gelc','unhas','Gel construtor','pote',24,'g',['agl','mgl']],
+  ['gele','unhas','Esmalte em gel','frasco',10,'ml',['esg','agl','mgl']],
+  ['cera','estetica','Cera depilatória','lata',400,'g',['dep']],
+  ['masc','estetica','Máscara facial','pote',250,'g',['lpe']],
+  ['mhid','cabelo','Máscara de hidratação','pote',1000,'g',['hid']],
+  ['term','cabelo','Protetor térmico','frasco',200,'ml',['esc','hid']]];
+let W = null;
+function novoW(){
+  W = {step:1, nome: S.config.nome === DEFAULT_CONFIG.nome ? '' : S.config.nome, prof:S.config.profissional || '', areas:{}, sv:{}, pd:{}, rd:{}, us:{}, calc:{}, cartao:'sim',
+    deb:String(S.config.taxaDebito || 1.99).replace('.', ','), cre:String(S.config.taxaCredito || 4.99).replace('.', ','), n:0};
+  for (const [k, a, n, d] of SV_PRE) W.sv[k] = {nome:n, area:a, dur:String(d), preco:'', on:false};
+  for (const [k, a, n, e, t, m, u] of PD_PRE) W.pd[k] = {nome:n, area:a, emb:e, tam:t ? String(t) : '', med:m, preco:'', qtd:'1', on:false, usa:u};
+}
+function abrirWizard(){ novoW(); modo = 'wizard'; render(); scrollTo(0, 0); }
+function setW(path, val){ const ks = path.split('.'); let o = W; for (const k of ks.slice(0, -1)) o = o[k] = o[k] || {}; o[ks[ks.length - 1]] = val; }
+const wSvs = () => Object.entries(W.sv).filter(([, v]) => W.areas[v.area] || v.area === 'outro');
+const wSvOn = () => Object.entries(W.sv).filter(([, v]) => v.on && v.nome.trim() && (W.areas[v.area] || v.area === 'outro'));
+const wPdOn = () => Object.entries(W.pd).filter(([, v]) => v.on && v.nome.trim() && (W.areas[v.area] || v.area === 'outro'));
+const wProd = v => ({unidade:v.emb || 'embalagem', tamanho:num(v.tam), medida:v.med, custo:num(v.preco)});
+
+function renderBoasVindas(){
+  $('#view').innerHTML = `<div class="wtop"><div style="font:600 14px Sora,sans-serif;letter-spacing:.04em;opacity:.9;margin-bottom:8px">RAIO-X DO LUCRO</div><h1>Oi! Vamos descobrir quanto você ganha de verdade?</h1><p>Em 5 passos rapidinhos este painel calcula quanto você ganha de verdade em cada atendimento.</p></div>
+  <div class="wcard"><h3>O que ele faz por você</h3><ul style="padding-left:20px;margin:8px 0 0;line-height:1.7">
+    <li>Mostra o <b>lucro do mês</b>, já tirando gastos e taxa da maquininha</li>
+    <li>Calcula <b>quanto de material vai em cada atendimento</b> (cola, fios, esmalte…)</li>
+    <li>Desconta o <b>estoque</b> sozinho e avisa quando está acabando</li>
+    <li>Puxa os <b>agendamentos do seu site</b></li></ul></div>
+  <div class="wcard"><h3>Tenha em mãos</h3><p class="tip" style="font-size:15px">Os preços dos seus serviços e quanto você pagou nos produtos que mais usa. Se não souber algo agora, pode pular: dá para arrumar depois.</p></div>
+  <button class="btn" data-act="wComecar" style="width:100%;min-height:56px;font-size:18px">Começar agora</button>
+  <button class="btn2" data-act="wExemplo" style="width:100%;margin-top:10px;justify-content:center">Quero ver um exemplo antes</button>`;
+}
+
+const PASSOS = ['Você', 'Serviços', 'Produtos', 'Rendimento', 'Cartão'];
+function renderWizard(){
+  const st = W.step, prog = PASSOS.map((_, i) => `<i class="${i < st ? 'on' : ''}"></i>`).join('');
+  const top = (t, p) => `<div class="wtop">${st <= 5 ? `<div class="prog">${prog}</div><div style="font-size:14px;opacity:.9">Passo ${st} de 5</div>` : ''}<h1 style="margin-top:6px">${t}</h1>${p ? `<p>${p}</p>` : ''}</div>`;
+  const nav = (prox = 'Próximo') => `<div class="wnav">${st > 1 ? '<button class="btn2" data-act="wVoltar">Voltar</button>' : '<button class="btn2" data-act="wSair">Sair</button>'}<button class="btn" data-act="wProximo">${prox}</button></div>`;
+  let h = '';
+  if (st === 1) {
+    h = top('Primeiro, se apresenta', 'Assim o painel fica com a sua cara.') + `<div class="wcard">
+      <label>Nome do seu espaço<input data-w="nome" value="${esc(W.nome)}" placeholder="Ex.: Studio Bela"></label>
+      <label style="margin:0">Seu nome<input data-w="prof" value="${esc(W.prof)}" placeholder="Ex.: Letícia"></label></div>
+      <div class="wcard"><h3>Com o que você trabalha?</h3><p class="tip" style="margin-bottom:12px">Toque em tudo que você faz.</p>
+      <div class="pick">${Object.entries(AREAS).map(([k, l]) => `<button data-act="wArea" data-id="${k}" aria-pressed="${!!W.areas[k]}">${l}</button>`).join('')}</div></div>` + nav();
+  }
+  if (st === 2) {
+    const grupos = Object.entries(AREAS).filter(([k]) => W.areas[k]).concat([['outro', 'Outros serviços']]);
+    h = top('Quais serviços você faz?', 'Marque os seus e coloque quanto você cobra hoje.') + grupos.map(([a, l]) => {
+      const itens = Object.entries(W.sv).filter(([, v]) => v.area === a);
+      if (a === 'outro' && !itens.length) return '';
+      return `<div class="wcard"><h3>${l}</h3>${itens.map(([k, v]) => `<div class="opt"><input type="checkbox" data-w="sv.${k}.on" ${v.on ? 'checked' : ''} aria-label="${esc(v.nome)}"><div>
+        ${a === 'outro' ? `<input data-w="sv.${k}.nome" value="${esc(v.nome)}" placeholder="Nome do serviço" style="width:100%;font-size:16px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:44px">` : `<b>${esc(v.nome)}</b>`}
+        ${v.on ? `<div class="f"><label>Cobra (R$)<input data-w="sv.${k}.preco" inputmode="decimal" value="${esc(v.preco)}" placeholder="Ex.: 150"></label><label>Leva (minutos)<input data-w="sv.${k}.dur" inputmode="numeric" value="${esc(v.dur)}"></label></div>` : ''}</div></div>`).join('')}</div>`;
+    }).join('') + `<button class="btn2" data-act="wAddServ" style="width:100%;justify-content:center">+ Outro serviço que não está na lista</button>
+      <p class="tip" style="margin-top:10px">Dica: use o mesmo nome que está no seu site de agendamento.</p>` + nav();
+  }
+  if (st === 3) {
+    const grupos = Object.entries(AREAS).filter(([k]) => W.areas[k]).concat([['outro', 'Outros produtos']]);
+    h = top('Quais produtos você usa?', 'Marque os produtos que gastam nos atendimentos e diga quanto pagou em cada um.') + grupos.map(([a, l]) => {
+      const itens = Object.entries(W.pd).filter(([, v]) => v.area === a);
+      if (a === 'outro' && !itens.length) return '';
+      return `<div class="wcard"><h3>${l}</h3>${itens.map(([k, v]) => `<div class="opt"><input type="checkbox" data-w="pd.${k}.on" ${v.on ? 'checked' : ''} aria-label="${esc(v.nome)}"><div>
+        ${a === 'outro' ? `<input data-w="pd.${k}.nome" value="${esc(v.nome)}" placeholder="Nome do produto" style="width:100%;font-size:16px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:44px">` : `<b>${esc(v.nome)}</b>`}
+        ${v.on ? `<div class="f"><label>Vem em<input data-w="pd.${k}.emb" value="${esc(v.emb)}"></label><label>Tamanho<input data-w="pd.${k}.tam" inputmode="decimal" value="${esc(v.tam)}" placeholder="se souber"></label>
+          <label>Medida<select data-w="pd.${k}.med">${MEDIDAS.map(m => `<option ${m === v.med ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+          <label>Pagou em 1 (R$)<input data-w="pd.${k}.preco" inputmode="decimal" value="${esc(v.preco)}" placeholder="Ex.: 89"></label><label>Quantos tem<input data-w="pd.${k}.qtd" inputmode="decimal" value="${esc(v.qtd)}"></label></div>` : ''}</div></div>`).join('')}</div>`;
+    }).join('') + `<button class="btn2" data-act="wAddProd" style="width:100%;justify-content:center">+ Outro produto que não está na lista</button>` + nav();
+  }
+  if (st === 4) {
+    const svs = wSvOn(), pds = wPdOn();
+    h = top('Quanto rende cada produto?', 'Não precisa saber de cabeça: responda quanto tempo o produto dura e o painel calcula pra você.') + (pds.length ? pds.map(([pk, v]) => {
+      const c = W.calc[pk] || {}, r = Math.round(num(c.sem) * num(c.cli));
+      return `<div class="wcard"><h3>${esc(v.nome)}</h3><p class="tip">1 ${esc(v.emb)}${num(v.tam) ? ` de ${esc(v.tam)} ${esc(v.med)}` : ''}${num(v.preco) ? ` · pagou ${brl(v.preco)}` : ''}</p>
+        <div class="calc"><div class="row" style="gap:6px">1 ${esc(v.emb)} dura <input data-w="calc.${pk}.sem" inputmode="decimal" value="${esc(c.sem || '')}" placeholder="3" aria-label="Semanas"> semanas, e eu atendo <input data-w="calc.${pk}.cli" inputmode="decimal" value="${esc(c.cli || '')}" placeholder="8" aria-label="Clientes por semana"> clientes por semana com ele.</div>
+          <div class="row" style="margin-top:8px"><span class="mute" data-calc="${pk}">${r ? `Rende uns <b>${r}</b> atendimentos` : ''}</span><button class="btn sm" data-act="wCalc" data-id="${pk}">Calcular</button></div></div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px">Usa em:</div>
+        ${svs.map(([sk, s]) => { const on = !!(W.us[pk] || {})[sk], rv = (W.rd[pk] || {})[sk] || '';
+          return `<div class="uso${on ? ' on' : ''}"><label class="ck" style="margin:0"><input type="checkbox" data-w="us.${pk}.${sk}" ${on ? 'checked' : ''}>${esc(s.nome)}</label>
+            ${on ? `<div class="row" style="margin-top:8px;gap:8px"><span class="mute">rende</span><input class="n" data-w="rd.${pk}.${sk}" inputmode="decimal" value="${esc(rv)}" aria-label="Atendimentos de ${esc(s.nome)}"><span class="mute">atendimentos</span></div><div class="res" data-res="${pk}.${sk}">${num(rv) ? esc(usoTxt(wProd(v), rv)) : ''}</div>` : ''}</div>`; }).join('')}</div>`;
+    }).join('') : `<div class="wcard"><p>Você não marcou nenhum produto. Tudo bem: o painel vai mostrar o lucro sem descontar material. Dá para cadastrar depois no Estoque.</p></div>`)
+      + `<p class="tip">Volume russo gasta mais cola que fio a fio? Mude o número só naquele serviço.</p>` + nav();
+  }
+  if (st === 5) {
+    h = top('Você aceita cartão?', 'A maquininha fica com um pedacinho de cada venda. O painel desconta isso pra você.') + `<div class="wcard">
+      <div class="pick"><button data-act="wCartao" data-id="sim" aria-pressed="${W.cartao === 'sim'}">Sim, aceito cartão</button><button data-act="wCartao" data-id="nao" aria-pressed="${W.cartao === 'nao'}">Só Pix e dinheiro</button></div>
+      ${W.cartao === 'sim' ? `<div class="grid2" style="margin-top:14px"><label>Taxa do débito (%)<input data-w="deb" inputmode="decimal" value="${esc(W.deb)}"></label><label>Taxa do crédito (%)<input data-w="cre" inputmode="decimal" value="${esc(W.cre)}"></label></div>
+        <p class="tip">Não sabe? Olhe no app da sua maquininha (InfinitePay, Mercado Pago, PagSeguro…). Os números aqui são só um ponto de partida.</p>` : ''}</div>` + nav('Concluir');
+  }
+  if (st === 6) {
+    const svs = S.servicos.map(s => { const c = custoServico(s), so = num(s.preco) - c; return {s, c, so, h: so / ((num(s.duracao) || 60) / 60)}; }).sort((a, b) => b.h - a.h);
+    h = top(`Pronto${S.config.profissional ? ', ' + esc(S.config.profissional) : ''}!`, 'Olha quanto sobra pra você em cada atendimento, já tirando o material:') +
+      `<div class="wcard">${svs.map(({s, c, so, h}) => `<div class="rend"><div><b>${esc(s.nome)}</b></div><div class="v">${brl(so)}</div><div class="mute">cobra ${brl(s.preco)} · material ${brl(c)} · rende ${brl(h)} por hora de trabalho</div></div>`).join('')}</div>
+      ${svs.length > 1 ? `<div class="wcard"><h3>O serviço que mais paga o seu tempo</h3><p class="big2" style="margin:6px 0 0">${esc(svs[0].s.nome)}</p><p class="tip">${brl(svs[0].h)} por hora. Vale divulgar mais ele!</p></div>` : ''}
+      <div class="wcard"><h3>Próximos passos</h3><ol style="padding-left:20px;margin:8px 0 0;line-height:1.7"><li>Lance seus gastos fixos (aluguel, luz…) em <b>Financeiro</b>.</li><li>Ligue o seu site em <b>Ajustes</b> para os agendamentos aparecerem sozinhos.</li><li>Depois de cada cliente, toque em <b>Concluir e receber</b>.</li></ol></div>
+      <button class="btn" data-act="wFim" style="width:100%;min-height:56px;font-size:18px">Ir para o meu painel</button>`;
+  }
+  $('#view').innerHTML = h;
+}
+function updWiz(){
+  for (const el of document.querySelectorAll('[data-res]')) { const [pk, sk] = el.dataset.res.split('.'); const rv = (W.rd[pk] || {})[sk]; el.textContent = num(rv) ? usoTxt(wProd(W.pd[pk]), rv) : ''; }
+  for (const el of document.querySelectorAll('[data-calc]')) { const c = W.calc[el.dataset.calc] || {}, r = Math.round(num(c.sem) * num(c.cli)); el.innerHTML = r ? `Rende uns <b>${r}</b> atendimentos` : ''; }
+}
+function wHandler(e){
+  if (modo !== 'wizard') return;
+  const el = e.target.closest('[data-w]'); if (!el) return;
+  const chk = el.type === 'checkbox';
+  if (chk && e.type !== 'change') return;
+  setW(el.dataset.w, chk ? el.checked : el.value);
+  if (chk || el.tagName === 'SELECT') {
+    const y = scrollY; renderWizard(); scrollTo(0, y);
+    if (chk && el.checked) { const nxt = document.querySelector(`[data-w^="${el.dataset.w.replace(/\.on$/, '.').replace(/^us\./, 'rd.')}"]:not([type=checkbox])`); nxt && nxt.focus({preventScroll:true}); }
+  } else updWiz();
+}
+document.addEventListener('input', wHandler);
+document.addEventListener('change', wHandler);
+function wValida(){
+  if (W.step === 1 && !Object.values(W.areas).some(Boolean)) { toast('Toque em pelo menos uma área que você trabalha.'); return false; }
+  if (W.step === 2) {
+    const on = wSvOn(); if (!on.length) { toast('Marque pelo menos um serviço.'); return false; }
+    const sem = on.filter(([, v]) => !num(v.preco)); if (sem.length) { toast(`Coloque quanto você cobra em: ${sem[0][1].nome}`); return false; }
+  }
+  if (W.step === 3) {
+    const semP = wPdOn().filter(([, v]) => !num(v.preco)); if (semP.length) { toast(`Coloque quanto você pagou em: ${semP[0][1].nome}`); return false; }
+    const svKeys = wSvOn().map(([k]) => k);
+    for (const [pk, v] of wPdOn()) if (!W.us[pk]) { W.us[pk] = {}; for (const sk of (v.usa || [])) if (svKeys.includes(sk)) W.us[pk][sk] = true; }
+  }
+  return true;
+}
+function concluirWizard(){
+  const svOn = wSvOn(), pdOn = wPdOn(), pid = {};
+  S.produtos = pdOn.map(([k, v]) => { const ex = S.produtos.find(p => norm(p.nome) === norm(v.nome)); const id = ex ? ex.id : uid() + k; pid[k] = id;
+    return {id, nome:v.nome.trim(), unidade:v.emb.trim() || 'unidade', tamanho:num(v.tam), medida:v.med, qtd:num(v.qtd), minimo:ex ? ex.minimo : 1, custo:num(v.preco)}; });
+  S.servicos = svOn.map(([k, v]) => { const ex = S.servicos.find(s => norm(s.nome) === norm(v.nome));
+    const materiais = pdOn.filter(([pk]) => (W.us[pk] || {})[k] && num((W.rd[pk] || {})[k]) > 0).map(([pk]) => ({produtoId:pid[pk], rende:num(W.rd[pk][k])}));
+    return {id: ex ? ex.id : uid() + k, nome:v.nome.trim(), preco:num(v.preco), duracao:num(v.dur) || 60, custoManual:0, materiais}; });
+  S.config = {...S.config, nome:W.nome.trim() || 'Meu Espaço', profissional:W.prof.trim(), taxaDebito: W.cartao === 'sim' ? num(W.deb) : 0, taxaCredito: W.cartao === 'sim' ? num(W.cre) : 0, setupFeito:true};
+  S.demo = false; persist(); W.step = 6; render(); scrollTo(0, 0);
+}
+Object.assign(ACTIONS, {
+  wComecar(){ abrirWizard(); },
+  wExemplo(){ seedDemo(); modo = 'app'; tab = 'financeiro'; render(); scrollTo(0, 0); },
+  wArea(k){ W.areas[k] = !W.areas[k]; renderWizard(); },
+  wProximo(){ if (!wValida()) return; if (W.step === 5) { concluirWizard(); return; } W.step++; if (W.step === 4 && !wPdOn().length) {} renderWizard(); scrollTo(0, 0); },
+  wVoltar(){ W.step--; renderWizard(); scrollTo(0, 0); },
+  wSair(){ if (S.servicos.length) { modo = 'app'; render(); } else { modo = 'boasvindas'; render(); } },
+  wAddServ(){ const k = 'xs' + (++W.n); W.sv[k] = {nome:'', area:'outro', dur:'60', preco:'', on:true}; renderWizard(); const i = document.querySelector(`[data-w="sv.${k}.nome"]`); i && (i.scrollIntoView({block:'center'}), i.focus()); },
+  wAddProd(){ const k = 'xp' + (++W.n); W.pd[k] = {nome:'', area:'outro', emb:'unidade', tam:'', med:'ml', preco:'', qtd:'1', on:true, usa:[]}; renderWizard(); const i = document.querySelector(`[data-w="pd.${k}.nome"]`); i && (i.scrollIntoView({block:'center'}), i.focus()); },
+  wCartao(v){ W.cartao = v; renderWizard(); },
+  wCalc(pk){
+    const c = W.calc[pk] || {}, r = Math.round(num(c.sem) * num(c.cli));
+    if (!r) { toast('Preencha quantas semanas dura e quantas clientes por semana.'); return; }
+    const us = W.us[pk] || {}, ks = Object.keys(us).filter(k => us[k]);
+    if (!ks.length) { toast('Marque em quais serviços você usa esse produto.'); return; }
+    W.rd[pk] = W.rd[pk] || {}; for (const k of ks) W.rd[pk][k] = String(r);
+    const y = scrollY; renderWizard(); scrollTo(0, y); toast(`Pronto: rende ${r} atendimentos.`);
+  },
+  wFim(){ modo = 'app'; tab = 'atendimentos'; render(); scrollTo(0, 0); }
+});
+
+/* ---------- dados de exemplo ---------- */
+function seedDemo(){
+  const P = (nome, unidade, tamanho, medida, qtd, minimo, custo) => ({id:uid() + nome.length, nome, unidade, tamanho, medida, qtd, minimo, custo});
+  const pr = {cola:P('Cola para cílios', 'frasco', 5, 'ml', 1, 1, 89), fios:P('Fios de cílios', 'caixa', 0, 'ml', 3, 2, 42), rem:P('Removedor de cola', 'pote', 15, 'g', 2, 1, 35),
+    henna:P('Henna', 'pote', 2, 'g', 2, 1, 38), linha:P('Linha para sobrancelha', 'rolo', 0, 'metros', 4, 2, 12), esm:P('Esmalte', 'vidro', 8, 'ml', 22, 10, 9.5),
+    lixa:P('Lixa descartável', 'pacote', 50, 'unidades', 1, 1, 30), alg:P('Algodão', 'pacote', 50, 'g', 1, 2, 8.9), gel:P('Gel construtor', 'pote', 24, 'g', 2, 1, 79)};
+  S.produtos = Object.values(pr);
+  const V = (nome, preco, duracao, materiais) => ({id:uid() + nome.length, nome, preco, duracao, custoManual:0, materiais:materiais.map(([p, r]) => ({produtoId:p.id, rende:r}))});
+  const sv = [V('Extensão de cílios fio a fio', 160, 120, [[pr.cola, 18], [pr.fios, 7]]), V('Volume russo', 200, 150, [[pr.cola, 12], [pr.fios, 4]]),
+    V('Manutenção de cílios', 90, 75, [[pr.cola, 30], [pr.fios, 12]]), V('Design de sobrancelha com henna', 55, 45, [[pr.henna, 12], [pr.linha, 10]]),
+    V('Manicure', 35, 45, [[pr.esm, 12], [pr.lixa, 50], [pr.alg, 20]]), V('Alongamento em gel', 150, 150, [[pr.gel, 8], [pr.lixa, 25], [pr.alg, 20]])];
+  S.servicos = sv;
+  const nomes = ['Ana Paula', 'Bruna', 'Camila Souza', 'Daniela', 'Fernanda Lima', 'Gabi', 'Juliana', 'Larissa', 'Mariana', 'Patrícia', 'Renata', 'Tati', 'Vanessa', 'Bia'];
+  const pags = ['pix', 'pix', 'credito', 'dinheiro', 'debito', 'pix'], hrs = ['09:00', '11:30', '14:00', '16:30'];
+  const [y, m] = hoje().split('-').map(Number); let k = 0; const at = [];
+  for (let d = 1; d <= 31; d++) {
+    const dt = new Date(y, m - 1, d); if (dt.getMonth() !== m - 1) break;
+    if (dt.getDay() === 0) continue;
+    const s = ymd(dt), futuro = s > hoje(); if (futuro && d % 2) continue;
+    const qtd = 2 + (d % 3);
+    for (let i = 0; i < qtd; i++) {
+      const srv = sv[(d + i * 3) % sv.length], pg = pags[k % pags.length], feito = s < hoje();
+      at.push({id:uid() + k, cliente:nomes[k % nomes.length], telefone:'', servicoId:srv.id, servico:srv.nome, duracao:srv.duracao, valor:srv.preco,
+        custo: feito ? custoServico(srv) : 0, data:s, hora:hrs[i % hrs.length], status: feito ? 'concluido' : 'agendado', pagamento: feito ? pg : '',
+        taxa: feito ? taxaDe(pg, srv.preco) : 0, baixas: [], origem: k % 3 ? 'site' : 'manual', obs:'', criado:Date.now()});
+      k++;
+    }
+  }
+  S.atendimentos = at;
+  const mm = hoje().slice(0, 8);
+  S.gastos = [['Aluguel da sala', 900, '05', 'Aluguel'], ['Conta de luz', 142.3, '10', 'Contas (luz, água, internet)'], ['Cola para cílios (2 frasco)', 178, '04', 'Produtos e materiais'],
+    ['Fios de cílios (3 caixa)', 126, '04', 'Produtos e materiais'], ['Impulsionar post no Instagram', 60, '12', 'Divulgação'], ['Gasolina', 120, '15', 'Transporte']]
+    .filter(g => mm + g[2] <= hoje()).map(([descricao, valor, d, categoria]) => ({id:uid() + d + descricao.length, descricao, valor, data:mm + d, categoria}));
+  S.config = {...DEFAULT_CONFIG, nome:'Studio Bela', profissional:'Exemplo'};
+  S.demo = true; persist();
+}
+
+/* ---------- início ---------- */
+if (!loadLocal() || (!S.servicos.length && !S.config.setupFeito)) modo = 'boasvindas';
+render();
+if (S.config.linkPlanilha) importarSite(true);
+}
+</script>
+</body>
+</html>
