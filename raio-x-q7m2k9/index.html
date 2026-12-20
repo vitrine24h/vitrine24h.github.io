@@ -231,6 +231,7 @@ body.wiz{padding-bottom:30px}
 .sn input{flex:1;font-size:16px;font-weight:600;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:var(--ink);min-height:48px}
 .sf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 0 36px}
 .sf label{margin:0;font-size:13px;font-weight:500;color:var(--mute)}
+.sf.fio .wide{grid-column:1/-1}
 .pre{display:flex;align-items:center;gap:6px;margin-top:4px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.06);padding:0 10px;min-height:46px}
 .pre i{font-style:normal;color:var(--mute);font-size:14px}
 .sf .pre select{border:0!important;background:transparent!important;box-shadow:none!important;padding:10px 0!important;min-height:0!important;margin:0!important;width:100%;font-size:16px;color:var(--ink)}
@@ -818,46 +819,89 @@ const SV_PRE = [
   ['mao','unhas','Manicure',45],['pes','unhas','Pedicure',50],['pem','unhas','Pé e mão',90],['agl','unhas','Alongamento em gel',150],['mgl','unhas','Manutenção do alongamento',90],['esg','unhas','Esmaltação em gel',60],
   ['lpe','estetica','Limpeza de pele',90],['dep','estetica','Depilação com cera',40],
   ['esc','cabelo','Escova',60],['hid','cabelo','Hidratação',60]];
+const GRUPOS = [
+  ['prep', 'Preparação', 'Os preparadores: o que limpa e deixa os fios prontos para receber a extensão.'],
+  ['desc', 'Descartáveis', 'Tudo que vai para o lixo depois de cada cliente. Parece pouco, mas soma no fim do mês.'],
+  ['cola', 'Cola', 'A estrela da extensão. Coloque a cola que você usa hoje.'],
+  ['fios', 'Fios de cílios', 'Cada caixa de fio que você usa, do jeito que vem escrito na caixa.'],
+  ['final', 'Finalização e remoção', 'O que você usa para fechar o atendimento ou tirar a extensão.'],
+  ['sobr', 'Sobrancelha', 'Os produtos que você usa nos serviços de sobrancelha.'],
+  ['unhas', 'Unhas', 'Os produtos que você usa nos serviços de unhas.'],
+  ['estet', 'Estética e depilação', 'Os produtos que você usa em estética e depilação.'],
+  ['cabelo', 'Cabelo', 'Os produtos que você usa nos serviços de cabelo.']];
+const C = ['cilios'], CS = ['cilios', 'sobrancelha'];
 const PD_PRE = [
-  ['cola','cilios','Cola para cílios','frasco',5,'ml',['ffa','vbr','vru','man']],
-  ['fios','cilios','Fios de cílios','caixa',0,'unidades',['ffa','vbr','vru','man']],
-  ['prim','cilios','Primer','frasco',15,'ml',['ffa','vbr','vru','man']],
-  ['remv','cilios','Removedor de cola','pote',15,'g',['rem','man']],
-  ['patch','cilios','Adesivo de gel para os olhos','pacote',50,'pares',['ffa','vbr','vru','man','lif']],
-  ['micro','cilios','Microbrush','pacote',100,'unidades',['ffa','vbr','vru','man','lif','rem']],
-  ['klif','cilios','Kit de lash lifting','kit',0,'ml',['lif']],
-  ['henna','sobrancelha','Henna','pote',2,'g',['dhe']],
-  ['linha','sobrancelha','Linha','rolo',0,'metros',['dsg','dhe']],
-  ['kbla','sobrancelha','Kit de brow lamination','kit',0,'ml',['bla']],
-  ['esm','unhas','Esmalte','vidro',8,'ml',['mao','pes','pem']],
-  ['acet','unhas','Acetona / removedor','frasco',500,'ml',['mao','pes','pem','esg','mgl']],
-  ['lixa','unhas','Lixas','pacote',50,'unidades',['mao','pes','pem','agl','mgl','esg']],
-  ['alg','unhas','Algodão','pacote',50,'g',['mao','pes','pem','esg']],
-  ['gelc','unhas','Gel construtor','pote',24,'g',['agl','mgl']],
-  ['gele','unhas','Esmalte em gel','frasco',10,'ml',['esg','agl','mgl']],
-  ['cera','estetica','Cera depilatória','lata',400,'g',['dep']],
-  ['masc','estetica','Máscara facial','pote',250,'g',['lpe']],
-  ['mhid','cabelo','Máscara de hidratação','pote',1000,'g',['hid']],
-  ['term','cabelo','Protetor térmico','frasco',200,'ml',['esc','hid']]];
+  ['shamp', C, 'prep', 'Shampoo de cílios', 'frasco', 50, 'ml'],
+  ['prim', C, 'prep', 'Primer', 'frasco', 15, 'ml'],
+  ['demaq', CS, 'prep', 'Demaquilante', 'frasco', 100, 'ml'],
+  ['soro', C, 'prep', 'Soro fisiológico', 'frasco', 250, 'ml'],
+  ['micro', CS, 'desc', 'Microbrush', 'pacote', 100, 'unidades'],
+  ['escov', CS, 'desc', 'Escovinha descartável', 'pacote', 50, 'unidades'],
+  ['pinc', C, 'desc', 'Pincel de limpeza (aplicador de boca)', 'pacote', 50, 'unidades'],
+  ['pad', C, 'desc', 'Adesivo de gel para os olhos (pad)', 'pacote', 50, 'pares'],
+  ['fita', C, 'desc', 'Fita micropore', 'rolo', 10, 'metros'],
+  ['anel', C, 'desc', 'Anel de cola', 'pacote', 100, 'unidades'],
+  ['haste', ['cilios', 'sobrancelha', 'estetica'], 'desc', 'Hastes de algodão (cotonete)', 'caixa', 75, 'unidades'],
+  ['luva', ['cilios', 'sobrancelha', 'unhas', 'estetica'], 'desc', 'Luvas', 'caixa', 100, 'unidades'],
+  ['mascd', ['cilios', 'sobrancelha', 'unhas', 'estetica'], 'desc', 'Máscara descartável', 'caixa', 50, 'unidades'],
+  ['touca', ['cilios', 'estetica'], 'desc', 'Touca descartável', 'pacote', 100, 'unidades'],
+  ['lencol', ['cilios', 'sobrancelha', 'estetica'], 'desc', 'Lençol descartável de maca', 'rolo', 50, 'metros'],
+  ['lixa', ['unhas'], 'desc', 'Lixas', 'pacote', 50, 'unidades'],
+  ['palito', ['unhas'], 'desc', 'Palitos', 'pacote', 100, 'unidades'],
+  ['alg', ['unhas', 'estetica'], 'desc', 'Algodão', 'pacote', 50, 'g'],
+  ['papel', ['unhas', 'estetica', 'cabelo'], 'desc', 'Papel toalha', 'pacote', 200, 'unidades'],
+  ['cola', C, 'cola', 'Cola para cílios', 'frasco', 5, 'ml'],
+  ['sela', C, 'final', 'Selante / finalizador', 'frasco', 10, 'ml'],
+  ['remv', C, 'final', 'Removedor de cola', 'pote', 15, 'g'],
+  ['klif', C, 'final', 'Kit de lash lifting', 'kit', 0, 'ml'],
+  ['henna', ['sobrancelha'], 'sobr', 'Henna', 'pote', 2, 'g'],
+  ['tint', ['sobrancelha'], 'sobr', 'Coloração para sobrancelha', 'tubo', 15, 'ml'],
+  ['linha', ['sobrancelha'], 'sobr', 'Linha', 'rolo', 0, 'metros'],
+  ['kbla', ['sobrancelha'], 'sobr', 'Kit de brow lamination', 'kit', 0, 'ml'],
+  ['esm', ['unhas'], 'unhas', 'Esmalte', 'vidro', 8, 'ml'],
+  ['acet', ['unhas'], 'unhas', 'Acetona / removedor', 'frasco', 500, 'ml'],
+  ['basec', ['unhas'], 'unhas', 'Base e top coat', 'frasco', 10, 'ml'],
+  ['gelc', ['unhas'], 'unhas', 'Gel construtor', 'pote', 24, 'g'],
+  ['gele', ['unhas'], 'unhas', 'Esmalte em gel', 'frasco', 10, 'ml'],
+  ['cera', ['estetica'], 'estet', 'Cera depilatória', 'lata', 400, 'g'],
+  ['mascf', ['estetica'], 'estet', 'Máscara facial', 'pote', 250, 'g'],
+  ['mhid', ['cabelo'], 'cabelo', 'Máscara de hidratação', 'pote', 1000, 'g'],
+  ['term', ['cabelo'], 'cabelo', 'Protetor térmico', 'frasco', 200, 'ml']];
+const TIPOS_FIO = ['Fio a fio (clássico)', 'Volume brasileiro (YY)', 'Volume egípcio (W)', 'Fans prontos (3D, 4D, 5D…)', 'Fios para volume russo', 'Tufos', 'Outro'];
+const CURVAS = ['B', 'C', 'CC', 'D', 'DD', 'L', 'LC', 'M', 'U'];
+const ESPS = ['0,03', '0,05', '0,07', '0,10', '0,12', '0,15', '0,18', '0,20', '0,25'];
+const opts = (lista, v, vazio) => `<option value="" ${v ? '' : 'selected'}>${vazio}</option>` + lista.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('');
 let W = null;
 function novoW(){
-  W = {step:1, nome: S.config.nome === DEFAULT_CONFIG.nome ? '' : S.config.nome, prof:S.config.profissional || '', areas:{}, sv:{}, pd:{}, rd:{}, us:{}, calc:{}, cartao:'sim',
-    deb:String(S.config.taxaDebito || 1.99).replace('.', ','), cre:String(S.config.taxaCredito || 4.99).replace('.', ','), n:0};
+  W = {step:1, nome: S.config.nome === DEFAULT_CONFIG.nome ? '' : S.config.nome, prof:S.config.profissional || '', areas:{}, sv:{}, pd:{}, fi:{}, rd:{}, us:{}, calc:{}, cartao:'sim',
+    deb:String(S.config.taxaDebito || 1.99).replace('.', ','), cre:String(S.config.taxaCredito || 4.99).replace('.', ','), n:3};
   for (let i = 1; i <= 3; i++) W.sv['s' + i] = {nome:'', dur:'', preco:''};
-  W.n = 3;
-  for (const [k, a, n, e, t, m, u] of PD_PRE) W.pd[k] = {nome:n, area:a, emb:e, tam:t ? String(t) : '', med:m, preco:'', qtd:'1', on:false, usa:u};
+  W.fi.f1 = {tipo:'', curva:'', esp:'', tam:'', preco:'', qtd:'1'};
+  for (const [k, ar, g, n, e, t, m] of PD_PRE) W.pd[k] = {nome:n, areas:ar, grupo:g, emb:e, tam:t ? String(t) : '', med:m, preco:'', qtd:'1', on:false};
 }
 function abrirWizard(){ novoW(); modo = 'wizard'; render(); scrollTo(0, 0); }
 function setW(path, val){ const ks = path.split('.'); let o = W; for (const k of ks.slice(0, -1)) o = o[k] = o[k] || {}; o[ks[ks.length - 1]] = val; }
 const wSvOn = () => Object.entries(W.sv).filter(([, v]) => v.nome.trim());
-const wPdOn = () => Object.entries(W.pd).filter(([, v]) => v.on && v.nome.trim() && (W.areas[v.area] || v.area === 'outro'));
+const naArea = v => v.areas.includes('outro') || v.areas.some(a => W.areas[a]);
+const fioNome = f => ['Fios', f.tipo, f.curva && 'curvatura ' + f.curva, f.esp, f.tam].filter(Boolean).join(' · ');
+const wFios = () => Object.entries(W.fi).filter(([, f]) => f.tipo).map(([k, f]) => ['F' + k, {nome:fioNome(f), grupo:'fios', emb:'caixa', tam:'', med:'unidades', preco:f.preco, qtd:f.qtd, fio:f}]);
+const wPdOn = () => {
+  const pd = Object.entries(W.pd).filter(([, v]) => v.on && v.nome.trim() && naArea(v));
+  const ordem = GRUPOS.map(([g]) => g);
+  return [...pd, ...wFios()].sort((a, b) => ordem.indexOf(a[1].grupo) - ordem.indexOf(b[1].grupo));
+};
+const wItem = pk => pk[0] === 'F' && W.fi[pk.slice(1)] ? wFios().find(([k]) => k === pk)[1] : W.pd[pk];
 const wProd = v => ({unidade:v.emb || 'embalagem', tamanho:num(v.tam), medida:v.med, custo:num(v.preco)});
+function wSteps(){
+  const g = GRUPOS.filter(([k]) => k === 'fios' ? W.areas.cilios : Object.values(W.pd).some(v => v.grupo === k && naArea(v))).map(([k]) => 'g:' + k);
+  return ['voce', 'servicos', ...g, 'rend', 'cartao'];
+}
 
 function renderBoasVindas(){
-  $('#view').innerHTML = `<div class="wtop"><div style="font:600 14px Sora,sans-serif;letter-spacing:.04em;opacity:.9;margin-bottom:8px">RAIO-X DO LUCRO</div><h1>Oi! Vamos descobrir quanto você ganha de verdade?</h1><p>Em 5 passos rapidinhos este painel calcula quanto você ganha de verdade em cada atendimento.</p></div>
+  $('#view').innerHTML = `<div class="wtop"><div style="font:600 14px Sora,sans-serif;letter-spacing:.04em;opacity:.9;margin-bottom:8px">RAIO-X DO LUCRO</div><h1>Oi! Vamos descobrir quanto você ganha de verdade?</h1><p>Em poucos passos este painel calcula quanto você ganha de verdade em cada atendimento.</p></div>
   <div class="wcard"><h3>O que ele faz por você</h3><ul style="padding-left:20px;margin:8px 0 0;line-height:1.7">
     <li>Mostra o <b>lucro do mês</b>, já tirando gastos e taxa da maquininha</li>
-    <li>Calcula <b>quanto de material vai em cada atendimento</b> (cola, fios, esmalte…)</li>
+    <li>Calcula <b>quanto de material vai em cada atendimento</b> (cola, fios, descartáveis…)</li>
     <li>Desconta o <b>estoque</b> sozinho e avisa quando está acabando</li>
     <li>Puxa os <b>agendamentos do seu site</b></li></ul></div>
   <div class="wcard"><h3>Tenha em mãos</h3><p class="tip" style="font-size:15px">Os preços dos seus serviços e quanto você pagou nos produtos que mais usa. Se não souber algo agora, pode pular: dá para arrumar depois.</p></div>
@@ -865,20 +909,22 @@ function renderBoasVindas(){
   <button class="btn2" data-act="wExemplo" style="width:100%;margin-top:10px;justify-content:center">Quero ver um exemplo antes</button>`;
 }
 
-const PASSOS = ['Você', 'Serviços', 'Produtos', 'Rendimento', 'Cartão'];
+const inputCss = 'width:100%;font-size:16px;padding:9px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:var(--ink);min-height:44px';
 function renderWizard(){
-  const st = W.step, prog = PASSOS.map((_, i) => `<i class="${i < st ? 'on' : ''}"></i>`).join('');
-  const top = (t, p) => `<div class="wtop">${st <= 5 ? `<div class="prog">${prog}</div><div style="font-size:14px;opacity:.9">Passo ${st} de 5</div>` : ''}<h1 style="margin-top:6px">${t}</h1>${p ? `<p>${p}</p>` : ''}</div>`;
+  const steps = wSteps(), st = W.step, key = W.fim ? 'fim' : steps[st - 1], total = steps.length;
+  const prog = steps.map((_, i) => `<i class="${i < st ? 'on' : ''}"></i>`).join('');
+  const gs = steps.filter(s => s.startsWith('g:')), gi = gs.indexOf(key);
+  const top = (t, p, kick) => `<div class="wtop">${key !== 'fim' ? `<div class="prog">${prog}</div><div style="font-size:14px;opacity:.9">Passo ${st} de ${total}${kick ? ' · ' + kick : ''}</div>` : ''}<h1 style="margin-top:6px">${t}</h1>${p ? `<p>${p}</p>` : ''}</div>`;
   const nav = (prox = 'Próximo') => `<div class="wnav">${st > 1 ? '<button class="btn2" data-act="wVoltar">Voltar</button>' : '<button class="btn2" data-act="wSair">Sair</button>'}<button class="btn" data-act="wProximo">${prox}</button></div>`;
   let h = '';
-  if (st === 1) {
+  if (key === 'voce') {
     h = top('Primeiro, se apresenta', 'Assim o painel fica com a sua cara.') + `<div class="wcard">
       <label>Nome do seu espaço<input data-w="nome" value="${esc(W.nome)}" placeholder="Ex.: Studio Bela"></label>
       <label style="margin:0">Seu nome<input data-w="prof" value="${esc(W.prof)}" placeholder="Ex.: Letícia"></label></div>
       <div class="wcard"><h3>Com o que você trabalha?</h3><p class="tip" style="margin-bottom:12px">Toque em tudo que você faz.</p>
       <div class="pick">${Object.entries(AREAS).map(([k, l]) => `<button data-act="wArea" data-id="${k}" aria-pressed="${!!W.areas[k]}">${l}</button>`).join('')}</div></div>` + nav();
   }
-  if (st === 2) {
+  if (key === 'servicos') {
     const usados = new Set(Object.values(W.sv).map(v => norm(v.nome)));
     const ideias = SV_PRE.filter(([, ar, n]) => W.areas[ar] && !usados.has(norm(n))).map(([, , n, d]) => [n, d]);
     const linhas = Object.entries(W.sv).map(([k, v], i) => `<div class="srow">
@@ -890,23 +936,35 @@ function renderWizard(){
       ${ideias.length ? `<div class="wcard"><h3 style="font-size:16px">Sem ideia de nome? Toque para adicionar</h3><p class="tip" style="margin-bottom:10px">Depois você pode mudar o nome como quiser.</p><div class="pick">${ideias.map(([n, d]) => `<button data-act="wIdeia" data-id="${esc(n)}|${d}">+ ${esc(n)}</button>`).join('')}</div></div>` : ''}
       <p class="tip">Dica: use o mesmo nome que está no seu site de agendamento. Linhas em branco são ignoradas.</p>` + nav();
   }
-  if (st === 3) {
-    const grupos = Object.entries(AREAS).filter(([k]) => W.areas[k]).concat([['outro', 'Outros produtos']]);
-    h = top('Quais produtos você usa?', 'Marque os produtos que gastam nos atendimentos e diga quanto pagou em cada um.') + grupos.map(([a, l]) => {
-      const itens = Object.entries(W.pd).filter(([, v]) => v.area === a);
-      if (a === 'outro' && !itens.length) return '';
-      return `<div class="wcard"><h3>${l}</h3>${itens.map(([k, v]) => `<div class="opt"><input type="checkbox" data-w="pd.${k}.on" ${v.on ? 'checked' : ''} aria-label="${esc(v.nome)}"><div>
-        ${a === 'outro' ? `<input data-w="pd.${k}.nome" value="${esc(v.nome)}" placeholder="Nome do produto" style="width:100%;font-size:16px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:44px">` : `<b>${esc(v.nome)}</b>`}
-        ${v.on ? `<div class="f"><label>Vem em<input data-w="pd.${k}.emb" value="${esc(v.emb)}"></label><label>Tamanho<input data-w="pd.${k}.tam" inputmode="decimal" value="${esc(v.tam)}" placeholder="se souber"></label>
-          <label>Medida<select data-w="pd.${k}.med">${MEDIDAS.map(m => `<option ${m === v.med ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
-          <label>Pagou em 1 (R$)<input data-w="pd.${k}.preco" inputmode="decimal" value="${esc(v.preco)}" placeholder="Ex.: 89"></label><label>Quantos tem<input data-w="pd.${k}.qtd" inputmode="decimal" value="${esc(v.qtd)}"></label></div>` : ''}</div></div>`).join('')}</div>`;
-    }).join('') + `<button class="btn2" data-act="wAddProd" style="width:100%;justify-content:center">+ Outro produto que não está na lista</button>` + nav();
+  if (key === 'g:fios') {
+    const linhas = Object.entries(W.fi).map(([k, f], i) => `<div class="srow">
+      <div class="sn"><span class="num">${i + 1}</span><select data-w="fi.${k}.tipo" style="${inputCss};font-weight:600" aria-label="Tipo do fio ${i + 1}">${opts(TIPOS_FIO, f.tipo, 'Escolha o tipo do fio')}</select><button class="x" data-act="wTirarFio" data-id="${k}" aria-label="Tirar fio">✕</button></div>
+      ${f.tipo ? `<div class="sf fio">
+        <label>Curvatura<span class="pre"><select data-w="fi.${k}.curva">${opts(CURVAS, f.curva, 'Escolha')}</select></span></label>
+        <label>Espessura<span class="pre"><select data-w="fi.${k}.esp">${opts(ESPS, f.esp, 'Escolha')}</select></span></label>
+        <label class="wide">Tamanho<span class="pre"><input data-w="fi.${k}.tam" value="${esc(f.tam)}" placeholder="Ex.: mix 8 a 14 mm, ou 11 mm"></span></label>
+        <label>Preço da caixa<span class="pre"><i>R$</i><input data-w="fi.${k}.preco" inputmode="decimal" value="${esc(f.preco)}" placeholder="0,00"></span></label>
+        <label>Caixas que tem<span class="pre"><input data-w="fi.${k}.qtd" inputmode="decimal" value="${esc(f.qtd)}"></span></label></div>` : ''}</div>`).join('');
+    h = top('Seus fios de cílios', 'Coloque cada caixa de fio que você usa. É só copiar o que está escrito na caixa.', 'Produtos ' + (gi + 1) + ' de ' + gs.length) +
+      `<div class="wcard"><h3 style="font-size:16px">Como preencher</h3><p class="tip">Um exemplo: <b style="color:var(--ink)">Volume brasileiro (YY)</b> · curvatura <b style="color:var(--ink)">D</b> · espessura <b style="color:var(--ink)">0,07</b> · tamanho <b style="color:var(--ink)">mix 8 a 14 mm</b> · <b style="color:var(--ink)">R$ 45</b> a caixa. Se você usa duas curvaturas ou dois tamanhos diferentes, coloque cada caixa numa linha.</p></div>
+      <div class="wcard">${linhas}<button class="btn2" data-act="wAddFio" style="width:100%;justify-content:center;margin-top:12px">+ Adicionar outra caixa de fio</button></div>` + nav();
+  } else if (key && key.startsWith('g:')) {
+    const g = key.slice(2), [, titulo, sub] = GRUPOS.find(([k]) => k === g);
+    const itens = Object.entries(W.pd).filter(([, v]) => v.grupo === g && naArea(v));
+    h = top(titulo, sub, 'Produtos ' + (gi + 1) + ' de ' + gs.length) + `<div class="wcard"><p class="tip" style="margin:0 0 4px">Marque os que você usa e diga quanto pagou em cada um.</p>${itens.map(([k, v]) => `<div class="opt"><input type="checkbox" data-w="pd.${k}.on" ${v.on ? 'checked' : ''} aria-label="${esc(v.nome || 'Produto')}"><div>
+        ${v.areas.includes('outro') ? `<input data-w="pd.${k}.nome" value="${esc(v.nome)}" placeholder="Nome do produto" style="${inputCss}">` : `<b>${esc(v.nome)}</b>`}
+        ${v.on ? `<div class="f"><label>Pagou em 1 (R$)<input data-w="pd.${k}.preco" inputmode="decimal" value="${esc(v.preco)}" placeholder="Ex.: 89"></label><label>Vem em<input data-w="pd.${k}.emb" value="${esc(v.emb)}"></label>
+          <label>Tamanho<input data-w="pd.${k}.tam" inputmode="decimal" value="${esc(v.tam)}" placeholder="se souber"></label><label>Medida<select data-w="pd.${k}.med">${MEDIDAS.map(m => `<option ${m === v.med ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+          <label>Quantos tem<input data-w="pd.${k}.qtd" inputmode="decimal" value="${esc(v.qtd)}"></label></div>` : ''}</div></div>`).join('')}
+        <button class="btn2" data-act="wAddProd" data-id="${g}" style="width:100%;justify-content:center;margin-top:12px">+ Outro produto de ${esc(titulo.toLowerCase())}</button></div>
+        <p class="tip">Não usa nenhum destes? Pode tocar em Próximo.</p>` + nav();
   }
-  if (st === 4) {
-    const svs = wSvOn(), pds = wPdOn();
+  if (key === 'rend') {
+    const svs = wSvOn(), pds = wPdOn(); let ult = '';
     h = top('Quanto rende cada produto?', 'Não precisa saber de cabeça: responda quanto tempo o produto dura e o painel calcula pra você.') + (pds.length ? pds.map(([pk, v]) => {
       const c = W.calc[pk] || {}, r = Math.round(num(c.sem) * num(c.cli));
-      return `<div class="wcard"><h3>${esc(v.nome)}</h3><p class="tip">1 ${esc(v.emb)}${num(v.tam) ? ` de ${esc(v.tam)} ${esc(v.med)}` : ''}${num(v.preco) ? ` · pagou ${brl(v.preco)}` : ''}</p>
+      const cab = v.grupo !== ult ? (ult = v.grupo, `<h2 class="sec" style="margin:22px 0 10px">${esc(GRUPOS.find(([k]) => k === v.grupo)[1])}</h2>`) : '';
+      return cab + `<div class="wcard"><h3>${esc(v.nome)}</h3><p class="tip">1 ${esc(v.emb)}${num(v.tam) ? ` de ${esc(v.tam)} ${esc(v.med)}` : ''}${num(v.preco) ? ` · pagou ${brl(v.preco)}` : ''}</p>
         <div class="calc"><div class="row" style="gap:6px">1 ${esc(v.emb)} dura <input data-w="calc.${pk}.sem" inputmode="decimal" value="${esc(c.sem || '')}" placeholder="3" aria-label="Semanas"> semanas, e eu atendo <input data-w="calc.${pk}.cli" inputmode="decimal" value="${esc(c.cli || '')}" placeholder="8" aria-label="Clientes por semana"> clientes por semana com ele.</div>
           <div class="row" style="margin-top:8px"><span class="mute" data-calc="${pk}">${r ? `Rende uns <b>${r}</b> atendimentos` : ''}</span><button class="btn sm" data-act="wCalc" data-id="${pk}">Calcular</button></div></div>
         <div style="font-size:14px;font-weight:600;margin-bottom:2px">Em quais serviços você usa?</div><p class="tip" style="margin:0 0 8px">Toque nos serviços que gastam este produto.</p>
@@ -916,13 +974,13 @@ function renderWizard(){
     }).join('') : `<div class="wcard"><p>Você não marcou nenhum produto. Tudo bem: o painel vai mostrar o lucro sem descontar material. Dá para cadastrar depois no Estoque.</p></div>`)
       + `<p class="tip">Um serviço gasta mais produto que outro? Mude o número só nele.</p>` + nav();
   }
-  if (st === 5) {
+  if (key === 'cartao') {
     h = top('Você aceita cartão?', 'A maquininha fica com um pedacinho de cada venda. O painel desconta isso pra você.') + `<div class="wcard">
       <div class="pick"><button data-act="wCartao" data-id="sim" aria-pressed="${W.cartao === 'sim'}">Sim, aceito cartão</button><button data-act="wCartao" data-id="nao" aria-pressed="${W.cartao === 'nao'}">Só Pix e dinheiro</button></div>
       ${W.cartao === 'sim' ? `<div class="grid2" style="margin-top:14px"><label>Taxa do débito (%)<input data-w="deb" inputmode="decimal" value="${esc(W.deb)}"></label><label>Taxa do crédito (%)<input data-w="cre" inputmode="decimal" value="${esc(W.cre)}"></label></div>
         <p class="tip">Não sabe? Olhe no app da sua maquininha (InfinitePay, Mercado Pago, PagSeguro…). Os números aqui são só um ponto de partida.</p>` : ''}</div>` + nav('Concluir');
   }
-  if (st === 6) {
+  if (key === 'fim') {
     const svs = S.servicos.map(s => { const c = custoServico(s), so = num(s.preco) - c; return {s, c, so, h: so / ((num(s.duracao) || 60) / 60)}; }).sort((a, b) => b.h - a.h);
     h = top(`Pronto${S.config.profissional ? ', ' + esc(S.config.profissional) : ''}!`, 'Olha quanto sobra pra você em cada atendimento, já tirando o material:') +
       `<div class="wcard">${svs.map(({s, c, so, h}) => `<div class="rend"><div><b>${esc(s.nome)}</b></div><div class="v">${brl(so)}</div><div class="mute">cobra ${brl(s.preco)} · material ${brl(c)} · rende ${brl(h)} por hora de trabalho</div></div>`).join('')}</div>
@@ -933,7 +991,7 @@ function renderWizard(){
   $('#view').innerHTML = h;
 }
 function updWiz(){
-  for (const el of document.querySelectorAll('[data-res]')) { const [pk, sk] = el.dataset.res.split('.'); const rv = (W.rd[pk] || {})[sk]; el.textContent = num(rv) ? usoTxt(wProd(W.pd[pk]), rv) : ''; }
+  for (const el of document.querySelectorAll('[data-res]')) { const [pk, sk] = el.dataset.res.split('.'); const rv = (W.rd[pk] || {})[sk], it = wItem(pk); el.textContent = num(rv) && it ? usoTxt(wProd(it), rv) : ''; }
   for (const el of document.querySelectorAll('[data-calc]')) { const c = W.calc[el.dataset.calc] || {}, r = Math.round(num(c.sem) * num(c.cli)); el.innerHTML = r ? `Rende uns <b>${r}</b> atendimentos` : ''; }
 }
 function wHandler(e){
@@ -941,6 +999,7 @@ function wHandler(e){
   const el = e.target.closest('[data-w]'); if (!el) return;
   const chk = el.type === 'checkbox';
   if (chk && e.type !== 'change') return;
+  if (el.tagName === 'SELECT' && e.type !== 'change') return;
   setW(el.dataset.w, chk ? el.checked : el.value);
   if (chk || el.tagName === 'SELECT') {
     const y = scrollY; renderWizard(); scrollTo(0, y);
@@ -950,33 +1009,37 @@ function wHandler(e){
 document.addEventListener('input', wHandler);
 document.addEventListener('change', wHandler);
 function wValida(){
-  if (W.step === 1 && !Object.values(W.areas).some(Boolean)) { toast('Toque em pelo menos uma área que você trabalha.'); return false; }
-  if (W.step === 2) {
+  const key = wSteps()[W.step - 1];
+  if (key === 'voce' && !Object.values(W.areas).some(Boolean)) { toast('Toque em pelo menos uma área que você trabalha.'); return false; }
+  if (key === 'servicos') {
     const on = wSvOn(); if (!on.length) { toast('Escreva pelo menos um serviço.'); return false; }
     const sem = on.filter(([, v]) => !num(v.preco)); if (sem.length) { toast(`Coloque quanto você cobra em: ${sem[0][1].nome}`); return false; }
     const semT = on.filter(([, v]) => !num(v.dur)); if (semT.length) { toast(`Coloque quanto tempo leva: ${semT[0][1].nome}`); const i = document.querySelector(`[data-w="sv.${semT[0][0]}.dur"]`); i && i.focus(); return false; }
   }
-  if (W.step === 3) {
-    const semP = wPdOn().filter(([, v]) => !num(v.preco)); if (semP.length) { toast(`Coloque quanto você pagou em: ${semP[0][1].nome}`); return false; }
-    for (const [pk] of wPdOn()) if (!W.us[pk]) W.us[pk] = {};
+  if (key === 'g:fios') {
+    const sem = wFios().filter(([, v]) => !num(v.preco)); if (sem.length) { toast('Coloque o preço da caixa de cada fio.'); return false; }
+  } else if (key && key.startsWith('g:')) {
+    const g = key.slice(2), semP = wPdOn().filter(([, v]) => v.grupo === g && !num(v.preco)); if (semP.length) { toast(`Coloque quanto você pagou em: ${semP[0][1].nome || 'o produto novo'}`); return false; }
+    const semN = Object.values(W.pd).filter(v => v.grupo === g && v.on && !v.nome.trim()); if (semN.length) { toast('Dê um nome ao produto novo, ou desmarque ele.'); return false; }
   }
+  if (wSteps()[W.step] === 'rend') for (const [pk] of wPdOn()) if (!W.us[pk]) W.us[pk] = {};
   return true;
 }
 function concluirWizard(){
   const svOn = wSvOn(), pdOn = wPdOn(), pid = {};
   S.produtos = pdOn.map(([k, v]) => { const ex = S.produtos.find(p => norm(p.nome) === norm(v.nome)); const id = ex ? ex.id : uid() + k; pid[k] = id;
-    return {id, nome:v.nome.trim(), unidade:v.emb.trim() || 'unidade', tamanho:num(v.tam), medida:v.med, qtd:num(v.qtd), minimo:ex ? ex.minimo : 1, custo:num(v.preco)}; });
+    return {id, nome:v.nome.trim(), unidade:(v.emb || '').trim() || 'unidade', tamanho:num(v.tam), medida:v.med, qtd:num(v.qtd), minimo:ex ? ex.minimo : 0.2, custo:num(v.preco), grupo:v.grupo}; });
   S.servicos = svOn.map(([k, v]) => { const ex = S.servicos.find(s => norm(s.nome) === norm(v.nome));
     const materiais = pdOn.filter(([pk]) => (W.us[pk] || {})[k] && num((W.rd[pk] || {})[k]) > 0).map(([pk]) => ({produtoId:pid[pk], rende:num(W.rd[pk][k])}));
     return {id: ex ? ex.id : uid() + k, nome:v.nome.trim(), preco:num(v.preco), duracao:num(v.dur) || 60, custoManual:0, materiais}; });
   S.config = {...S.config, nome:W.nome.trim() || 'Meu Espaço', profissional:W.prof.trim(), taxaDebito: W.cartao === 'sim' ? num(W.deb) : 0, taxaCredito: W.cartao === 'sim' ? num(W.cre) : 0, setupFeito:true};
-  S.demo = false; persist(); W.step = 6; render(); scrollTo(0, 0);
+  S.demo = false; persist(); W.fim = true; render(); scrollTo(0, 0);
 }
 Object.assign(ACTIONS, {
   wComecar(){ abrirWizard(); },
   wExemplo(){ seedDemo(); modo = 'app'; tab = 'financeiro'; render(); scrollTo(0, 0); },
   wArea(k){ W.areas[k] = !W.areas[k]; renderWizard(); },
-  wProximo(){ if (!wValida()) return; if (W.step === 5) { concluirWizard(); return; } W.step++; if (W.step === 4 && !wPdOn().length) {} renderWizard(); scrollTo(0, 0); },
+  wProximo(){ if (!wValida()) return; if (W.step >= wSteps().length) { concluirWizard(); return; } W.step++; renderWizard(); scrollTo(0, 0); },
   wVoltar(){ W.step--; renderWizard(); scrollTo(0, 0); },
   wSair(){ if (S.servicos.length) { modo = 'app'; render(); } else { modo = 'boasvindas'; render(); } },
   wAddServ(){ const k = 's' + (++W.n); W.sv[k] = {nome:'', dur:'', preco:''}; renderWizard(); const i = document.querySelector(`[data-w="sv.${k}.nome"]`); i && (i.scrollIntoView({block:'center'}), i.focus()); },
@@ -988,7 +1051,9 @@ Object.assign(ACTIONS, {
     const y = scrollY; renderWizard(); scrollTo(0, y);
     const i = document.querySelector(`[data-w="sv.${k}.preco"]`); i && i.focus({preventScroll:true});
   },
-  wAddProd(){ const k = 'xp' + (++W.n); W.pd[k] = {nome:'', area:'outro', emb:'unidade', tam:'', med:'ml', preco:'', qtd:'1', on:true, usa:[]}; renderWizard(); const i = document.querySelector(`[data-w="pd.${k}.nome"]`); i && (i.scrollIntoView({block:'center'}), i.focus()); },
+  wAddFio(){ const k = 'f' + (++W.n); W.fi[k] = {tipo:'', curva:'', esp:'', tam:'', preco:'', qtd:'1'}; renderWizard(); const i = document.querySelector(`[data-w="fi.${k}.tipo"]`); i && (i.scrollIntoView({block:'center'}), i.focus()); },
+  wTirarFio(k){ delete W.fi[k]; for (const o of [W.us, W.rd, W.calc]) delete o['F' + k]; if (!Object.keys(W.fi).length) W.fi['f' + (++W.n)] = {tipo:'', curva:'', esp:'', tam:'', preco:'', qtd:'1'}; const y = scrollY; renderWizard(); scrollTo(0, y); },
+  wAddProd(g){ const k = 'xp' + (++W.n); W.pd[k] = {nome:'', areas:['outro'], grupo:g, emb:'unidade', tam:'', med:'ml', preco:'', qtd:'1', on:true}; renderWizard(); const i = document.querySelector(`[data-w="pd.${k}.nome"]`); i && (i.scrollIntoView({block:'center'}), i.focus()); },
   wCartao(v){ W.cartao = v; renderWizard(); },
   wCalc(pk){
     const c = W.calc[pk] || {}, r = Math.round(num(c.sem) * num(c.cli));
