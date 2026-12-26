@@ -179,7 +179,7 @@ ROTEIRO DO AGENDAMENTO (siga exatamente, porque o site se liga a uma agenda do G
 - Mostre sempre o total em reais, a duração e o dia escolhido.
 - Confirmar: POST para API com o cabeçalho 'Content-Type':'text/plain;charset=utf-8' (NÃO use application/json) e o corpo JSON {"acao":"agendar","data":"AAAA-MM-DD","hora":"HH:MM","duracao":MINUTOS,"nome":"...","whatsapp":"...","servicos":"Nome (Aplicação) + Nome 2","total":VALOR_EM_NUMERO}. Use no campo "servicos" exatamente os nomes da lista de serviços. A resposta é {"ok":true} ou {"ok":false,"erro":"..."}. Se der erro, mostre a mensagem e recarregue os horários.
 - Depois de agendar: tela de sucesso com o dia e a hora, o botão "Salvar na minha agenda" (link do Google Agenda com o horário certo, fuso America/Sao_Paulo), o botão "Mandar mensagem para [nome da profissional]" no WhatsApp com o resumo do agendamento e o botão "Fazer outro agendamento".
-- Proteja contra clique duplo no botão de confirmar.
+- Proteja contra clique duplo no botão de confirmar. Depois de agendar, esconda o formulário de verdade e mostre só a tela de sucesso (no CSS, [hidden]{display:none!important}).
 
 No fim, me explique em poucos passos como trocar preços, fotos e o link da agenda.
 
