@@ -61,7 +61,7 @@ header small{color:var(--mute);opacity:1!important}
 .banner{background:rgba(255,79,139,.1)!important;border:1px solid rgba(255,79,139,.25);border-radius:16px!important}
 .banner.warn{background:rgba(255,192,105,.1)!important;border-color:rgba(255,192,105,.3)}
 .preview,.calc{background:rgba(255,255,255,.05)!important;border:1px solid var(--line)}
-label input,label select,label textarea,.addline input,.calc input,.uso input.n,.opt .f input,.opt .f select{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;color:var(--ink)}
+label input,label select,label textarea,.svpick input,.svpick select,.addline input,.calc input,.uso input.n,.opt .f input,.opt .f select{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--berry)!important;box-shadow:0 0 0 3px rgba(255,79,139,.25)}
 option{background:var(--solid);color:var(--ink)}
 input::placeholder{color:rgba(255,255,255,.35)}
@@ -119,7 +119,7 @@ nav#tabs .dot{position:absolute;top:6px;left:calc(50% + 8px);min-width:18px;heig
 .sec{font-size:20px;margin:26px 0 12px}
 .sub{margin:6px 0 14px}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
-label input,label select,label textarea{display:block;width:100%;margin-top:5px;font-size:16px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:46px}
+label input,label select,label textarea,.svpick input,.svpick select{display:block;width:100%;margin-top:5px;font-size:16px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:46px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 .banner{background:var(--blush);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14.5px}
 .banner.warn{background:color-mix(in srgb,var(--gold) 18%,var(--card))}
@@ -373,7 +373,7 @@ let modalSubmit = null, toastT = null;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3000); }
 function openModal(title, html, onSubmit, label = 'Salvar'){
   $('#mTitle').textContent = title; $('#mBody').innerHTML = html; $('#mSubmit').textContent = label;
-  modalSubmit = onSubmit; $('#modal').hidden = false; $('#mBody').oninput = null; $('#mBody').onchange = null;
+  modalSubmit = onSubmit; $('#modal').hidden = false; $('#mBody').oninput = null; $('#mBody').onchange = null; $('#mBody').onclick = null;
   setTimeout(() => { const f = $('#mBody input:not([type=radio]):not([type=checkbox]), #mBody select'); if (f) f.focus(); }, 30);
 }
 function closeModal(){ $('#modal').hidden = true; modalSubmit = null; }
@@ -541,44 +541,61 @@ ajustes(){
 /* ---------- formulários ---------- */
 function formAtendimento(a){
   if (!S.servicos.length) { toast('Cadastre um serviço primeiro.'); tab = 'servicos'; render(); return; }
-  const novo = !a; a = a || {data:dia, hora:'', servicoId:S.servicos[0].id, cliente:'', telefone:'', valor:'', obs:''};
+  const novo = !a; a = a || {data:dia, hora:'', servicoId:'', cliente:'', telefone:'', valor:'', obs:''};
   const sIni = S.servicos.find(s => s.id === a.servicoId);
   const descIni = sIni && a.valor !== '' && num(sIni.preco) - num(a.valor) > 0 ? num(sIni.preco) - num(a.valor) : '';
   const ordem = S.servicos.slice().sort((x, y) => x.nome.localeCompare(y.nome));
-  const optsDe = (lista, sel) => lista.map(s => `<option value="${esc(s.id)}" ${s.id === sel ? 'selected' : ''}>${esc(s.nome)} — ${brl(s.preco)}</option>`).join('');
-  const opts = optsDe(ordem, a.servicoId);
+  const optsDe = (lista, sel) => (sel ? '' : '<option value="">Escolha o serviço</option>') + lista.map(s => `<option value="${esc(s.id)}" ${s.id === sel ? 'selected' : ''}>${esc(s.nome)} — ${brl(s.preco)}</option>`).join('');
+  const linha = (sel, i) => `<div class="svpick" data-i="${i}" style="margin-bottom:10px"><input name="busca" placeholder="Escreva para procurar. Ex.: fox" autocomplete="off" style="margin-top:0"><select name="sv" style="margin-top:6px">${optsDe(ordem, sel)}</select>${i ? `<button type="button" class="btn2 sm" data-tirar="${i}" style="margin-top:6px">✕ Tirar este serviço</button>` : ''}</div>`;
   openModal(novo ? 'Novo atendimento' : 'Editar atendimento', `
     <label>Cliente<input name="cliente" value="${esc(a.cliente)}" required></label>
     <label>WhatsApp da cliente<input name="telefone" inputmode="tel" value="${esc(a.telefone)}" placeholder="(00) 00000-0000"></label>
-    <label>Serviço<input name="busca" placeholder="Escreva para procurar. Ex.: fox" autocomplete="off" style="margin-bottom:8px"><select name="servicoId">${opts}</select></label>
+    <div style="font-size:14px;font-weight:600;margin-bottom:6px">Serviço</div>
+    <div id="svList">${linha(a.servicoId, 0)}</div>
+    ${novo ? '<button type="button" class="btn2 sm" id="addSv" style="margin:0 0 14px">+ Adicionar outro serviço</button>' : ''}
     <div class="grid2"><label>Dia<input type="date" name="data" value="${esc(a.data)}" required></label><label>Hora<input type="time" name="hora" value="${esc(a.hora)}" required></label></div>
     <label>Teve desconto? (R$)<input name="desconto" inputmode="decimal" value="${esc(descIni)}" placeholder="Sem desconto: deixe em branco"></label>
     <div class="preview" id="prev"></div>
-    <label>Observação<input name="obs" value="${esc(a.obs)}"></label>`, fd => {
-      const s = S.servicos.find(x => x.id === fd.servicoId);
-      if (!s) { toast('Escolha o serviço.'); return false; }
+    <label>Observação<input name="obs" value="${esc(a.obs)}"></label>`, (fd, f) => {
+      const svs = escolhidos();
+      if (!svs.length) { toast('Escolha o serviço.'); return false; }
       if (!fd.cliente.trim() || !fd.data || !fd.hora) { toast('Preencha cliente, dia e hora.'); return false; }
       dia = fd.data;
-      save('atendimentos', {...a, id:a.id || uid(), cliente:fd.cliente.trim(), telefone:fd.telefone.trim(), servicoId:s.id, servico:s.nome, duracao:num(s.duracao) || 60,
-        valor: Math.max(0, num(s.preco) - num(fd.desconto)), desconto: num(fd.desconto), data:fd.data, hora:fd.hora, status:a.status || 'agendado', pagamento:a.pagamento || '', taxa:a.taxa || 0,
-        origem:a.origem || 'manual', obs:fd.obs.trim(), criado:a.criado || Date.now()});
-      toast(novo ? 'Atendimento marcado!' : 'Alterado!');
+      const cheio = sum(svs, s => num(s.preco)), desc = Math.min(num(fd.desconto), cheio);
+      let h = toMin(fd.hora);
+      svs.forEach((s, i) => {
+        const d = cheio ? Math.round(desc * num(s.preco) / cheio * 100) / 100 : 0;
+        const hora = `${pad(Math.floor(h / 60) % 24)}:${pad(h % 60)}`;
+        upsert('atendimentos', {...a, id: i === 0 && a.id ? a.id : uid(), cliente:fd.cliente.trim(), telefone:fd.telefone.trim(), servicoId:s.id, servico:s.nome, duracao:num(s.duracao) || 60,
+          valor: Math.max(0, num(s.preco) - d), desconto: d, data:fd.data, hora, status:a.status || 'agendado', pagamento:a.pagamento || '', taxa:a.taxa || 0,
+          origem:a.origem || 'manual', obs:fd.obs.trim(), criado:a.criado || Date.now()});
+        h += num(s.duracao) || 60;
+      });
+      persist(); render();
+      toast(novo ? (svs.length > 1 ? `${svs.length} serviços marcados, um depois do outro!` : 'Atendimento marcado!') : 'Alterado!');
     });
+  function escolhidos(){ return [...$('#svList').querySelectorAll('select[name=sv]')].map(x => S.servicos.find(s => s.id === x.value)).filter(Boolean); }
   const upd = () => {
-    const f = $('#mForm'), s = S.servicos.find(x => x.id === f.servicoId.value) || {};
-    const d = num(f.desconto.value), valor = Math.max(0, num(s.preco) - d), c = custoServico(s);
-    $('#prev').innerHTML = `${d ? `Valor cheio ${brl(s.preco)} − desconto ${brl(d)} = <b>${brl(valor)}</b>` : `Valor <b>${brl(valor)}</b>`} · Material <b>${brl(c)}</b> · Sobra <b style="color:var(--ok)">${brl(valor - c)}</b>`;
+    const svs = escolhidos(), cheio = sum(svs, s => num(s.preco)), d = Math.min(num($('#mForm').desconto.value), cheio), valor = cheio - d, c = sum(svs, s => custoServico(s));
+    $('#prev').innerHTML = !svs.length ? 'Escolha o serviço para ver o valor.' : `${d ? `Valor cheio ${brl(cheio)} − desconto ${brl(d)} = <b>${brl(valor)}</b>` : `Valor <b>${brl(valor)}</b>`} · Material <b>${brl(c)}</b> · Sobra <b style="color:var(--ok)">${brl(valor - c)}</b>`;
   };
+  let n = 1;
   $('#mBody').oninput = e => {
     if (e.target.name === 'busca') {
-      const sel = $('#mForm').servicoId, q = norm(e.target.value), atual = sel.value;
+      const sel = e.target.closest('.svpick').querySelector('select'), q = norm(e.target.value), atual = sel.value;
       const lista = q ? ordem.filter(s => q.split(' ').every(w => norm(s.nome).includes(w))) : ordem;
       sel.innerHTML = lista.length ? optsDe(lista, lista.some(s => s.id === atual) ? atual : lista[0].id) : '<option value="">Nenhum serviço com esse nome</option>';
     }
     upd();
   };
+  $('#mBody').onchange = upd;
+  $('#mBody').onclick = e => {
+    if (e.target.id === 'addSv') { $('#svList').insertAdjacentHTML('beforeend', linha('', n++)); $('#svList').lastElementChild.querySelector('input').focus(); upd(); }
+    const t = e.target.closest('[data-tirar]'); if (t) { t.closest('.svpick').remove(); upd(); }
+  };
   upd();
 }
+
 
 function formServico(s){
   const novo = !s; s = s || {nome:'', preco:'', duracao:60, custoManual:'', materiais:[]};
