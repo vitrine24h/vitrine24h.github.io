@@ -542,7 +542,8 @@ ajustes(){
 function formAtendimento(a){
   if (!S.servicos.length) { toast('Cadastre um serviço primeiro.'); tab = 'servicos'; render(); return; }
   const novo = !a; a = a || {data:dia, hora:'', servicoId:S.servicos[0].id, cliente:'', telefone:'', valor:'', obs:''};
-  const temServ = S.servicos.some(s => s.id === a.servicoId);
+  const sIni = S.servicos.find(s => s.id === a.servicoId);
+  const descIni = sIni && a.valor !== '' && num(sIni.preco) - num(a.valor) > 0 ? num(sIni.preco) - num(a.valor) : '';
   const ordem = S.servicos.slice().sort((x, y) => x.nome.localeCompare(y.nome));
   const optsDe = (lista, sel) => lista.map(s => `<option value="${esc(s.id)}" ${s.id === sel ? 'selected' : ''}>${esc(s.nome)} — ${brl(s.preco)}</option>`).join('');
   const opts = optsDe(ordem, a.servicoId);
@@ -551,7 +552,7 @@ function formAtendimento(a){
     <label>WhatsApp da cliente<input name="telefone" inputmode="tel" value="${esc(a.telefone)}" placeholder="(00) 00000-0000"></label>
     <label>Serviço<input name="busca" placeholder="Escreva para procurar. Ex.: fox" autocomplete="off" style="margin-bottom:8px"><select name="servicoId">${opts}</select></label>
     <div class="grid2"><label>Dia<input type="date" name="data" value="${esc(a.data)}" required></label><label>Hora<input type="time" name="hora" value="${esc(a.hora)}" required></label></div>
-    <label>Valor cobrado (R$)<input name="valor" inputmode="decimal" value="${temServ && a.valor !== '' ? esc(a.valor) : ''}" placeholder="Preço do serviço"></label>
+    <label>Teve desconto? (R$)<input name="desconto" inputmode="decimal" value="${esc(descIni)}" placeholder="Sem desconto: deixe em branco"></label>
     <div class="preview" id="prev"></div>
     <label>Observação<input name="obs" value="${esc(a.obs)}"></label>`, fd => {
       const s = S.servicos.find(x => x.id === fd.servicoId);
@@ -559,14 +560,14 @@ function formAtendimento(a){
       if (!fd.cliente.trim() || !fd.data || !fd.hora) { toast('Preencha cliente, dia e hora.'); return false; }
       dia = fd.data;
       save('atendimentos', {...a, id:a.id || uid(), cliente:fd.cliente.trim(), telefone:fd.telefone.trim(), servicoId:s.id, servico:s.nome, duracao:num(s.duracao) || 60,
-        valor: fd.valor === '' ? num(s.preco) : num(fd.valor), data:fd.data, hora:fd.hora, status:a.status || 'agendado', pagamento:a.pagamento || '', taxa:a.taxa || 0,
+        valor: Math.max(0, num(s.preco) - num(fd.desconto)), desconto: num(fd.desconto), data:fd.data, hora:fd.hora, status:a.status || 'agendado', pagamento:a.pagamento || '', taxa:a.taxa || 0,
         origem:a.origem || 'manual', obs:fd.obs.trim(), criado:a.criado || Date.now()});
       toast(novo ? 'Atendimento marcado!' : 'Alterado!');
     });
   const upd = () => {
     const f = $('#mForm'), s = S.servicos.find(x => x.id === f.servicoId.value) || {};
-    const valor = f.valor.value === '' ? num(s.preco) : num(f.valor.value), c = custoServico(s);
-    $('#prev').innerHTML = `Valor <b>${brl(valor)}</b> · Material <b>${brl(c)}</b> · Sobra <b style="color:var(--ok)">${brl(valor - c)}</b>`;
+    const d = num(f.desconto.value), valor = Math.max(0, num(s.preco) - d), c = custoServico(s);
+    $('#prev').innerHTML = `${d ? `Valor cheio ${brl(s.preco)} − desconto ${brl(d)} = <b>${brl(valor)}</b>` : `Valor <b>${brl(valor)}</b>`} · Material <b>${brl(c)}</b> · Sobra <b style="color:var(--ok)">${brl(valor - c)}</b>`;
   };
   $('#mBody').oninput = e => {
     if (e.target.name === 'busca') {
