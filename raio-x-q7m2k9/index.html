@@ -543,16 +543,19 @@ function formAtendimento(a){
   if (!S.servicos.length) { toast('Cadastre um serviço primeiro.'); tab = 'servicos'; render(); return; }
   const novo = !a; a = a || {data:dia, hora:'', servicoId:S.servicos[0].id, cliente:'', telefone:'', valor:'', obs:''};
   const temServ = S.servicos.some(s => s.id === a.servicoId);
-  const opts = S.servicos.map(s => `<option value="${esc(s.id)}" ${s.id === a.servicoId ? 'selected' : ''}>${esc(s.nome)} — ${brl(s.preco)}</option>`).join('');
+  const ordem = S.servicos.slice().sort((x, y) => x.nome.localeCompare(y.nome));
+  const optsDe = (lista, sel) => lista.map(s => `<option value="${esc(s.id)}" ${s.id === sel ? 'selected' : ''}>${esc(s.nome)} — ${brl(s.preco)}</option>`).join('');
+  const opts = optsDe(ordem, a.servicoId);
   openModal(novo ? 'Novo atendimento' : 'Editar atendimento', `
     <label>Cliente<input name="cliente" value="${esc(a.cliente)}" required></label>
     <label>WhatsApp da cliente<input name="telefone" inputmode="tel" value="${esc(a.telefone)}" placeholder="(00) 00000-0000"></label>
-    <label>Serviço<select name="servicoId">${opts}</select></label>
+    <label>Serviço<input name="busca" placeholder="Escreva para procurar. Ex.: fox" autocomplete="off" style="margin-bottom:8px"><select name="servicoId">${opts}</select></label>
     <div class="grid2"><label>Dia<input type="date" name="data" value="${esc(a.data)}" required></label><label>Hora<input type="time" name="hora" value="${esc(a.hora)}" required></label></div>
     <label>Valor cobrado (R$)<input name="valor" inputmode="decimal" value="${temServ && a.valor !== '' ? esc(a.valor) : ''}" placeholder="Preço do serviço"></label>
     <div class="preview" id="prev"></div>
     <label>Observação<input name="obs" value="${esc(a.obs)}"></label>`, fd => {
       const s = S.servicos.find(x => x.id === fd.servicoId);
+      if (!s) { toast('Escolha o serviço.'); return false; }
       if (!fd.cliente.trim() || !fd.data || !fd.hora) { toast('Preencha cliente, dia e hora.'); return false; }
       dia = fd.data;
       save('atendimentos', {...a, id:a.id || uid(), cliente:fd.cliente.trim(), telefone:fd.telefone.trim(), servicoId:s.id, servico:s.nome, duracao:num(s.duracao) || 60,
@@ -565,7 +568,15 @@ function formAtendimento(a){
     const valor = f.valor.value === '' ? num(s.preco) : num(f.valor.value), c = custoServico(s);
     $('#prev').innerHTML = `Valor <b>${brl(valor)}</b> · Material <b>${brl(c)}</b> · Sobra <b style="color:var(--ok)">${brl(valor - c)}</b>`;
   };
-  $('#mBody').oninput = upd; upd();
+  $('#mBody').oninput = e => {
+    if (e.target.name === 'busca') {
+      const sel = $('#mForm').servicoId, q = norm(e.target.value), atual = sel.value;
+      const lista = q ? ordem.filter(s => q.split(' ').every(w => norm(s.nome).includes(w))) : ordem;
+      sel.innerHTML = lista.length ? optsDe(lista, lista.some(s => s.id === atual) ? atual : lista[0].id) : '<option value="">Nenhum serviço com esse nome</option>';
+    }
+    upd();
+  };
+  upd();
 }
 
 function formServico(s){
@@ -586,7 +597,15 @@ function formServico(s){
     const c = ms.length ? custoServico(s) : num(f.custoManual ? f.custoManual.value : 0), h = (p - c) / ((num(f.duracao.value) || 60) / 60);
     $('#prev').innerHTML = `Material <b>${brl(c)}</b> · Sobra <b style="color:var(--ok)">${brl(p - c)}</b> por atendimento · <b>${brl(h)}</b> por hora`;
   };
-  $('#mBody').oninput = upd; upd();
+  $('#mBody').oninput = e => {
+    if (e.target.name === 'busca') {
+      const sel = $('#mForm').servicoId, q = norm(e.target.value), atual = sel.value;
+      const lista = q ? ordem.filter(s => q.split(' ').every(w => norm(s.nome).includes(w))) : ordem;
+      sel.innerHTML = lista.length ? optsDe(lista, lista.some(s => s.id === atual) ? atual : lista[0].id) : '<option value="">Nenhum serviço com esse nome</option>';
+    }
+    upd();
+  };
+  upd();
 }
 
 const MEDIDAS = ['ml', 'g', 'unidades', 'pares', 'metros'];
