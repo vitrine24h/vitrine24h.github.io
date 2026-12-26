@@ -243,7 +243,8 @@ function show(){const s=STEPS[cur],last=cur===STEPS.length-1;
  if(last){const falt=STEPS.flatMap(x=>x.q).filter(([k])=>!(A[k]||'').trim()).length;
   h+=`<p class="lead">${falt?`${falt} campo(s) ficaram em branco. Tudo bem: o Claude pergunta o que precisar.`:'Tudo preenchido!'}</p>
   <div class="card"><b>Agora:</b><ol style="margin:8px 0 0;padding-left:20px"><li>Toque em <b>Copiar tudo</b> abaixo.</li><li>Abra uma conversa nova no Claude (claude.ai).</li><li>Cole, anexe o seu logo (se tiver) e envie.</li></ol></div>
-  <div class="ok" id="ok"></div><pre id="out">${esc(texto())}</pre>`}
+  <div class="ok" id="ok"></div><pre id="out">${esc(texto())}</pre>
+  <div class="card" style="margin-top:14px"><b>Tem o Raio-X do Lucro?</b><p style="margin:6px 0 12px;color:var(--mute)">Leve os serviços e preços desta Ficha direto para ele, com os mesmos nomes do site.</p><button class="btn" type="button" data-raiox>Levar meus serviços para o Raio-X</button></div>`}
  $('wiz').innerHTML=h;$('back').style.visibility=cur?'visible':'hidden';$('next').textContent=last?'Copiar tudo':'Próximo'}
 $('wiz').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){A[k]=e.target.value;save(KEY,A);if($('out'))$('out').textContent=texto()}});
 $('wiz').addEventListener('click',e=>{const x=e.target.closest('[data-ex]');
@@ -302,12 +303,29 @@ const CL=[
  ['Colocar na bio e no WhatsApp','Coloque o link na bio do Instagram, no perfil do WhatsApp Business e no Google Meu Negócio. Faça um story mostrando como agendar.'],
  ['Raio-X: publicar a planilha','Só para quem tem o Raio-X do Lucro. Na planilha Agenda do site, clique em Arquivo › Compartilhar › Publicar na Web. Escolha a aba Agendamentos e o formato Valores separados por vírgula (.csv). Clique em Publicar e copie o link.'],
  ['Raio-X: colar o link','No Raio-X do Lucro, abra Ajustes › Ligar com o site de agendamento, cole o link e toque em Salvar e puxar agora. Os agendamentos do site aparecem sozinhos em Atendimentos.'],
- ['Raio-X: mesmos nomes de serviço','Cadastre no Raio-X os serviços com os mesmos nomes do site. Assim cada agendamento já entra com o custo do material e a sobra certa.']
+ ['Raio-X: levar os serviços','No celular que você vai usar, abra a Ficha (aba 1), vá até o último passo e toque em Levar meus serviços para o Raio-X. O Raio-X abre com todos os serviços e preços do site, com os mesmos nomes.'],
+ ['Raio-X: montar o estoque','No Raio-X, abra Estoque e toque em Montar o estoque com o Claude. Copie o comando, cole no Claude com os seus produtos, e cole a resposta dele de volta no Raio-X.']
 ];
 const CK='pnm-checklist';let C=load(CK);
 function cl(){$('cl').innerHTML=CL.map(([t,d],i)=>`<label class="ck ${C[i]?'done':''}"><input type="checkbox" data-i="${i}" ${C[i]?'checked':''}><div><b>${i+1}. ${esc(t)}</b><span>${esc(d)}</span></div></label>`).join('')}
 cl();$('cl').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;C[i]=e.target.checked;save(CK,C);cl()});
 
+
+// ===== Levar serviços para o Raio-X =====
+function durMin(t){t=String(t||'');const m=t.match(/(\d+)\s*h\s*(\d{1,2})?/i);if(m)return (+m[1])*60+(+(m[2]||0));const n=t.match(/(\d+)\s*min/i);return n?+n[1]:0}
+function precoDe(t){const m=String(t).match(/R\$\s*([\d.]+(?:,\d{1,2})?)/i);return m?Number(m[1].replace(/\./g,'').replace(',','.')):0}
+function servicosDaFicha(){const out=[];
+ String(A.serv||'').split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{const p=l.split(/\s+[–—-]\s+/);if(p.length<3)return;const nome=p[1].trim();let v=0,m=0,d=0,dm=0;
+  p.slice(2).forEach(x=>{const par=x.match(/\(([^)]*)\)/);const semPar=x.replace(/\([^)]*\)/g,'');
+   if(/manuten|retoque/i.test(semPar)&&/R\$/.test(semPar))m=precoDe(semPar);else if(/R\$/.test(semPar)&&!v)v=precoDe(semPar);
+   const dd=durMin(semPar);if(dd&&!d&&!/R\$/.test(semPar))d=dd;if(par&&/manuten|retoque/i.test(par[1]))dm=durMin(par[1]);});
+  if(!nome||!v)return;
+  if(m){out.push({nome:nome+' (Aplicação)',preco:v,duracao:d||60});out.push({nome:nome+' (Manutenção)',preco:m,duracao:dm||d||60})}
+  else out.push({nome,preco:v,duracao:d||60})});return out}
+function linkRaioX(){const d={v:1,nome:(A.nome||'').trim(),profissional:(A.prof||'').trim(),servicos:servicosDaFicha()};
+ const b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return {n:d.servicos.length,url:'https://raioxdolucro.github.io/#importar='+b}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-raiox]');if(!b)return;const r=linkRaioX();
+ if(!r.n){alert('Preencha seus serviços na Ficha (passo 4) primeiro.');location.hash='#ficha';return}open(r.url,'_blank')});
 // ===== cópia e abas =====
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const pre=$(b.dataset.copy);const lbl=b.textContent;const ok=await copy(pre.textContent,null,pre);b.textContent=ok?'Copiado!':'Selecionado';setTimeout(()=>b.textContent=lbl,2000)});
 const TABS=['ficha','agenda','comando','ajustes','publicar'];
