@@ -476,12 +476,12 @@ financeiro(){
 
 estoque(){
   const low = baixos(), valorTotal = sum(S.produtos, p => Math.max(0, num(p.qtd)) * num(p.custo));
-  const usados = id => S.servicos.flatMap(s => (s.materiais || []).filter(m => m.produtoId === id && num(m.rende) > 0).map(m => `${s.nome} (rende ${qtdFmt(m.rende)})`));
+  const usados = id => [...new Set(S.servicos.filter(s => (s.materiais || []).some(m => m.produtoId === id && num(m.rende) > 0)).map(s => s.nome.replace(/\s*\((Aplicação|Manutenção)\)$/i, '')))];
   const item = p => {
     const q = num(p.qtd), mn = num(p.minimo), pct = Math.min(100, Math.max(3, mn ? q / (mn * 3) * 100 : 100));
     const cls = q <= mn ? 'low' : q <= mn * 2 ? 'mid' : '';
     const u = usados(p.id);
-    return `<div class="prod"><div><b>${esc(p.nome)}</b><div class="mute">tem ${qtdFmt(q)} ${esc(p.unidade)} · ${esc(embTxt(p))} por ${brl(p.custo)}</div>${u.length ? `<div class="mute" style="font-size:13px">Usado em: ${esc(u.join(', '))}</div>` : '<div class="mute" style="font-size:13px;color:var(--gold)">Ainda não ligado a nenhum serviço — toque em ✎</div>'}</div>
+    return `<div class="prod"><div><b>${esc(p.nome)}</b><div class="mute">tem ${qtdFmt(q)} ${esc(p.unidade)} · ${esc(embTxt(p))} por ${brl(p.custo)}</div>${u.length ? (u.length <= 2 ? `<div class="mute" style="font-size:13px">Usado em: ${esc(u.join(' e '))}</div>` : `<details class="mute" style="font-size:13px"><summary style="cursor:pointer">Usado em ${u.length} serviços</summary>${esc(u.join(', '))}</details>`) : '<div class="mute" style="font-size:13px;color:var(--gold)">Ainda não ligado a nenhum serviço — toque em ✎</div>'}</div>
       <div class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn2 sm" data-act="comprar" data-id="${esc(p.id)}">+ Compra</button><button class="x" data-act="editProd" data-id="${esc(p.id)}" aria-label="Editar">✎</button></div>
       <div class="lvl ${cls}"><span style="width:${pct.toFixed(0)}%"></span></div></div>`;
   };
@@ -495,10 +495,10 @@ estoque(){
 servicos(){
   const rows = S.servicos.slice().sort((a, b) => a.nome.localeCompare(b.nome)).map(s => {
     const c = custoServico(s), sobra = num(s.preco) - c, h = sobra / ((num(s.duracao) || 60) / 60);
-    const mats = (s.materiais || []).filter(m => num(m.rende) > 0).map(m => { const p = prodById(m.produtoId); return p ? `${p.nome} (${brl(num(p.custo) / num(m.rende))})` : ''; }).filter(Boolean);
+    const mats = (s.materiais || []).filter(m => num(m.rende) > 0 && prodById(m.produtoId)).map(m => { const p = prodById(m.produtoId); return {n:p.nome, v:num(p.custo) / num(m.rende)}; }).sort((x, y) => y.v - x.v).map(x => `${x.n} (${brl(x.v)})`);
     return `<div class="it"><div class="grow"><b>${esc(s.nome)}</b> <span class="mute">· ${esc(fmtDur(s.duracao))}</span>
       <div class="mute">material ${brl(c)} · sobra <b style="color:var(--ok)">${brl(sobra)}</b> · ${brl(h)}/hora</div>
-      ${mats.length ? `<div class="mute" style="font-size:13px">Usa: ${esc(mats.join(' · '))}</div>` : ''}</div>
+      ${mats.length ? `<details class="mute" style="font-size:13px"><summary style="cursor:pointer">Ver os ${mats.length} materiais</summary>${esc(mats.join(' · '))}</details>` : ''}</div>
       <b>${brl(s.preco)}</b><button class="x" data-act="editServ" data-id="${esc(s.id)}" aria-label="Editar">✎</button><button class="x" data-act="apagarServ" data-id="${esc(s.id)}" aria-label="Apagar">✕</button></div>`;
   }).join('');
   return `<div class="row sp"><h2 style="font-size:26px">Serviços e preços</h2><button class="btn" data-act="novoServ">+ Serviço</button></div>
