@@ -526,7 +526,7 @@ ajustes(){
         <li>Escolha a aba dos agendamentos e o formato <b>Valores separados por vírgula (.csv)</b>. Clique em Publicar.</li>
         <li>Copie o link que aparece e cole aqui.</li>
       </ol>
-      <p class="mute">A planilha precisa ter colunas de data, hora, nome da cliente e serviço (telefone é opcional). Quem tiver esse link consegue ver os agendamentos, então não o divulgue.</p>
+      <p class="mute">Fez o site pelo PDF Nunca Mais? A aba <b>Agendamentos</b> já vem no formato certo. Em outras planilhas, precisa ter colunas de data, hora, nome da cliente e serviço (telefone e valor são opcionais). Quem tiver esse link consegue ver os agendamentos, então não o divulgue.</p>
     </details>
   </form>
   <h2 class="sec">Configuração guiada</h2>
@@ -710,7 +710,8 @@ async function importarSite(silencioso){
   const H = rows[0].map(norm);
   const col = (...nomes) => { for (const n of nomes) { const i = H.findIndex(h => (h === n || h.split(' ').includes(n)) && !/carimbo|criad|timestamp|registr/.test(h)); if (i >= 0) return i; } return -1; };
   const iData = col('data', 'dia', 'date'), iHora = col('hora', 'horario', 'time', 'inicio'), iNome = col('cliente', 'nome', 'name'),
-        iTel = col('telefone', 'whatsapp', 'celular', 'fone', 'contato'), iServ = col('servico', 'procedimento', 'servicos'), iStatus = col('status', 'situacao'), iId = col('id', 'codigo');
+        iTel = col('telefone', 'whatsapp', 'celular', 'fone', 'contato'), iServ = col('servico', 'procedimento', 'servicos'), iStatus = col('status', 'situacao'), iId = col('id', 'codigo'),
+        iValor = col('valor', 'total', 'preco'), iDur = col('duracao', 'minutos');
   if (iData < 0 || iNome < 0) { if (!silencioso) toast('Não achei as colunas de data e nome na planilha.'); return; }
   let novos = 0, cancel = 0;
   for (const r of rows.slice(1)) {
@@ -725,7 +726,7 @@ async function importarSite(silencioso){
     const nomeServ = iServ >= 0 ? (r[iServ] || '').trim() : '';
     const s = acharServico(nomeServ);
     upsert('atendimentos', {id, cliente, telefone: iTel >= 0 ? (r[iTel] || '').trim() : '', servicoId: s ? s.id : '', servico: s ? s.nome : (nomeServ || 'Serviço do site'),
-      duracao: s ? num(s.duracao) : 60, valor: s ? num(s.preco) : 0, data, hora, status:'agendado', pagamento:'', taxa:0, origem:'site', obs:'', criado:Date.now()});
+      duracao: (iDur >= 0 && num(r[iDur])) || (s ? num(s.duracao) : 60), valor: (iValor >= 0 && num(r[iValor])) || (s ? num(s.preco) : 0), data, hora, status:'agendado', pagamento:'', taxa:0, origem:'site', obs:'', criado:Date.now()});
     novos++;
   }
   S.config.ultimaImport = Date.now(); persist(); render();

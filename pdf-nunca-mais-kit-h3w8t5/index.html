@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kit PDF Nunca Mais — seu site com agendamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0911;--card:rgba(255,255,255,.045);--ink:#f7eef6;--mute:#b5a2b8;--line:rgba(255,255,255,.1);--ok:#3fe7ad;--grad:linear-gradient(135deg,#ff4f8b 0%,#ff7a6b 60%,#ffa45c 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(900px 520px at 0% -5%,rgba(255,79,139,.28),transparent 60%),radial-gradient(700px 460px at 105% 10%,rgba(255,138,92,.18),transparent 60%),var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0;letter-spacing:-.02em}
+a{color:#ff8fae}
+header{padding:26px 16px 0}header .w,main{max-width:860px;margin:auto}
+.brand{font:800 16px Sora,sans-serif;display:flex;gap:10px;align-items:center;color:#ffb0c6}.brand b{width:30px;height:30px;border-radius:10px;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:0 8px 24px rgba(255,79,139,.4)}
+header h1{font-size:clamp(28px,6vw,42px);font-weight:800;margin:16px 0 8px}header h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0 0 16px;color:var(--mute);font-size:17px;max-width:640px}
+.tabs{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;z-index:3;padding:10px 16px;margin:0 -16px;background:linear-gradient(180deg,var(--bg) 75%,transparent)}
+.tab{flex:none;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:600 14px Sora,sans-serif;text-decoration:none;min-height:42px;display:flex;align-items:center}
+.tab[aria-selected=true]{background:var(--grad);border-color:transparent;color:#fff}
+main{padding:14px 16px 110px}
+.pane{display:none}.pane.on{display:block}
+.lead{color:var(--mute);margin:0 0 18px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.prog{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:8px}.prog i{display:block;height:100%;background:var(--grad);transition:width .3s}
+.stp{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-bottom:16px}
+.q label{display:block;font:700 17px Sora,sans-serif;margin-bottom:4px}
+.q .ex{color:var(--mute);font-size:14px;margin-bottom:10px}.q .ex b{color:#ffb0c6;font-weight:600}
+input,textarea,select{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);min-height:50px}
+textarea{min-height:130px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;box-shadow:none}
+.opt[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:99px;border:0;background:var(--grad);color:#fff;font:700 15px Sora,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 22px rgba(255,79,139,.35)}
+.btn.o{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.btn.s{min-height:40px;padding:0 16px;font-size:14px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.opt:focus-visible,.tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.nav{position:sticky;bottom:0;padding:14px 0;display:flex;gap:12px;background:linear-gradient(0deg,var(--bg) 70%,transparent)}.nav .btn{flex:1}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.4);border:1px solid var(--line);color:#f3e6ef;border-radius:14px;padding:16px;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:380px;overflow:auto;margin:12px 0 0}
+.ok{background:rgba(63,231,173,.12);color:var(--ok);border:1px solid rgba(63,231,173,.3);border-radius:14px;padding:12px 16px;font-weight:600;margin:12px 0;display:none}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.hd h3{font-size:18px}
+.tip{background:rgba(255,79,139,.1);border:1px solid rgba(255,79,139,.28);border-radius:16px;padding:14px 16px;font-size:15px;margin-bottom:14px}
+h2{font-size:22px;margin:28px 0 12px}
+ol.st{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.st>li{counter-increment:s;position:relative;padding:0 0 18px 50px}
+ol.st>li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font:800 16px Sora,sans-serif}
+ol.st b{font-family:Sora,sans-serif}
+ol.st p{margin:4px 0 0;color:var(--mute)}
+.days{display:grid;gap:10px}
+.day{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center}.day span{font-weight:600}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck:last-child{border-bottom:0}
+.ck input{width:24px;height:24px;min-height:0;flex:none;margin-top:2px;accent-color:#ff4f8b}
+.ck b{display:block;font-family:Sora,sans-serif}.ck span{color:var(--mute);font-size:15px}
+.ck.done b{text-decoration:line-through;color:var(--mute)}
+code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px;font-size:.92em}
+footer{text-align:center;color:var(--mute);font-size:15px;padding:0 16px 40px}footer a{font-weight:700}
+@media (max-width:520px){.day{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="brand"><b>P</b>PDF Nunca Mais</div>
+<h1>Seu site com <span>agendamento online</span></h1>
+<p>Siga as abas na ordem. Em uma tarde, o seu site fica no ar e a cliente agenda sozinha.</p>
+<nav class="tabs" role="tablist">
+<a class="tab" href="#ficha" data-t="ficha" role="tab">1. Ficha do studio</a>
+<a class="tab" href="#agenda" data-t="agenda" role="tab">2. Agenda do Google</a>
+<a class="tab" href="#comando" data-t="comando" role="tab">3. Comando do site</a>
+<a class="tab" href="#ajustes" data-t="ajustes" role="tab">4. Ajustes</a>
+<a class="tab" href="#publicar" data-t="publicar" role="tab">5. Publicar e Raio-X</a>
+</nav>
+</div></header>
+<main>
+
+<section class="pane" id="p-ficha">
+<div class="prog"><i id="bar"></i></div>
+<div class="stp"><span id="stepTxt"></span><span>Suas respostas ficam salvas neste aparelho</span></div>
+<div id="wiz"></div>
+<div class="nav"><button class="btn o" id="back" type="button">Voltar</button><button class="btn" id="next" type="button">Próximo</button></div>
+</section>
+
+<section class="pane" id="p-agenda">
+<p class="lead">É aqui que a mágica acontece: a cliente agenda no site, o horário aparece na sua <b>Agenda do Google</b> e fica anotado numa <b>planilha</b>. Faça isto uma vez só, no Google que você usa no dia a dia.</p>
+<div class="tip">Faça esta parte no <b>computador</b>. No celular o Google esconde alguns botões. Leva uns 15 minutos.</div>
+
+<h2>Primeiro, os seus horários</h2>
+<div class="card">
+<p style="margin:0 0 14px;color:var(--mute)">Escreva o horário de cada dia, assim: <code>09:00-18:00</code>. Tem pausa para o almoço? Use vírgula: <code>09:00-12:00, 13:30-19:00</code>. Dia que não atende: deixe em branco.</p>
+<div class="days" id="dias"></div>
+<div class="days" style="margin-top:16px">
+<div class="day"><span>Intervalo</span><select id="cInt"><option value="15">Horários de 15 em 15 min</option><option value="30" selected>Horários de 30 em 30 min</option><option value="60">Horários de 1 em 1 hora</option></select></div>
+<div class="day"><span>Antecedência</span><select id="cAnt"><option value="1">Agendar com 1 hora de antecedência</option><option value="2" selected>Agendar com 2 horas de antecedência</option><option value="12">Agendar com 12 horas de antecedência</option><option value="24">Agendar só a partir do dia seguinte</option></select></div>
+<div class="day"><span>Agenda aberta</span><select id="cDias"><option value="15">Para os próximos 15 dias</option><option value="30" selected>Para os próximos 30 dias</option><option value="60">Para os próximos 60 dias</option></select></div>
+</div>
+</div>
+
+<h2>Agora, siga os passos</h2>
+<div class="card"><ol class="st">
+<li><b>Crie a planilha</b><p>Entre no seu Google e abra <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>. Clique em "Planilha sem título" e dê o nome <b>Agenda do site</b>.</p></li>
+<li><b>Abra o Apps Script</b><p>No menu da planilha, clique em <b>Extensões › Apps Script</b>. Abre uma página nova com um código pequeno.</p></li>
+<li><b>Cole o código da agenda</b><p>Apague tudo o que estiver lá. Toque em <b>Copiar código</b> aqui embaixo e cole. Ele já vai com os horários que você escreveu acima. Clique no ícone de disquete para salvar.</p>
+<div class="hd" style="margin-top:10px"><span style="color:var(--mute);font-size:14px">Código da agenda</span><button class="btn s" type="button" id="cpGs">Copiar código</button></div><pre id="gs" style="max-height:220px"></pre></li>
+<li><b>Autorize uma vez</b><p>Lá em cima, ao lado de "Executar", escolha a função <b>instalar</b> e clique em <b>Executar</b>. O Google pede permissão: clique em <b>Revisar permissões</b>, escolha a sua conta, depois <b>Avançado › Acessar (não seguro)</b> e <b>Permitir</b>. Esse aviso aparece porque o código é seu e não passou pela revisão do Google. Ele só mexe na sua planilha e na sua agenda.</p></li>
+<li><b>Publique a agenda</b><p>Clique em <b>Implantar › Nova implantação</b>. Na engrenagem, escolha <b>App da Web</b>. Em "Executar como", deixe <b>Eu</b>. Em "Quem pode acessar", escolha <b>Qualquer pessoa</b>. Clique em <b>Implantar</b>.</p></li>
+<li><b>Guarde o link</b><p>Copie o <b>URL do app da Web</b> (começa com <code>https://script.google.com/macros/s/</code>). Cole na Ficha, no último passo, ou no comando "Ligar a agenda" da aba 4.</p></li>
+</ol></div>
+
+<h2>No dia a dia</h2>
+<div class="card"><ol class="st">
+<li><b>Folga, feriado ou curso</b><p>Crie um evento de <b>dia inteiro</b> na sua Agenda do Google. O dia some do site.</p></li>
+<li><b>Bloquear um horário</b><p>Crie um evento normal naquele horário (almoço, compromisso, cliente que marcou pelo WhatsApp). O horário some do site.</p></li>
+<li><b>Cliente desmarcou</b><p>Apague o evento na agenda. O horário volta a aparecer no site e a planilha marca como "cancelado".</p></li>
+<li><b>Mudar os horários de atendimento</b><p>Mude os horários acima, copie o código de novo e cole no Apps Script no lugar do antigo. Depois clique em <b>Implantar › Gerenciar implantações</b>, no lápis, em Versão escolha <b>Nova versão</b> e <b>Implantar</b>. O link continua o mesmo.</p></li>
+</ol></div>
+</section>
+
+<section class="pane" id="p-comando">
+<p class="lead">Este é o comando que cria o seu site. O jeito mais fácil é preencher a Ficha (aba 1) e tocar em <b>Copiar tudo</b> no final: ele já junta a Ficha com este comando.</p>
+<div class="card"><div class="hd"><h3>Comando do site</h3><button class="btn s" data-copy="pm" type="button">Copiar comando</button></div><pre id="pm"></pre></div>
+</section>
+
+<section class="pane" id="p-ajustes">
+<p class="lead">Depois que o site ficar pronto, use estes comandos na <b>mesma conversa</b> do Claude. Copie, troque o que está entre colchetes e envie.</p>
+<div class="tip">Peça uma mudança por vez. Cada comando já pede o arquivo completo de volta, para você publicar de novo.</div>
+<div id="aj"></div>
+</section>
+
+<section class="pane" id="p-publicar">
+<p class="lead">Siga na ordem para colocar o site no ar de graça, divulgar e ligar no Raio-X do Lucro. Os itens marcados ficam salvos.</p>
+<div class="card" id="cl"></div>
+</section>
+</main>
+<footer>Ficou com dúvida? <a href="https://wa.me/5519997658836?text=Ol%C3%A1!%20Comprei%20o%20PDF%20Nunca%20Mais%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Chame o suporte no WhatsApp: (19) 99765-8836</a></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+async function copy(t,okEl,pre){try{await navigator.clipboard.writeText(t);if(okEl){okEl.textContent='Copiado! Agora é só colar no Claude.';okEl.style.display='block'}return true}
+ catch(e){if(pre){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r)}if(okEl){okEl.textContent='Texto selecionado: toque e segure para copiar.';okEl.style.display='block'}return false}}
+
+const PROMPT=`Você é um web designer sênior especialista em sites para profissionais da beleza. Crie o site completo do studio descrito na FICHA abaixo, com catálogo de serviços e agendamento online.
+
+REGRAS
+- Um único arquivo index.html com CSS e JavaScript dentro, pronto para publicar no GitHub Pages.
+- Primeiro para celular: rápido, letras fáceis de ler, botões grandes, menu fixo no topo.
+- Use SOMENTE as informações da Ficha. Nunca invente preço, depoimento, número de clientes, anos de experiência, endereço ou telefone. Se faltar algo importante ou houver contradição, me pergunte ANTES de criar.
+- Visual de studio de luxo no estilo da Ficha: uma fonte elegante para títulos e uma fonte limpa para textos, bastante respiro, cantos arredondados, sombras suaves e animações leves ao rolar (respeitando quem prefere menos movimento).
+- Fotos: use o caminho fotos/NOME.jpg com nomes simples em minúsculas, sem acento (ex.: fotos/abertura.jpg, fotos/fox-eyes.jpg). Enquanto a foto não existir, mostre no lugar um fundo elegante nas cores do site, nunca um ícone de imagem quebrada. No fim, me dê a lista exata de nomes de arquivo para eu salvar as minhas fotos.
+- Todo botão de WhatsApp funciona de verdade: link wa.me com o número da Ficha e uma mensagem pronta adequada a cada botão. Nenhum link pode ficar "#".
+- No topo do JavaScript, deixe tudo fácil de editar sem mexer no resto: WhatsApp, link da agenda (const API) e a lista de serviços (categoria, nome, foto, valor, valor da manutenção se tiver, duração em minutos, duração da manutenção, descrição curta).
+
+SEÇÕES (nesta ordem)
+1. Topo fixo: nome do studio (ou logo), menu com âncoras e botão "Agendar".
+2. Abertura: foto da profissional, nome, especialidade e os botões "Agendar meu horário" e "Ver serviços e valores".
+3. Faixa animada com os nomes dos serviços.
+4. Quem sou eu: o texto da Ficha, em primeira pessoa, com link para o Instagram.
+5. Os mais procurados: até 3 serviços favoritos da Ficha, em cards grandes com foto e preço.
+6. Serviços e valores: abas por categoria. Cada card com foto, nome, descrição, valor (e manutenção, se tiver) e o botão "Agendar este", que já escolhe o serviço no agendamento. Embaixo, a regra de manutenção da Ficha.
+7. [SE A FICHA TIVER] Galeria de trabalhos: grade de fotos (fotos/trabalho-1.jpg, fotos/trabalho-2.jpg…) que abre em tela cheia.
+8. [SE A FICHA TIVER] Depoimentos reais da Ficha.
+9. Agendamento online (siga o ROTEIRO DO AGENDAMENTO abaixo).
+10. Antes do procedimento: as recomendações da Ficha em cards numerados.
+11. Política e instruções em sanfona: atraso, cancelamento, manutenção, formas de pagamento e as outras regras da Ficha.
+12. Onde estamos: endereço, horário de atendimento, botão "Como chegar" (Google Maps) e Instagram. Se a Ficha disser que atende só a domicílio ou não tiver endereço, mostre só o horário e a região.
+13. Rodapé com nome, WhatsApp, Instagram e o botão "Agendar meu horário".
+14. Botão flutuante de WhatsApp sempre visível.
+
+ROTEIRO DO AGENDAMENTO (siga exatamente, porque o site se liga a uma agenda do Google que já está pronta)
+- No topo do código: const API='LINK DA AGENDA DA FICHA'. Se a Ficha não tiver o link, deixe const API='' e o site funciona em MODO DEMONSTRAÇÃO, com horários de exemplo e um aviso discreto "Modo demonstração".
+- Passo 1, Serviço: a cliente escolhe numa lista agrupada por categoria e pode somar até 3 serviços. Serviço com manutenção aparece duas vezes: "Nome · aplicação" e "Nome · manutenção", cada um com seu valor e duração. A duração total é a soma.
+- Passo 2, Dia e horário: ao escolher o serviço, busque os horários livres com GET \${API}?acao=horarios&duracao=MINUTOS_TOTAIS. A resposta é {"ok":true,"dias":[{"date":"AAAA-MM-DD","times":["09:00","09:30"]}]}. Mostre os dias como botões (ex.: "seg 28 dez") e, ao tocar num dia, os horários dele. Se "ok" vier false, mostre o "erro". Enquanto carrega, mostre um carregando. Sem dias livres, ofereça o WhatsApp.
+- Passo 3, Dados: nome e WhatsApp com DDD (obrigatórios).
+- Mostre sempre o total em reais, a duração e o dia escolhido.
+- Confirmar: POST para API com o cabeçalho 'Content-Type':'text/plain;charset=utf-8' (NÃO use application/json) e o corpo JSON {"acao":"agendar","data":"AAAA-MM-DD","hora":"HH:MM","duracao":MINUTOS,"nome":"...","whatsapp":"...","servicos":"Nome (Aplicação) + Nome 2","total":VALOR_EM_NUMERO}. Use no campo "servicos" exatamente os nomes da lista de serviços. A resposta é {"ok":true} ou {"ok":false,"erro":"..."}. Se der erro, mostre a mensagem e recarregue os horários.
+- Depois de agendar: tela de sucesso com o dia e a hora, o botão "Salvar na minha agenda" (link do Google Agenda com o horário certo, fuso America/Sao_Paulo), o botão "Mandar mensagem para [nome da profissional]" no WhatsApp com o resumo do agendamento e o botão "Fazer outro agendamento".
+- Proteja contra clique duplo no botão de confirmar.
+
+No fim, me explique em poucos passos como trocar preços, fotos e o link da agenda.
+
+FICHA:
+{FICHA}`;
+$('pm').textContent=PROMPT.replace('{FICHA}','[cole aqui a Ficha preenchida]');
+
+// ===== Ficha =====
+const EXEMPLOS={
+ 'Cílios':'Clássicos – Fio a fio – R$ 150 – manutenção R$ 100 – 2h (manutenção 1h30) – Efeito natural, um fio em cada cílio\nClássicos – Volume brasileiro – R$ 160 – manutenção R$ 100 – 2h30 (manutenção 1h30) – Mais preenchimento com leveza\nTendência – Fox eyes – R$ 180 – manutenção R$ 110 – 3h (manutenção 2h) – Olhar alongado e marcante\nLash lifting – Lash lifting – R$ 120 – 1h – Curva nos seus cílios naturais, sem extensão\nCuidados – Remoção – R$ 30 – 30min – Remoção segura da extensão',
+ 'Sobrancelha':'Sobrancelhas – Design – R$ 35 – 30min – Formato ideal para o seu rosto\nSobrancelhas – Design com henna – R$ 50 – 45min – Preenche e marca o olhar\nSobrancelhas – Brow lamination – R$ 120 – 1h30 – Fios alinhados e efeito cheio\nSobrancelhas – Micropigmentação – R$ 450 – retoque R$ 150 – 2h30 (retoque 1h30) – Resultado duradouro',
+ 'Unhas':'Mãos – Manicure – R$ 35 – 45min – Cutilagem e esmaltação\nMãos – Esmaltação em gel – R$ 70 – 1h – Brilho e duração de até 3 semanas\nAlongamento – Fibra de vidro – R$ 180 – manutenção R$ 120 – 2h30 (manutenção 1h30) – Unhas longas e naturais\nAlongamento – Banho de gel – R$ 120 – manutenção R$ 90 – 1h30 (manutenção 1h15) – Unha natural mais forte\nPés – Pedicure – R$ 40 – 45min – Cutilagem e esmaltação',
+ 'Estética':'Facial – Limpeza de pele – R$ 150 – 1h30 – Remove cravos e impurezas\nFacial – Peeling – R$ 180 – 1h – Renova e uniformiza a pele\nCorporal – Drenagem linfática – R$ 120 – 1h – Desincha e relaxa\nCorporal – Massagem modeladora – R$ 130 – 1h – Contorno e firmeza',
+ 'Depilação':'Cera – Buço – R$ 15 – 15min – Rápida e precisa\nCera – Axilas – R$ 25 – 20min – Pele lisa por semanas\nCera – Virilha completa – R$ 60 – 40min – Com cera hidrossolúvel\nCera – Perna inteira – R$ 70 – 45min – Acabamento cuidadoso',
+ 'Cabelo':'Corte – Corte feminino – R$ 90 – 1h – Corte e finalização\nCor – Coloração – R$ 150 – 2h – Cor uniforme e brilho\nCor – Mechas – R$ 350 – 4h – Iluminado sob medida\nTratamento – Hidratação – R$ 80 – 1h – Fios macios e brilhantes\nTratamento – Progressiva – R$ 250 – 3h – Alisado e sem frizz'
+};
+const STEPS=[
+ {t:'A cara do seu studio',d:'Comece pelo básico: como o seu studio se apresenta.',q:[
+  ['nome','Nome do studio (como aparece no topo do site)','Letícia Dias Beauty'],
+  ['prof','Seu nome','Letícia Dias'],
+  ['espec','Sua especialidade (frase embaixo do seu nome)','Especialista em cílios e sobrancelhas'],
+  ['estilo','Estilo do site','Escolha um',['Elegante e sofisticado','Delicado e romântico','Moderno e ousado','Pode escolher por mim']],
+  ['cores','Cores do site','Nude e dourado, rosa e preto, ou "pode escolher"'],
+  ['logo','Tem logo?','Se tiver, anexe a imagem no Claude junto com a Ficha.',['Sim, vou anexar no Claude','Não tenho, usar só o nome']]]},
+ {t:'Contato e endereço',d:'Como a cliente fala com você e te encontra.',q:[
+  ['whats','WhatsApp com DDD','(19) 99999-9999'],['insta','Instagram','@seustudio'],
+  ['end','Endereço do studio','Rua das Flores, 100 – Centro – Serra Negra/SP, ou "atendo só a domicílio"'],
+  ['maps','Link do Google Maps (opcional)','Cole o link do seu studio no Maps'],
+  ['hor','Horário de atendimento (para mostrar no site)','Seg a sex 9h às 18h, sáb 9h às 13h']]},
+ {t:'Quem é você',d:'A cliente quer saber quem vai cuidar dela. Escreva do seu jeito, o Claude deixa bonito.',q:[
+  ['sobre','Conte sobre você','Há quanto tempo trabalha, como começou, o que mais gosta de fazer, cursos e certificados',null,false,true],
+  ['tempo','Há quanto tempo atende? (só se quiser mostrar)','Mais de 3 anos']]},
+ {t:'Seus serviços e preços',d:'Um serviço por linha. Use os mesmos nomes que você vai cadastrar no Raio-X do Lucro: assim os agendamentos entram certinhos lá.',q:[
+  ['serv','Serviços (categoria – nome – valor – manutenção se tiver – duração – descrição)','Toque num exemplo abaixo para preencher e depois troque pelos seus',null,false,true,true],
+  ['top','Os 3 mais procurados','Fox eyes, Volume brasileiro, Design com henna'],
+  ['manut','Regra da manutenção (se tiver)','Manutenção até 15 dias tem R$ 10 de desconto. Depois de 30 dias, conta como nova aplicação']]},
+ {t:'Antes do procedimento e regras',d:'Isso evita dúvida, atraso e cliente chegando despreparada.',q:[
+  ['rec','O que a cliente precisa fazer antes de vir','Vir sem maquiagem nos olhos, não usar lente de contato, evitar café antes',null,false,true],
+  ['atraso','Atraso','Atrasos acima de 15 minutos podem levar ao reagendamento'],
+  ['cancel','Cancelamento','Avisar com no mínimo 24 horas de antecedência'],
+  ['pag','Formas de pagamento','Pix, débito, crédito e dinheiro'],
+  ['regras','Outras regras (opcional)','Não é permitido acompanhante. Sinal de R$ 30 no Pix para garantir o horário',null,false,true]]},
+ {t:'Fotos e depoimentos',d:'Antes e depois e elogios reais são o que mais convence. Se ainda não tiver, pode pular.',q:[
+  ['galeria','Vai querer galeria de trabalhos?','',['Sim, vou colocar fotos dos meus trabalhos','Agora não']],
+  ['depo','Depoimentos reais (nome + texto, com permissão da cliente)','Camila: "Amei o resultado, durou muito!"',null,false,true]]},
+ {t:'Pronto para criar o site',d:'Último passo. Se você já fez a aba 2 (Agenda do Google), cole o link aqui.',q:[
+  ['api','Link da agenda (URL do app da Web)','https://script.google.com/macros/s/... Se ainda não tem, deixe em branco: o site sai em modo demonstração']]}
+];
+const KEY='pnm-ficha';let A=load(KEY),cur=0;
+const ficha=()=>STEPS.map(s=>`— ${s.t.toUpperCase()}\n`+s.q.map(([k,l])=>`${l}: ${(A[k]||'').trim()||'(não informado)'}`).join('\n')).join('\n\n');
+const texto=()=>PROMPT.replace('{FICHA}',ficha());
+function field([k,l,ex,opts,multi,big,exs]){
+ if(opts){const sel=multi?(A[k]||'').split(', ').filter(Boolean):[A[k]||''];
+  return `<div class="card q"><label>${esc(l)}</label>${ex?`<div class="ex">${esc(ex)}</div>`:''}<div class="opts" data-k="${k}" data-m="${multi?1:0}">${opts.map(o=>`<button class="opt" type="button" aria-pressed="${sel.includes(o)}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`}
+ const tag=big?`<textarea id="f_${k}" data-k="${k}" placeholder="${esc(ex)}" ${exs?'style="min-height:220px"':''}>${esc(A[k])}</textarea>`:`<input id="f_${k}" data-k="${k}" placeholder="${esc(ex)}" value="${esc(A[k])}">`;
+ const chips=exs?`<div class="opts" style="margin:0 0 10px">${Object.keys(EXEMPLOS).map(n=>`<button class="opt" type="button" data-ex="${esc(n)}">Exemplo: ${esc(n)}</button>`).join('')}</div>`:'';
+ return `<div class="card q"><label for="f_${k}">${esc(l)}</label><div class="ex">${exs?esc(ex):`Exemplo: <b>${esc(ex)}</b>`}</div>${chips}${tag}</div>`}
+function show(){const s=STEPS[cur],last=cur===STEPS.length-1;
+ $('stepTxt').textContent=`Passo ${cur+1} de ${STEPS.length}: ${s.t}`;$('bar').style.width=((cur+1)/STEPS.length*100)+'%';
+ let h=`<p class="lead">${esc(s.d)}</p>`+s.q.map(field).join('');
+ if(last){const falt=STEPS.flatMap(x=>x.q).filter(([k])=>!(A[k]||'').trim()).length;
+  h+=`<p class="lead">${falt?`${falt} campo(s) ficaram em branco. Tudo bem: o Claude pergunta o que precisar.`:'Tudo preenchido!'}</p>
+  <div class="card"><b>Agora:</b><ol style="margin:8px 0 0;padding-left:20px"><li>Toque em <b>Copiar tudo</b> abaixo.</li><li>Abra uma conversa nova no Claude (claude.ai).</li><li>Cole, anexe o seu logo (se tiver) e envie.</li></ol></div>
+  <div class="ok" id="ok"></div><pre id="out">${esc(texto())}</pre>`}
+ $('wiz').innerHTML=h;$('back').style.visibility=cur?'visible':'hidden';$('next').textContent=last?'Copiar tudo':'Próximo'}
+$('wiz').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){A[k]=e.target.value;save(KEY,A);if($('out'))$('out').textContent=texto()}});
+$('wiz').addEventListener('click',e=>{const x=e.target.closest('[data-ex]');
+ if(x){const t=$('f_serv');if(t.value.trim()&&!confirm('Trocar o que você escreveu pelo exemplo?'))return;t.value=EXEMPLOS[x.dataset.ex];A.serv=t.value;save(KEY,A);return}
+ const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,k=box.dataset.k;
+ if(box.dataset.m==='1'){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');A[k]=[...box.querySelectorAll('[aria-pressed=true]')].map(x=>x.dataset.v).join(', ')}
+ else{box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));A[k]=b.dataset.v}
+ save(KEY,A)});
+$('back').addEventListener('click',()=>{if(cur>0){cur--;show();scrollTo(0,0)}});
+$('next').addEventListener('click',()=>{if(cur<STEPS.length-1){cur++;show();scrollTo(0,0);return}copy(texto(),$('ok'),$('out'))});
+show();
+
+// ===== Agenda do Google =====
+const GS="/* =====================================================================\n   PDF NUNCA MAIS · Agenda online do seu site\n   Liga o site à sua planilha e à sua Agenda do Google.\n   A aba \"Agendamentos\" já sai pronta para o Raio-X do Lucro.\n   ===================================================================== */\n\n// ===== EDITE AQUI =====================================================\nconst CONFIG = {\n  // Horário de atendimento de cada dia. Deixe [] no dia em que não atende.\n  // Pode ter pausa para almoço: ['09:00-12:00', '13:30-19:00']\n  HORARIOS: {\n    domingo: [],\n    segunda: ['09:00-18:00'],\n    terca:   ['09:00-18:00'],\n    quarta:  ['09:00-18:00'],\n    quinta:  ['09:00-18:00'],\n    sexta:   ['09:00-18:00'],\n    sabado:  ['09:00-13:00'],\n  },\n  INTERVALO: 30,          // de quantos em quantos minutos aparecem os horários\n  ANTECEDENCIA_HORAS: 2,  // a cliente só agenda com pelo menos X horas de antecedência\n  DIAS_A_FRENTE: 30,      // até quantos dias para frente a agenda fica aberta\n  AGENDA: 'primary',      // 'primary' = sua agenda principal do Google\n};\n// ======================================================================\n\nconst FUSO = 'America/Sao_Paulo';\nconst ABA = 'Agendamentos';\nconst COLUNAS = ['ID', 'Data', 'Hora', 'Cliente', 'WhatsApp', 'Serviço', 'Valor', 'Duração (min)', 'Status', 'Agendado em', 'Evento'];\nconst DIAS = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];\n\nfunction doGet(e) {\n  try {\n    const p = (e && e.parameter) || {};\n    if (p.acao === 'horarios') {\n      sincronizar_();\n      return json_({ ok: true, dias: horariosLivres_(Math.max(15, Math.min(600, Number(p.duracao) || 60))) });\n    }\n    return json_({ ok: true, msg: 'Agenda funcionando.' });\n  } catch (err) {\n    return json_({ ok: false, erro: 'Erro na agenda: ' + err.message });\n  }\n}\n\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  try {\n    lock.waitLock(20000);\n    const d = JSON.parse(e.postData.contents || '{}');\n    if (d.acao !== 'agendar') return json_({ ok: false, erro: 'Pedido inválido.' });\n    const data = String(d.data || ''), hora = String(d.hora || '');\n    const duracao = Math.max(15, Math.min(600, Number(d.duracao) || 60));\n    const nome = String(d.nome || '').trim().slice(0, 80);\n    const whats = String(d.whatsapp || '').trim().slice(0, 30);\n    const servicos = String(d.servicos || '').trim().slice(0, 300);\n    const total = Number(d.total) || 0;\n    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(data) || !/^\\d{2}:\\d{2}$/.test(hora)) return json_({ ok: false, erro: 'Data ou horário inválido.' });\n    if (nome.length < 2 || whats.replace(/\\D/g, '').length < 10) return json_({ ok: false, erro: 'Preencha seu nome e um WhatsApp com DDD.' });\n\n    const livres = horariosLivres_(duracao).find(x => x.date === data);\n    if (!livres || livres.times.indexOf(hora) < 0) return json_({ ok: false, erro: 'Esse horário acabou de ser ocupado. Escolha outro.' });\n\n    const inicio = quando_(data, hora), fim = new Date(inicio.getTime() + duracao * 60000);\n    const ev = agenda_().createEvent(servicos + ' · ' + nome, inicio, fim, {\n      description: 'Agendado pelo site\\nCliente: ' + nome + '\\nWhatsApp: ' + whats + '\\nServiço: ' + servicos + '\\nValor: R$ ' + total.toFixed(2).replace('.', ','),\n    });\n    ev.addPopupReminder(60);\n\n    const id = Utilities.getUuid().slice(0, 8);\n    aba_().appendRow([id, data, hora, nome, whats, servicos, total, duracao, 'confirmado',\n      Utilities.formatDate(new Date(), FUSO, 'yyyy-MM-dd HH:mm'), ev.getId()]);\n    return json_({ ok: true, id: id });\n  } catch (err) {\n    return json_({ ok: false, erro: 'Não conseguimos agendar agora. Tente de novo em instantes.' });\n  } finally {\n    try { lock.releaseLock(); } catch (x) {}\n  }\n}\n\n// ----- horários livres -----\nfunction horariosLivres_(duracao) {\n  const agora = new Date(), minimo = agora.getTime() + CONFIG.ANTECEDENCIA_HORAS * 3600000;\n  const hoje = Utilities.formatDate(agora, FUSO, 'yyyy-MM-dd');\n  const ini = quando_(hoje, '00:00'), fimJanela = new Date(ini.getTime() + (CONFIG.DIAS_A_FRENTE + 1) * 86400000);\n  const eventos = agenda_().getEvents(ini, fimJanela);\n  const ocupado = [], diaInteiro = {};\n  eventos.forEach(ev => {\n    if (ev.isAllDayEvent()) {\n      // evento de dia inteiro (folga, feriado, curso) fecha o dia\n      for (let t = ev.getAllDayStartDate().getTime(); t < ev.getAllDayEndDate().getTime(); t += 86400000)\n        diaInteiro[Utilities.formatDate(new Date(t + 43200000), FUSO, 'yyyy-MM-dd')] = true;\n    } else ocupado.push([ev.getStartTime().getTime(), ev.getEndTime().getTime()]);\n  });\n  const dias = [];\n  for (let i = 0; i <= CONFIG.DIAS_A_FRENTE; i++) {\n    const ymd = Utilities.formatDate(new Date(ini.getTime() + i * 86400000 + 43200000), FUSO, 'yyyy-MM-dd');\n    if (diaInteiro[ymd]) continue;\n    const semana = DIAS[Number(Utilities.formatDate(quando_(ymd, '12:00'), FUSO, 'u')) % 7];\n    const times = [];\n    (CONFIG.HORARIOS[semana] || []).forEach(faixa => {\n      const [a, b] = faixa.split('-').map(min_);\n      for (let m = a; m + duracao <= b; m += CONFIG.INTERVALO) {\n        const s = quando_(ymd, hm_(m)).getTime(), f = s + duracao * 60000;\n        if (s < minimo) continue;\n        if (ocupado.some(o => s < o[1] && f > o[0])) continue;\n        times.push(hm_(m));\n      }\n    });\n    if (times.length) dias.push({ date: ymd, times: times });\n  }\n  return dias;\n}\n\n// ----- se você apagar ou mudar o evento na Agenda, a planilha acompanha -----\nfunction sincronizar_() {\n  const sh = aba_(), n = sh.getLastRow();\n  if (n < 2) return;\n  const dados = sh.getRange(2, 1, n - 1, COLUNAS.length).getValues();\n  const hoje = Utilities.formatDate(new Date(), FUSO, 'yyyy-MM-dd'), cal = agenda_();\n  dados.forEach((r, i) => {\n    const data = r[1] instanceof Date ? Utilities.formatDate(r[1], FUSO, 'yyyy-MM-dd') : String(r[1]);\n    if (r[8] !== 'confirmado' || !r[10] || data < hoje) return;\n    const ev = cal.getEventById(r[10]);\n    if (!ev) { sh.getRange(i + 2, 9).setValue('cancelado'); return; }\n    const nd = Utilities.formatDate(ev.getStartTime(), FUSO, 'yyyy-MM-dd'), nh = Utilities.formatDate(ev.getStartTime(), FUSO, 'HH:mm');\n    if (nd !== data || nh !== String(r[2]).slice(0, 5)) sh.getRange(i + 2, 2, 1, 2).setValues([[nd, nh]]);\n  });\n}\n\n// ----- ajudantes -----\nfunction aba_() {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  let sh = ss.getSheetByName(ABA);\n  if (!sh) {\n    sh = ss.insertSheet(ABA, 0);\n    sh.getRange(1, 1, 1, COLUNAS.length).setValues([COLUNAS]).setFontWeight('bold');\n    sh.getRange('A:C').setNumberFormat('@');\n    sh.setFrozenRows(1);\n  }\n  return sh;\n}\nfunction agenda_() { return CONFIG.AGENDA === 'primary' ? CalendarApp.getDefaultCalendar() : CalendarApp.getCalendarById(CONFIG.AGENDA); }\nfunction quando_(ymd, hora) { return new Date(ymd + 'T' + hora + ':00-03:00'); }\nfunction min_(h) { const p = String(h).trim().split(':'); return Number(p[0]) * 60 + Number(p[1] || 0); }\nfunction hm_(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }\nfunction json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\n\n// Rode esta função uma vez pelo editor para autorizar e criar a aba \"Agendamentos\".\nfunction instalar() {\n  aba_();\n  agenda_().getEvents(new Date(), new Date(Date.now() + 86400000));\n  Logger.log('Pronto! A aba Agendamentos foi criada e a agenda está liberada.');\n}\n";
+const DIAS=[['segunda','Segunda','09:00-18:00'],['terca','Terça','09:00-18:00'],['quarta','Quarta','09:00-18:00'],['quinta','Quinta','09:00-18:00'],['sexta','Sexta','09:00-18:00'],['sabado','Sábado','09:00-13:00'],['domingo','Domingo','']];
+const HK='pnm-horarios';let H=load(HK);
+$('dias').innerHTML=DIAS.map(([k,n,d])=>`<div class="day"><span>${n}</span><input data-d="${k}" value="${esc(H[k]??d)}" placeholder="Não atende"></div>`).join('');
+['cInt','cAnt','cDias'].forEach(id=>{if(H[id])$(id).value=H[id]});
+function faixas(v){return String(v||'').split(/[,;]/).map(x=>x.trim().replace(/h/gi,':').replace(/\s*(às|as|a)\s*/i,'-').replace(/\s+/g,'')).map(x=>{const m=x.match(/^(\d{1,2}):?(\d{2})?-(\d{1,2}):?(\d{2})?$/);if(!m)return null;const p=n=>String(n).padStart(2,'0');return `${p(m[1])}:${m[2]||'00'}-${p(m[3])}:${m[4]||'00'}`}).filter(Boolean)}
+function gs(){let c=GS;
+ DIAS.forEach(([k])=>{const v=faixas($('dias').querySelector(`[data-d="${k}"]`).value);c=c.replace(new RegExp(`(\\n\\s*${k}:\\s*)\\[[^\\]]*\\]`),`$1[${v.map(x=>`'${x}'`).join(', ')}]`)});
+ c=c.replace(/INTERVALO: \d+/,'INTERVALO: '+$('cInt').value).replace(/ANTECEDENCIA_HORAS: \d+/,'ANTECEDENCIA_HORAS: '+$('cAnt').value).replace(/DIAS_A_FRENTE: \d+/,'DIAS_A_FRENTE: '+$('cDias').value);
+ return c}
+function rGs(){$('gs').textContent=gs()}
+document.querySelector('#p-agenda').addEventListener('input',e=>{const d=e.target.dataset.d;if(d)H[d]=e.target.value;else if(e.target.id)H[e.target.id]=e.target.value;save(HK,H);rGs()});
+document.querySelector('#p-agenda').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){H[e.target.id]=e.target.value;save(HK,H);rGs()}});
+$('cpGs').addEventListener('click',async()=>{const ok=await copy(gs(),null,$('gs'));$('cpGs').textContent=ok?'Copiado!':'Selecionado';setTimeout(()=>$('cpGs').textContent='Copiar código',2000)});
+rGs();
+
+// ===== Ajustes =====
+const FIM=' Não mude mais nada. Me mande o index.html completo atualizado.';
+const AJ=[
+ ['Ligar a agenda','No topo do código, troque o valor de const API pelo link da minha agenda: [cole aqui o URL do app da Web]. Tire o aviso de modo demonstração.'+FIM],
+ ['Mudar um preço','Mude o valor do serviço [nome do serviço] para R$ [novo valor]'+FIM],
+ ['Adicionar um serviço','Adicione este serviço na categoria [categoria]: [nome] – R$ [valor] – [duração] – [descrição curta]. Foto: fotos/[nome-do-arquivo].jpg.'+FIM],
+ ['Tirar um serviço','Tire do site o serviço [nome do serviço], também da lista do agendamento.'+FIM],
+ ['Mudar a duração de um serviço','O serviço [nome] dura [tempo]. Atualize a duração usada no agendamento.'+FIM],
+ ['Colocar as fotos','Vou salvar as fotos na pasta "fotos" com estes nomes: [abertura.jpg, fox-eyes.jpg, trabalho-1.jpg…]. Confira se cada foto está ligada no lugar certo do site e me diga se falta alguma.'+FIM],
+ ['Trocar as cores ou o estilo','Deixe o site com as cores [ex.: rosa claro e dourado] e um estilo mais [delicado / sofisticado / moderno], mantendo o texto fácil de ler.'+FIM],
+ ['Mudar um texto','Troque o texto "[texto atual]" por "[texto novo]".'+FIM],
+ ['Criar uma faixa de promoção','Crie uma faixa no topo com o texto "[ex.: Dezembro: design com henna por R$ 40]" e um botão "Quero agendar" que leva para o agendamento.'+FIM],
+ ['Corrigir algo que não funciona','No celular, [descreva o problema: ex. o botão "Agendar este" do Fox eyes não escolhe o serviço]. Encontre o erro e corrija sem mudar o resto. Me mande o index.html completo atualizado.'],
+ ['Receber o arquivo final','Me mande agora o arquivo index.html completo e final, num único bloco de código, pronto para eu salvar e publicar.']
+];
+$('aj').innerHTML=AJ.map(([t,p],i)=>`<div class="card"><div class="hd"><h3>${esc(t)}</h3><button class="btn s" data-copy="aj${i}" type="button">Copiar</button></div><pre id="aj${i}">${esc(p)}</pre></div>`).join('');
+
+// ===== Publicar e Raio-X =====
+const CL=[
+ ['Salvar o arquivo do site','No Claude, peça o arquivo final (último comando da aba 4). Baixe ou copie o código e salve com o nome index.html.'],
+ ['Separar as fotos','Crie uma pasta chamada fotos e salve as suas fotos com os nomes que o Claude passou. Prefira fotos em pé, bem iluminadas e com menos de 500 KB cada.'],
+ ['Criar a conta no GitHub','Entre em github.com e crie uma conta grátis. O nome de usuário vira o endereço do site, então use o nome do studio, sem espaço (ex.: leticiadiasbeauty).'],
+ ['Criar o repositório','Clique em "New repository" e dê o nome SEUUSUARIO.github.io, com o seu usuário exato. Deixe em Public e clique em Create repository.'],
+ ['Enviar o site','No repositório, clique em "uploading an existing file" (ou Add file › Upload files), arraste o index.html e a pasta fotos e clique em Commit changes.'],
+ ['Abrir o site','Em 1 a 2 minutos, o site abre em https://SEUUSUARIO.github.io. Se não abrir, vá em Settings › Pages e confira se está publicando a partir da branch main.'],
+ ['Fazer um agendamento de teste','No celular, agende um horário no seu próprio site. Ele deve aparecer na sua Agenda do Google e na aba Agendamentos da planilha. Depois apague o evento da agenda: a planilha marca "cancelado".'],
+ ['Colocar na bio e no WhatsApp','Coloque o link na bio do Instagram, no perfil do WhatsApp Business e no Google Meu Negócio. Faça um story mostrando como agendar.'],
+ ['Raio-X: publicar a planilha','Só para quem tem o Raio-X do Lucro. Na planilha Agenda do site, clique em Arquivo › Compartilhar › Publicar na Web. Escolha a aba Agendamentos e o formato Valores separados por vírgula (.csv). Clique em Publicar e copie o link.'],
+ ['Raio-X: colar o link','No Raio-X do Lucro, abra Ajustes › Ligar com o site de agendamento, cole o link e toque em Salvar e puxar agora. Os agendamentos do site aparecem sozinhos em Atendimentos.'],
+ ['Raio-X: mesmos nomes de serviço','Cadastre no Raio-X os serviços com os mesmos nomes do site. Assim cada agendamento já entra com o custo do material e a sobra certa.']
+];
+const CK='pnm-checklist';let C=load(CK);
+function cl(){$('cl').innerHTML=CL.map(([t,d],i)=>`<label class="ck ${C[i]?'done':''}"><input type="checkbox" data-i="${i}" ${C[i]?'checked':''}><div><b>${i+1}. ${esc(t)}</b><span>${esc(d)}</span></div></label>`).join('')}
+cl();$('cl').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;C[i]=e.target.checked;save(CK,C);cl()});
+
+// ===== cópia e abas =====
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const pre=$(b.dataset.copy);const lbl=b.textContent;const ok=await copy(pre.textContent,null,pre);b.textContent=ok?'Copiado!':'Selecionado';setTimeout(()=>b.textContent=lbl,2000)});
+const TABS=['ficha','agenda','comando','ajustes','publicar'];
+function route(){const t=(location.hash||'#ficha').slice(1);const v=TABS.includes(t)?t:'ficha';
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+v));document.querySelectorAll('.tab').forEach(a=>a.setAttribute('aria-selected',a.dataset.t===v))}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+}
+</script>
+</body>
+</html>
