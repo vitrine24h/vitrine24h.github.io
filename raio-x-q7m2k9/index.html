@@ -804,7 +804,7 @@ const ACTIONS = {
         const file = f.arq.files[0], txt = file ? await file.text() : fd.json;
         const d = JSON.parse(txt); if (!Array.isArray(d.servicos)) throw 0;
         S.config = {...DEFAULT_CONFIG, ...d.config}; for (const k of COLS) S[k] = d[k] || [];
-        S.demo = false; persist(); render(); toast('Dados restaurados.');
+        S.demo = false; modo = 'app'; tab = 'servicos'; persist(); render(); toast('Dados restaurados.');
       } catch(e) { toast('Esse arquivo não parece uma cópia válida.'); return false; }
     }, 'Restaurar');
   },
@@ -935,7 +935,8 @@ function renderBoasVindas(){
     <li>Puxa os <b>agendamentos do seu site</b></li></ul></div>
   <div class="wcard"><h3>Tenha em mãos</h3><p class="tip" style="font-size:15px">Os preços dos seus serviços e quanto você pagou nos produtos que mais usa. Se não souber algo agora, pode pular: dá para arrumar depois.</p></div>
   <button class="btn" data-act="wComecar" style="width:100%;min-height:56px;font-size:18px">Começar agora</button>
-  <button class="btn2" data-act="wExemplo" style="width:100%;margin-top:10px;justify-content:center">Quero ver um exemplo antes</button>`;
+  <button class="btn2" data-act="wExemplo" style="width:100%;margin-top:10px;justify-content:center">Quero ver um exemplo antes</button>
+  <button class="btn2" data-act="restaurar" style="width:100%;margin-top:10px;justify-content:center">Já tenho uma cópia (restaurar)</button>`;
 }
 
 const inputCss = 'width:100%;font-size:16px;padding:9px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:var(--ink);min-height:44px';
