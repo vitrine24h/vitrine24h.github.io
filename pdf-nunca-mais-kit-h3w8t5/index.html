@@ -222,9 +222,9 @@ const STEPS=[
   ['cancel','Cancelamento','Avisar com no mínimo 24 horas de antecedência'],
   ['pag','Formas de pagamento','Pix, débito, crédito e dinheiro'],
   ['regras','Outras regras (opcional)','Não é permitido acompanhante. Sinal de R$ 30 no Pix para garantir o horário',null,false,true]]},
- {t:'Fotos e depoimentos',d:'Antes e depois e elogios reais são o que mais convence. Se ainda não tiver, pode pular.',q:[
-  ['galeria','Vai querer galeria de trabalhos?','',['Sim, vou colocar fotos dos meus trabalhos','Agora não']],
-  ['depo','Depoimentos reais (nome + texto, com permissão da cliente)','Camila: "Amei o resultado, durou muito!"',null,false,true]]},
+ {t:'Depoimentos e galeria',d:'Elogios reais e fotos dos seus trabalhos são o que mais convence. Se ainda não tiver, pode pular.',q:[
+  ['depo','Depoimentos reais (nome + texto, com permissão da cliente)','Camila: "Amei o resultado, durou muito!"',null,false,true],
+  ['galeria','Vai querer galeria de trabalhos?','Escolhendo "Agora não", você já vai para o último passo.',['Sim, vou colocar fotos dos meus trabalhos','Agora não']]]},
  {t:'Pronto para criar o site',d:'Último passo. Se você já fez a aba 2 (Agenda do Google), cole o link aqui.',q:[
   ['api','Link da agenda (URL do app da Web)','https://script.google.com/macros/s/... Se ainda não tem, deixe em branco: o site sai em modo demonstração']]}
 ];
@@ -240,6 +240,7 @@ function field([k,l,ex,opts,multi,big,exs]){
 function show(){const s=STEPS[cur],last=cur===STEPS.length-1;
  $('stepTxt').textContent=`Passo ${cur+1} de ${STEPS.length}: ${s.t}`;$('bar').style.width=((cur+1)/STEPS.length*100)+'%';
  let h=`<p class="lead">${esc(s.d)}</p>`+s.q.map(field).join('');
+ if(s.q.some(q=>q[0]==='galeria'))h+=`<div class="tip" id="galInfo" ${String(A.galeria||'').startsWith('Sim')?'':'hidden'}><b>Onde colocar as fotos?</b> Não é aqui. Separe de 6 a 12 fotos dos seus trabalhos no celular ou no computador. O Claude vai criar a galeria e te dar os nomes dos arquivos (trabalho-1.jpg, trabalho-2.jpg…). Na aba 5, Publicar, você salva as fotos com esses nomes numa pasta chamada fotos e envia junto com o site.</div>`;
  if(last){const falt=STEPS.flatMap(x=>x.q).filter(([k])=>!(A[k]||'').trim()).length;
   h+=`<p class="lead">${falt?`${falt} campo(s) ficaram em branco. Tudo bem: o Claude pergunta o que precisar.`:'Tudo preenchido!'}</p>
   <div class="card"><b>Agora:</b><ol style="margin:8px 0 0;padding-left:20px"><li>Toque em <b>Copiar tudo</b> abaixo.</li><li>Abra uma conversa nova no Claude (claude.ai).</li><li>Cole, anexe o seu logo (se tiver) e envie.</li></ol></div>
@@ -255,7 +256,8 @@ $('wiz').addEventListener('click',e=>{const x=e.target.closest('[data-ex]');
  const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,k=box.dataset.k;
  if(box.dataset.m==='1'){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');A[k]=[...box.querySelectorAll('[aria-pressed=true]')].map(x=>x.dataset.v).join(', ')}
  else{box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));A[k]=b.dataset.v}
- save(KEY,A)});
+ save(KEY,A);
+ if(k==='galeria'){const gi=$('galInfo');if(gi)gi.hidden=!A.galeria.startsWith('Sim');if(A.galeria==='Agora não'&&cur<STEPS.length-1)setTimeout(()=>{cur++;show();scrollTo(0,0)},250)}});
 $('back').addEventListener('click',()=>{if(cur>0){cur--;show();scrollTo(0,0)}});
 $('next').addEventListener('click',()=>{if(cur<STEPS.length-1){cur++;show();scrollTo(0,0);return}copy(texto(),$('ok'),$('out'))});
 show();
