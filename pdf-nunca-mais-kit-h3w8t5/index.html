@@ -212,8 +212,8 @@ const STEPS=[
  {t:'Quem é você',d:'A cliente quer saber quem vai cuidar dela. Escreva do seu jeito, o Claude deixa bonito.',q:[
   ['sobre','Conte sobre você','Há quanto tempo trabalha, como começou, o que mais gosta de fazer, cursos e certificados',null,false,true],
   ['tempo','Há quanto tempo atende? (só se quiser mostrar)','Mais de 3 anos']]},
- {t:'Seus serviços e preços',d:'Um serviço por linha, do jeito que você quer que apareça no site. Toque num exemplo para ver o formato e depois troque pelos seus.',q:[
-  ['serv','Serviços (categoria – nome – valor – manutenção se tiver – duração – descrição)','Toque num exemplo abaixo para preencher e depois troque pelos seus',null,false,true,true],
+ {t:'Seus serviços e preços',d:'Um serviço por linha, do jeito que você quer que apareça no site.',q:[
+  ['serv','Serviços (categoria – nome – valor – manutenção se tiver – duração – descrição)','Toque em uma ou mais áreas para colocar exemplos (cílios, sobrancelha, unhas…). Depois troque pelos seus serviços e preços, apague o que você não faz e adicione o que faltar.',null,false,true,true],
   ['top','Os 3 mais procurados','Fox eyes, Volume brasileiro, Design com henna'],
   ['manut','Regra da manutenção (se tiver)','Manutenção até 15 dias tem R$ 10 de desconto. Depois de 30 dias, conta como nova aplicação']]},
  {t:'Antes do procedimento e regras',d:'Isso evita dúvida, atraso e cliente chegando despreparada.',q:[
@@ -235,7 +235,7 @@ function field([k,l,ex,opts,multi,big,exs]){
  if(opts){const sel=multi?(A[k]||'').split(', ').filter(Boolean):[A[k]||''];
   return `<div class="card q"><label>${esc(l)}</label>${ex?`<div class="ex">${esc(ex)}</div>`:''}<div class="opts" data-k="${k}" data-m="${multi?1:0}">${opts.map(o=>`<button class="opt" type="button" aria-pressed="${sel.includes(o)}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`}
  const tag=big?`<textarea id="f_${k}" data-k="${k}" placeholder="${esc(ex)}" ${exs?'style="min-height:220px"':''}>${esc(A[k])}</textarea>`:`<input id="f_${k}" data-k="${k}" placeholder="${esc(ex)}" value="${esc(A[k])}">`;
- const chips=exs?`<div class="opts" style="margin:0 0 10px">${Object.keys(EXEMPLOS).map(n=>`<button class="opt" type="button" data-ex="${esc(n)}">Exemplo: ${esc(n)}</button>`).join('')}</div>`:'';
+ const chips=exs?`<div class="opts" style="margin:0 0 10px">${Object.keys(EXEMPLOS).map(n=>`<button class="opt" type="button" data-ex="${esc(n)}" aria-pressed="${String(A[k]||'').includes(EXEMPLOS[n])}">${esc(n)}</button>`).join('')}</div>`:'';
  return `<div class="card q"><label for="f_${k}">${esc(l)}</label><div class="ex">${exs?esc(ex):`Exemplo: <b>${esc(ex)}</b>`}</div>${chips}${tag}</div>`}
 function show(){const s=STEPS[cur],last=cur===STEPS.length-1;
  $('stepTxt').textContent=`Passo ${cur+1} de ${STEPS.length}: ${s.t}`;$('bar').style.width=((cur+1)/STEPS.length*100)+'%';
@@ -248,7 +248,10 @@ function show(){const s=STEPS[cur],last=cur===STEPS.length-1;
  $('wiz').innerHTML=h;$('back').style.visibility=cur?'visible':'hidden';$('next').textContent=last?'Copiar tudo':'Próximo'}
 $('wiz').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){A[k]=e.target.value;save(KEY,A);if($('out'))$('out').textContent=texto()}});
 $('wiz').addEventListener('click',e=>{const x=e.target.closest('[data-ex]');
- if(x){const t=$('f_serv');if(t.value.trim()&&!confirm('Trocar o que você escreveu pelo exemplo?'))return;t.value=EXEMPLOS[x.dataset.ex];A.serv=t.value;save(KEY,A);return}
+ if(x){const t=$('f_serv'),ex=EXEMPLOS[x.dataset.ex];
+  if(t.value.includes(ex)){t.value=t.value.replace(ex,'').replace(/\n{2,}/g,'\n').trim();x.setAttribute('aria-pressed','false')}
+  else{t.value=(t.value.trim()?t.value.trim()+'\n':'')+ex;x.setAttribute('aria-pressed','true')}
+  A.serv=t.value;save(KEY,A);return}
  const b=e.target.closest('.opt');if(!b)return;const box=b.parentElement,k=box.dataset.k;
  if(box.dataset.m==='1'){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');A[k]=[...box.querySelectorAll('[aria-pressed=true]')].map(x=>x.dataset.v).join(', ')}
  else{box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));A[k]=b.dataset.v}
