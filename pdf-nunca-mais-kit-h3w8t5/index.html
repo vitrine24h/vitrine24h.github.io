@@ -56,6 +56,7 @@ ol.st p{margin:4px 0 0;color:var(--mute)}
 .cp{background:none;border:0;color:#ff8fae;font:600 14px Inter,sans-serif;text-align:left;padding:0;cursor:pointer;min-height:32px}
 .ck{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .ck:last-child{border-bottom:0}
+.rx summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;min-height:44px;justify-content:center}.rx summary::-webkit-details-marker{display:none}.rx summary span{color:var(--mute);font-size:15px}.rx summary b{font-family:Sora,sans-serif}.rx summary b::after{content:' ▾';color:var(--mute)}
 .ck input{width:24px;height:24px;min-height:0;flex:none;margin-top:2px;accent-color:#ff4f8b}
 .ck b{display:block;font-family:Sora,sans-serif}.ck span{color:var(--mute);font-size:15px}
 .ck.done b{text-decoration:line-through;color:var(--mute)}
@@ -74,7 +75,7 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 16px 40px}fo
 <a class="tab" href="#ficha" data-t="ficha" role="tab">1. Ficha do studio</a>
 <a class="tab" href="#agenda" data-t="agenda" role="tab">2. Agenda do Google</a>
 <a class="tab" href="#ajustes" data-t="ajustes" role="tab">3. Ajustes</a>
-<a class="tab" href="#publicar" data-t="publicar" role="tab">4. Publicar e Raio-X</a>
+<a class="tab" href="#publicar" data-t="publicar" role="tab">4. Publicar</a>
 </nav>
 </div></header>
 <main>
@@ -132,8 +133,9 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 16px 40px}fo
 </section>
 
 <section class="pane" id="p-publicar">
-<p class="lead">Siga na ordem para colocar o site no ar de graça, divulgar e ligar no Raio-X do Lucro. Os itens marcados ficam salvos.</p>
+<p class="lead">Siga na ordem para colocar o site no ar de graça e divulgar. Os itens marcados ficam salvos.</p>
 <div class="card" id="cl"></div>
+<details class="card rx"><summary><b>Tem o Raio-X do Lucro?</b> <span>Toque aqui para ligar o site nele</span></summary><div id="clr" style="margin-top:6px"></div></details>
 </section>
 </main>
 <footer>Ficou com dúvida? <a href="https://wa.me/5519997658836?text=Ol%C3%A1!%20Comprei%20o%20PDF%20Nunca%20Mais%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Chame o suporte no WhatsApp: (19) 99765-8836</a></footer>
@@ -248,7 +250,7 @@ function show(){const s=STEPS[cur],last=cur===STEPS.length-1;
   h+=`<p class="lead">${falt?`${falt} campo(s) ficaram em branco. Tudo bem: o Claude pergunta o que precisar.`:'Tudo preenchido!'}</p>
   <div class="card"><b>Agora:</b><ol style="margin:8px 0 0;padding-left:20px"><li>Toque em <b>Copiar tudo</b> abaixo.</li><li>Abra uma conversa nova no Claude (claude.ai).</li><li>Cole, anexe o seu logo (se tiver) e envie.</li></ol></div>
   <div class="ok" id="ok"></div><pre id="out">${esc(texto())}</pre>
-  <div class="card" style="margin-top:14px"><b>Tem o Raio-X do Lucro?</b><p style="margin:6px 0 12px;color:var(--mute)">Leve os serviços e preços desta Ficha direto para ele, com os mesmos nomes do site.</p><button class="btn" type="button" data-raiox>Levar meus serviços para o Raio-X</button></div>`}
+  <div class="card" style="margin-top:14px"><b>Tem o Raio-X do Lucro?</b><p style="margin:6px 0 12px;color:var(--mute)">Leve os serviços e preços desta Ficha direto para ele, com os mesmos nomes do site. Não tem? Pode ignorar esta parte.</p><button class="btn" type="button" data-raiox>Levar meus serviços para o Raio-X</button></div>`}
  $('wiz').innerHTML=h;$('back').style.visibility=cur?'visible':'hidden';$('next').textContent=last?'Copiar tudo':'Próximo'}
 $('wiz').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){A[k]=e.target.value;save(KEY,A);if($('out'))$('out').textContent=texto()}});
 $('wiz').addEventListener('click',e=>{const x=e.target.closest('[data-ex]');
@@ -326,15 +328,18 @@ const CL=[
  ['Enviar o site','No repositório, clique em "uploading an existing file" (ou Add file › Upload files), arraste o index.html e a pasta fotos e clique em Commit changes.'],
  ['Abrir o site','Em 1 a 2 minutos, o site abre em https://SEUUSUARIO.github.io. Se não abrir, vá em Settings › Pages e confira se está publicando a partir da branch main.'],
  ['Fazer um agendamento de teste','No celular, agende um horário no seu próprio site. Ele deve aparecer na sua Agenda do Google e na aba Agendamentos da planilha. Depois apague o evento da agenda: a planilha marca "cancelado".'],
- ['Colocar na bio e no WhatsApp','Coloque o link na bio do Instagram, no perfil do WhatsApp Business e no Google Meu Negócio. Faça um story mostrando como agendar.'],
- ['Raio-X: publicar a planilha','Só para quem tem o Raio-X do Lucro. Na planilha Agenda do site, clique em Arquivo › Compartilhar › Publicar na Web. Escolha a aba Agendamentos e o formato Valores separados por vírgula (.csv). Clique em Publicar e copie o link.'],
- ['Raio-X: colar o link','No Raio-X do Lucro, abra Ajustes › Ligar com o site de agendamento, cole o link e toque em Salvar e puxar agora. Os agendamentos do site aparecem sozinhos em Atendimentos.'],
- ['Raio-X: levar os serviços','No celular que você vai usar, abra a Ficha (aba 1), vá até o último passo e toque em Levar meus serviços para o Raio-X. O Raio-X abre com todos os serviços e preços do site, com os mesmos nomes.'],
- ['Raio-X: montar o estoque','No Raio-X, abra Estoque e toque em Montar o estoque com o Claude. Copie o comando, cole no Claude com os seus produtos, e cole a resposta dele de volta no Raio-X.']
+ ['Colocar na bio e no WhatsApp','Coloque o link na bio do Instagram, no perfil do WhatsApp Business e no Google Meu Negócio. Faça um story mostrando como agendar.']
+];
+const CLR=[
+ ['Levar os serviços','No celular que você vai usar, abra a Ficha (aba 1), vá até o último passo e toque em Levar meus serviços para o Raio-X. O Raio-X abre com todos os serviços e preços do site, com os mesmos nomes.'],
+ ['Montar o estoque','No Raio-X, abra Estoque e toque em Montar o estoque com o Claude. Copie o comando, cole no Claude com os seus produtos, e cole a resposta dele de volta no Raio-X.'],
+ ['Publicar a planilha da agenda','Na planilha Agenda do site, clique em Arquivo › Compartilhar › Publicar na Web. Escolha a aba Agendamentos e o formato Valores separados por vírgula (.csv). Clique em Publicar e copie o link.'],
+ ['Colar o link da planilha no Raio-X','No Raio-X do Lucro, abra Ajustes › Ligar com o site de agendamento, cole o link e toque em Salvar e puxar agora. Os agendamentos do site aparecem sozinhos em Atendimentos.']
 ];
 const CK='pnm-checklist';let C=load(CK);
-function cl(){$('cl').innerHTML=CL.map(([t,d],i)=>`<label class="ck ${C[i]?'done':''}"><input type="checkbox" data-i="${i}" ${C[i]?'checked':''}><div><b>${i+1}. ${esc(t)}</b><span>${esc(d)}</span></div></label>`).join('')}
-cl();$('cl').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;C[i]=e.target.checked;save(CK,C);cl()});
+const ckRow=(t,d,key,n)=>`<label class="ck ${C[key]?'done':''}"><input type="checkbox" data-i="${key}" ${C[key]?'checked':''}><div><b>${n}. ${esc(t)}</b><span>${esc(d)}</span></div></label>`;
+function cl(){$('cl').innerHTML=CL.map(([t,d],i)=>ckRow(t,d,i,i+1)).join('');$('clr').innerHTML=CLR.map(([t,d],i)=>ckRow(t,d,'r'+i,i+1)).join('')}
+cl();['cl','clr'].forEach(id=>$(id).addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;C[i]=e.target.checked;save(CK,C);cl()}));
 
 
 // ===== Levar serviços para o Raio-X =====
