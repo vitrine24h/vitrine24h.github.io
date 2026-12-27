@@ -134,6 +134,7 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 16px 40px}fo
 
 <section class="pane" id="p-publicar">
 <p class="lead">Siga na ordem para colocar o site no ar de graça e divulgar. Os itens marcados ficam salvos.</p>
+<button class="btn o" type="button" id="cpDados" style="margin-bottom:14px">Copiar dados</button>
 <div class="card" id="cl"></div>
 </section>
 </main>
@@ -335,6 +336,8 @@ function cl(){$('cl').innerHTML=CL.map(([t,d],i)=>ckRow(t,d,i,i+1)).join('')}
 cl();['cl'].forEach(id=>$(id).addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;C[i]=e.target.checked;save(CK,C);cl()}));
 
 
+$('cpDados').addEventListener('click',async()=>{const t=['Studio: '+(A.nome||'').trim(),'Profissional: '+(A.prof||'').trim(),'',String(A.serv||'').trim()].join('\n');
+ const ok=await copy(t,null,null);const b=$('cpDados');b.textContent=ok?'Copiado!':'Não deu para copiar';setTimeout(()=>b.textContent='Copiar dados',2000)});
 // ===== cópia e abas =====
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const pre=$(b.dataset.copy);const lbl=b.textContent;const ok=await copy(pre.textContent,null,pre);b.textContent=ok?'Copiado!':'Selecionado';setTimeout(()=>b.textContent=lbl,2000)});
 const TABS=['ficha','agenda','ajustes','publicar'];
