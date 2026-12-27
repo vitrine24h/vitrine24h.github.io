@@ -57,9 +57,8 @@ h2{font-size:24px;margin:26px 0 12px}
 <p>Tudo o que você precisa para criar o site da sua loja. Siga as abas na ordem.</p>
 <nav class="tabs" role="tablist">
 <a class="tab" href="#ficha" data-t="ficha" role="tab">1. Ficha da Loja</a>
-<a class="tab" href="#prompt" data-t="prompt" role="tab">2. Prompt Mestre</a>
-<a class="tab" href="#ajustes" data-t="ajustes" role="tab">3. Prompts de ajuste</a>
-<a class="tab" href="#checklist" data-t="checklist" role="tab">4. Checklist de publicação</a>
+<a class="tab" href="#ajustes" data-t="ajustes" role="tab">2. Prompts de ajuste</a>
+<a class="tab" href="#checklist" data-t="checklist" role="tab">3. Checklist de publicação</a>
 </nav>
 </div></header>
 <main>
@@ -71,7 +70,7 @@ h2{font-size:24px;margin:26px 0 12px}
 <div class="nav"><button class="btn o" id="back" type="button">Voltar</button><button class="btn" id="next" type="button">Próximo</button></div>
 </section>
 
-<section class="pane" id="p-prompt">
+<section class="pane" id="p-prompt" hidden style="display:none">
 <p class="lead">O Prompt Mestre é o comando que cria o seu site. O jeito mais fácil é preencher a Ficha (aba 1) e tocar em "Copiar tudo", que já junta a Ficha com este prompt. Se preferir, copie aqui e cole a sua Ficha no final.</p>
 <div class="card"><div class="hd"><h3>Prompt Mestre — Loja de iPhone</h3><button class="btn s" data-copy="pm" type="button">Copiar prompt</button></div><pre id="pm"></pre></div>
 </section>
@@ -210,7 +209,7 @@ $('aj').innerHTML=AJ.map(([t,p],i)=>`<div class="card"><div class="hd"><h3>${esc
 
 // ===== Checklist =====
 const CL=[
- ['Salvar o arquivo do site','No Claude, peça o arquivo final (aba 3, último comando). Baixe ou copie o código e salve como index.html no seu computador.'],
+ ['Salvar o arquivo do site','No Claude, peça o arquivo final (aba 2, último comando "Receber o arquivo final"). Baixe ou copie o código e salve como index.html no seu computador.'],
  ['Criar uma conta no GitHub','Entre em github.com e crie uma conta grátis. Escolha um nome de usuário curto, de preferência o nome da loja: ele vira o endereço do site.'],
  ['Criar o repositório do site','Clique em "New repository" e dê o nome SEUUSUARIO.github.io, com o seu usuário exato. Deixe como Public e crie.'],
  ['Enviar o site','No repositório, clique em "Add file" > "Upload files", arraste o index.html (e a pasta fotos, se tiver) e clique em "Commit changes".'],
@@ -228,7 +227,7 @@ cl();$('cl').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null
 
 // ===== cópia e abas =====
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const pre=$(b.dataset.copy);const ok=await copy(pre.textContent,null,pre);b.textContent=ok?'Copiado!':'Selecionado';setTimeout(()=>b.textContent=b.dataset.copy==='pm'?'Copiar prompt':'Copiar',2000)});
-function route(){const t=(location.hash||'#ficha').slice(1);const v=['ficha','prompt','ajustes','checklist'].includes(t)?t:'ficha';
+function route(){const t=(location.hash||'#ficha').slice(1);const v=['ficha','ajustes','checklist'].includes(t)?t:'ficha';
  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+v));document.querySelectorAll('.tab').forEach(a=>a.setAttribute('aria-selected',a.dataset.t===v))}
 addEventListener('hashchange',route);route();
 }
