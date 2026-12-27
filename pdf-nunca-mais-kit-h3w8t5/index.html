@@ -88,28 +88,15 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 16px 40px}fo
 </section>
 
 <section class="pane" id="p-agenda">
-<p class="lead">É aqui que a mágica acontece: a cliente agenda no site, o horário aparece na sua <b>Agenda do Google</b> e fica anotado numa <b>planilha</b>. Faça isto uma vez só, no Google que você usa no dia a dia.</p>
-<div class="tip">Faça esta parte no <b>computador</b>. No celular o Google esconde alguns botões. Leva uns 15 minutos.</div>
-
-<h2>Primeiro, os seus horários</h2>
-<div class="card">
-<p style="margin:0 0 14px;color:var(--mute)">Marque os dias que você atende e escolha o horário. Faz pausa para o almoço? Marque <b>Pausa para almoço</b> e escolha o horário da pausa: nesse tempo ninguém consegue agendar.</p>
-<div class="days" id="dias"></div>
-<div class="days" style="margin-top:16px">
-<div class="day"><span>Intervalo</span><select id="cInt"><option value="15">Horários de 15 em 15 min</option><option value="30" selected>Horários de 30 em 30 min</option><option value="60">Horários de 1 em 1 hora</option></select></div>
-<div class="day"><span>Antecedência</span><select id="cAnt"><option value="1">Agendar com 1 hora de antecedência</option><option value="2" selected>Agendar com 2 horas de antecedência</option><option value="12">Agendar com 12 horas de antecedência</option><option value="24">Agendar só a partir do dia seguinte</option></select></div>
-<div class="day"><span>Agenda aberta</span><select id="cDias"><option value="15">Para os próximos 15 dias</option><option value="30" selected>Para os próximos 30 dias</option><option value="60">Para os próximos 60 dias</option></select></div>
-</div>
-</div>
-
-<h2>Agora, siga os passos</h2>
+<p class="lead">É aqui que a mágica acontece: a cliente agenda no site, o horário aparece na sua <b>Agenda do Google</b> e fica anotado numa <b>planilha</b>. Você faz isto uma vez só, no Google que usa no dia a dia.</p>
+<div class="tip">Dá para fazer pelo celular. Use o <b>Chrome</b>, e não o aplicativo do Planilhas. Leva uns 10 minutos.</div>
 <div class="card"><ol class="st">
-<li><b>Crie a planilha</b><p>Entre no seu Google e abra <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a>. Clique em "Planilha sem título" e dê o nome <b>Agenda do site</b>.</p></li>
-<li><b>Abra o Apps Script</b><p>No menu da planilha, clique em <b>Extensões › Apps Script</b>. Abre uma página nova com um código pequeno.</p></li>
-<li><b>Cole o código da agenda</b><p>Apague tudo o que estiver lá. Toque em <b>Copiar código</b> aqui embaixo e cole. Ele já vai com os horários que você escreveu acima. Clique no ícone de disquete para salvar.</p>
-<div class="hd" style="margin-top:10px"><span style="color:var(--mute);font-size:14px">Código da agenda</span><button class="btn s" type="button" id="cpGs">Copiar código</button></div><pre id="gs" style="max-height:220px"></pre></li>
-<li><b>Autorize uma vez</b><p>Lá em cima, ao lado de "Executar", escolha a função <b>instalar</b> e clique em <b>Executar</b>. O Google pede permissão: clique em <b>Revisar permissões</b>, escolha a sua conta, depois <b>Avançado › Acessar (não seguro)</b> e <b>Permitir</b>. Esse aviso aparece porque o código é seu e não passou pela revisão do Google. Ele só mexe na sua planilha e na sua agenda.</p></li>
+<li><b>Pegue a sua planilha pronta</b><p>Toque no botão, entre no seu Google se ele pedir e toque em <b>Fazer uma cópia</b>. A planilha já vem com tudo instalado.</p>
+<a class="btn" href="https://docs.google.com/spreadsheets/d/1PVZ6NCPv36yA62FgOinQt0Vjl8ixh2qKlQz2ke-zk4c/copy" target="_blank" rel="noopener" style="margin-top:10px">Fazer minha cópia</a></li>
+<li><b>Coloque os seus horários</b><p>Na aba <b>Horários</b> da sua cópia, escreva para cada dia: se atende (Sim ou Não), que horas começa e termina e, se tiver, o horário do almoço. Embaixo, ajuste de quantos em quantos minutos aparecem os horários, a antecedência mínima e para quantos dias a agenda fica aberta.</p></li>
+<li><b>Abra o Apps Script</b><p>No computador: menu <b>Extensões › Apps Script</b>. No celular: nos três pontinhos do Chrome, marque <b>Versão para computador</b>. Aí aparece o menu <b>Extensões › Apps Script</b>.</p></li>
 <li><b>Publique a agenda</b><p>Clique em <b>Implantar › Nova implantação</b>. Na engrenagem, escolha <b>App da Web</b>. Em "Executar como", deixe <b>Eu</b>. Em "Quem pode acessar", escolha <b>Qualquer pessoa</b>. Clique em <b>Implantar</b>.</p></li>
+<li><b>Autorize uma vez</b><p>O Google pede permissão: clique em <b>Autorizar acesso</b>, escolha a sua conta, depois <b>Avançado › Acessar Agenda do site (não seguro)</b> e <b>Permitir</b>. Esse aviso aparece porque o código é seu e não passou pela revisão do Google. Ele só mexe na sua planilha e na sua agenda.</p></li>
 <li><b>Cole o link aqui</b><p>Copie o <b>URL do app da Web</b> (começa com <code>https://script.google.com/macros/s/</code>) e cole aqui embaixo. Ele vai sozinho para a sua Ficha.</p>
 <input id="apiAg" placeholder="https://script.google.com/macros/s/..." autocomplete="off" style="margin-top:10px">
 <button class="btn" type="button" id="voltaFicha" style="margin-top:12px">Pronto, voltar para a Ficha e terminar</button></li>
@@ -117,10 +104,10 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 16px 40px}fo
 
 <h2>No dia a dia</h2>
 <div class="card"><ol class="st">
+<li><b>Mudar os horários</b><p>É só mudar a aba <b>Horários</b> da planilha, até pelo aplicativo no celular. Vale na hora, sem mexer em mais nada.</p></li>
 <li><b>Folga, feriado ou curso</b><p>Crie um evento de <b>dia inteiro</b> na sua Agenda do Google. O dia some do site.</p></li>
-<li><b>Bloquear um horário</b><p>Crie um evento normal naquele horário (almoço, compromisso, cliente que marcou pelo WhatsApp). O horário some do site.</p></li>
+<li><b>Bloquear um horário</b><p>Crie um evento normal naquele horário (compromisso, cliente que marcou pelo WhatsApp). O horário some do site.</p></li>
 <li><b>Cliente desmarcou</b><p>Apague o evento na agenda. O horário volta a aparecer no site e a planilha marca como "cancelado".</p></li>
-<li><b>Mudar os horários de atendimento</b><p>Mude os horários acima, copie o código de novo e cole no Apps Script no lugar do antigo. Depois clique em <b>Implantar › Gerenciar implantações</b>, no lápis, em Versão escolha <b>Nova versão</b> e <b>Implantar</b>. O link continua o mesmo.</p></li>
 </ol></div>
 </section>
 
@@ -229,7 +216,7 @@ const STEPS=[
  {t:'Depoimentos e galeria',d:'Elogios reais e fotos dos seus trabalhos são o que mais convence. Se ainda não tiver, pode pular.',q:[
   ['depo','Depoimentos reais (nome + texto, com permissão da cliente)','Camila: "Amei o resultado, durou muito!"',null,false,true],
   ['galeria','Vai querer galeria de trabalhos?','Escolhendo "Agora não", você já vai para o último passo.',['Sim, vou colocar fotos dos meus trabalhos','Agora não']]]},
- {t:'Ligar a agenda',d:'Agora é a hora de fazer a agenda do Google (aba 2). Leva uns 15 minutos no computador, e no final você volta direto para cá. Quer criar o site antes? Deixe em branco: ele sai em modo demonstração, e você liga a agenda depois pela aba 3, Ajustes.',q:[
+ {t:'Ligar a agenda',d:'Agora é a hora de fazer a agenda do Google (aba 2). Leva uns 10 minutos, dá para fazer pelo celular, e no final você volta direto para cá. Quer criar o site antes? Deixe em branco: ele sai em modo demonstração, e você liga a agenda depois pela aba 3, Ajustes.',q:[
   ['api','Link da agenda (URL do app da Web)','https://script.google.com/macros/s/...']]}
 ];
 const KEY='pnm-ficha';let A=load(KEY),cur=0;
@@ -267,39 +254,10 @@ $('next').addEventListener('click',()=>{if(cur<STEPS.length-1){cur++;show();scro
 show();
 
 // ===== Agenda do Google =====
-const GS="/* =====================================================================\n   PDF NUNCA MAIS · Agenda online do seu site\n   Liga o site à sua planilha e à sua Agenda do Google.\n   ===================================================================== */\n\n// ===== EDITE AQUI =====================================================\nconst CONFIG = {\n  // Horário de atendimento de cada dia. Deixe [] no dia em que não atende.\n  // Pode ter pausa para almoço: ['09:00-12:00', '13:30-19:00']\n  HORARIOS: {\n    domingo: [],\n    segunda: ['09:00-18:00'],\n    terca:   ['09:00-18:00'],\n    quarta:  ['09:00-18:00'],\n    quinta:  ['09:00-18:00'],\n    sexta:   ['09:00-18:00'],\n    sabado:  ['09:00-13:00'],\n  },\n  INTERVALO: 30,          // de quantos em quantos minutos aparecem os horários\n  ANTECEDENCIA_HORAS: 2,  // a cliente só agenda com pelo menos X horas de antecedência\n  DIAS_A_FRENTE: 30,      // até quantos dias para frente a agenda fica aberta\n  AGENDA: 'primary',      // 'primary' = sua agenda principal do Google\n};\n// ======================================================================\n\nconst FUSO = 'America/Sao_Paulo';\nconst ABA = 'Agendamentos';\nconst COLUNAS = ['ID', 'Data', 'Hora', 'Cliente', 'WhatsApp', 'Serviço', 'Valor', 'Duração (min)', 'Status', 'Agendado em', 'Evento'];\nconst DIAS = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];\n\nfunction doGet(e) {\n  try {\n    const p = (e && e.parameter) || {};\n    if (p.acao === 'horarios') {\n      sincronizar_();\n      return json_({ ok: true, dias: horariosLivres_(Math.max(15, Math.min(600, Number(p.duracao) || 60))) });\n    }\n    return json_({ ok: true, msg: 'Agenda funcionando.' });\n  } catch (err) {\n    return json_({ ok: false, erro: 'Erro na agenda: ' + err.message });\n  }\n}\n\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  try {\n    lock.waitLock(20000);\n    const d = JSON.parse(e.postData.contents || '{}');\n    if (d.acao !== 'agendar') return json_({ ok: false, erro: 'Pedido inválido.' });\n    const data = String(d.data || ''), hora = String(d.hora || '');\n    const duracao = Math.max(15, Math.min(600, Number(d.duracao) || 60));\n    const nome = String(d.nome || '').trim().slice(0, 80);\n    const whats = String(d.whatsapp || '').trim().slice(0, 30);\n    const servicos = String(d.servicos || '').trim().slice(0, 300);\n    const total = Number(d.total) || 0;\n    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(data) || !/^\\d{2}:\\d{2}$/.test(hora)) return json_({ ok: false, erro: 'Data ou horário inválido.' });\n    if (nome.length < 2 || whats.replace(/\\D/g, '').length < 10) return json_({ ok: false, erro: 'Preencha seu nome e um WhatsApp com DDD.' });\n\n    const livres = horariosLivres_(duracao).find(x => x.date === data);\n    if (!livres || livres.times.indexOf(hora) < 0) return json_({ ok: false, erro: 'Esse horário acabou de ser ocupado. Escolha outro.' });\n\n    const inicio = quando_(data, hora), fim = new Date(inicio.getTime() + duracao * 60000);\n    const ev = agenda_().createEvent(servicos + ' · ' + nome, inicio, fim, {\n      description: 'Agendado pelo site\\nCliente: ' + nome + '\\nWhatsApp: ' + whats + '\\nServiço: ' + servicos + '\\nValor: R$ ' + total.toFixed(2).replace('.', ','),\n    });\n    ev.addPopupReminder(60);\n\n    const id = Utilities.getUuid().slice(0, 8);\n    aba_().appendRow([id, data, hora, nome, whats, servicos, total, duracao, 'confirmado',\n      Utilities.formatDate(new Date(), FUSO, 'yyyy-MM-dd HH:mm'), ev.getId()]);\n    return json_({ ok: true, id: id });\n  } catch (err) {\n    return json_({ ok: false, erro: 'Não conseguimos agendar agora. Tente de novo em instantes.' });\n  } finally {\n    try { lock.releaseLock(); } catch (x) {}\n  }\n}\n\n// ----- horários livres -----\nfunction horariosLivres_(duracao) {\n  const agora = new Date(), minimo = agora.getTime() + CONFIG.ANTECEDENCIA_HORAS * 3600000;\n  const hoje = Utilities.formatDate(agora, FUSO, 'yyyy-MM-dd');\n  const ini = quando_(hoje, '00:00'), fimJanela = new Date(ini.getTime() + (CONFIG.DIAS_A_FRENTE + 1) * 86400000);\n  const eventos = agenda_().getEvents(ini, fimJanela);\n  const ocupado = [], diaInteiro = {};\n  eventos.forEach(ev => {\n    if (ev.isAllDayEvent()) {\n      // evento de dia inteiro (folga, feriado, curso) fecha o dia\n      for (let t = ev.getAllDayStartDate().getTime(); t < ev.getAllDayEndDate().getTime(); t += 86400000)\n        diaInteiro[Utilities.formatDate(new Date(t + 43200000), FUSO, 'yyyy-MM-dd')] = true;\n    } else ocupado.push([ev.getStartTime().getTime(), ev.getEndTime().getTime()]);\n  });\n  const dias = [];\n  for (let i = 0; i <= CONFIG.DIAS_A_FRENTE; i++) {\n    const ymd = Utilities.formatDate(new Date(ini.getTime() + i * 86400000 + 43200000), FUSO, 'yyyy-MM-dd');\n    if (diaInteiro[ymd]) continue;\n    const semana = DIAS[Number(Utilities.formatDate(quando_(ymd, '12:00'), FUSO, 'u')) % 7];\n    const times = [];\n    (CONFIG.HORARIOS[semana] || []).forEach(faixa => {\n      const [a, b] = faixa.split('-').map(min_);\n      for (let m = a; m + duracao <= b; m += CONFIG.INTERVALO) {\n        const s = quando_(ymd, hm_(m)).getTime(), f = s + duracao * 60000;\n        if (s < minimo) continue;\n        if (ocupado.some(o => s < o[1] && f > o[0])) continue;\n        times.push(hm_(m));\n      }\n    });\n    if (times.length) dias.push({ date: ymd, times: times });\n  }\n  return dias;\n}\n\n// ----- se você apagar ou mudar o evento na Agenda, a planilha acompanha -----\nfunction sincronizar_() {\n  const sh = aba_(), n = sh.getLastRow();\n  if (n < 2) return;\n  const dados = sh.getRange(2, 1, n - 1, COLUNAS.length).getValues();\n  const hoje = Utilities.formatDate(new Date(), FUSO, 'yyyy-MM-dd'), cal = agenda_();\n  dados.forEach((r, i) => {\n    const data = r[1] instanceof Date ? Utilities.formatDate(r[1], FUSO, 'yyyy-MM-dd') : String(r[1]);\n    if (r[8] !== 'confirmado' || !r[10] || data < hoje) return;\n    const ev = cal.getEventById(r[10]);\n    if (!ev) { sh.getRange(i + 2, 9).setValue('cancelado'); return; }\n    const nd = Utilities.formatDate(ev.getStartTime(), FUSO, 'yyyy-MM-dd'), nh = Utilities.formatDate(ev.getStartTime(), FUSO, 'HH:mm');\n    if (nd !== data || nh !== String(r[2]).slice(0, 5)) sh.getRange(i + 2, 2, 1, 2).setValues([[nd, nh]]);\n  });\n}\n\n// ----- ajudantes -----\nfunction aba_() {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  let sh = ss.getSheetByName(ABA);\n  if (!sh) {\n    sh = ss.insertSheet(ABA, 0);\n    sh.getRange(1, 1, 1, COLUNAS.length).setValues([COLUNAS]).setFontWeight('bold');\n    sh.getRange('A:C').setNumberFormat('@');\n    sh.setFrozenRows(1);\n  }\n  return sh;\n}\nfunction agenda_() { return CONFIG.AGENDA === 'primary' ? CalendarApp.getDefaultCalendar() : CalendarApp.getCalendarById(CONFIG.AGENDA); }\nfunction quando_(ymd, hora) { return new Date(ymd + 'T' + hora + ':00-03:00'); }\nfunction min_(h) { const p = String(h).trim().split(':'); return Number(p[0]) * 60 + Number(p[1] || 0); }\nfunction hm_(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }\nfunction json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\n\n// Rode esta função uma vez pelo editor para autorizar e criar a aba \"Agendamentos\".\nfunction instalar() {\n  aba_();\n  agenda_().getEvents(new Date(), new Date(Date.now() + 86400000));\n  Logger.log('Pronto! A aba Agendamentos foi criada e a agenda está liberada.');\n}\n";
-const DIAS=[['segunda','Segunda',1,'09:00','18:00'],['terca','Terça',1,'09:00','18:00'],['quarta','Quarta',1,'09:00','18:00'],['quinta','Quinta',1,'09:00','18:00'],['sexta','Sexta',1,'09:00','18:00'],['sabado','Sábado',1,'09:00','13:00'],['domingo','Domingo',0,'09:00','13:00']];
-const HK='pnm-horarios2';let H=load(HK);
-const HORAS=[];for(let m=5*60;m<=23*60;m+=30)HORAS.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
-const selH=(nm,v)=>`<select data-h="${nm}" aria-label="${nm}">${HORAS.map(h=>`<option ${h===v?'selected':''}>${h}</option>`).join('')}</select>`;
-const cfgDia=([k,,on,ini,fim])=>Object.assign({on:!!on,ini,fim,alm:false,aIni:'12:00',aFim:'13:00'},H[k]||{});
-function rDias(){$('dias').innerHTML=DIAS.map(d=>{const [k,n]=d,c=cfgDia(d);return `<div class="dia ${c.on?'':'off'}" data-dia="${k}">
- <label class="sw"><input type="checkbox" data-c="on" ${c.on?'checked':''}><b>${n}</b><span class="mute">${c.on?'':'não atende'}</span></label>
- ${c.on?`<div class="hr">Das ${selH('ini',c.ini)} às ${selH('fim',c.fim)}</div>
- <label class="sw sm"><input type="checkbox" data-c="alm" ${c.alm?'checked':''}>Pausa para almoço</label>
- ${c.alm?`<div class="hr">Pausa das ${selH('aIni',c.aIni)} às ${selH('aFim',c.aFim)}</div>`:''}
- <button type="button" class="cp" data-copiar="${k}">Usar este horário em todos os dias marcados</button>`:''}</div>`}).join('')}
-['cInt','cAnt','cDias'].forEach(id=>{if(H[id])$(id).value=H[id]});
-function faixasDia(d){const c=cfgDia(d);if(!c.on||c.fim<=c.ini)return[];if(c.alm&&c.aIni>c.ini&&c.aFim<c.fim&&c.aFim>c.aIni)return[`${c.ini}-${c.aIni}`,`${c.aFim}-${c.fim}`];return[`${c.ini}-${c.fim}`]}
-function gs(){let c=GS;
- DIAS.forEach(d=>{const v=faixasDia(d);c=c.replace(new RegExp(`(\\n\\s*${d[0]}:\\s*)\\[[^\\]]*\\]`),`$1[${v.map(x=>`'${x}'`).join(', ')}]`)});
- c=c.replace(/INTERVALO: \d+/,'INTERVALO: '+$('cInt').value).replace(/ANTECEDENCIA_HORAS: \d+/,'ANTECEDENCIA_HORAS: '+$('cAnt').value).replace(/DIAS_A_FRENTE: \d+/,'DIAS_A_FRENTE: '+$('cDias').value);
- return c}
-function setDia(k,patch){const d=DIAS.find(x=>x[0]===k);H[k]=Object.assign(cfgDia(d),patch);save(HK,H)}
-$('dias').addEventListener('change',e=>{const box=e.target.closest('[data-dia]');if(!box)return;const k=box.dataset.dia;
- if(e.target.dataset.c){setDia(k,{[e.target.dataset.c]:e.target.checked});rDias()}else if(e.target.dataset.h){setDia(k,{[e.target.dataset.h]:e.target.value})}rGs()});
-$('dias').addEventListener('click',e=>{const b=e.target.closest('[data-copiar]');if(!b)return;const src=cfgDia(DIAS.find(x=>x[0]===b.dataset.copiar));
- DIAS.forEach(d=>{if(d[0]!==b.dataset.copiar&&cfgDia(d).on)setDia(d[0],{ini:src.ini,fim:src.fim,alm:src.alm,aIni:src.aIni,aFim:src.aFim})});rDias();rGs();b.textContent='Pronto, copiado para os outros dias'});
-rDias();
 $('apiAg').value=A.api||'';
 $('apiAg').addEventListener('input',e=>{A.api=e.target.value.trim();save(KEY,A)});
 $('voltaFicha').addEventListener('click',()=>{cur=STEPS.length-1;location.hash='#ficha';show();scrollTo(0,0)});
 addEventListener('hashchange',()=>{if(location.hash==='#agenda')$('apiAg').value=A.api||'';if(location.hash==='#ficha'||!location.hash)show()});
-function rGs(){$('gs').textContent=gs()}
-
-document.querySelector('#p-agenda').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){H[e.target.id]=e.target.value;save(HK,H);rGs()}});
-$('cpGs').addEventListener('click',async()=>{const ok=await copy(gs(),null,$('gs'));$('cpGs').textContent=ok?'Copiado!':'Selecionado';setTimeout(()=>$('cpGs').textContent='Copiar código',2000)});
-rGs();
 
 // ===== Ajustes =====
 const FIM=' Não mude mais nada. Me mande o index.html completo atualizado.';
