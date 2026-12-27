@@ -73,9 +73,8 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 16px 40px}fo
 <nav class="tabs" role="tablist">
 <a class="tab" href="#ficha" data-t="ficha" role="tab">1. Ficha do studio</a>
 <a class="tab" href="#agenda" data-t="agenda" role="tab">2. Agenda do Google</a>
-<a class="tab" href="#comando" data-t="comando" role="tab">3. Comando do site</a>
-<a class="tab" href="#ajustes" data-t="ajustes" role="tab">4. Ajustes</a>
-<a class="tab" href="#publicar" data-t="publicar" role="tab">5. Publicar e Raio-X</a>
+<a class="tab" href="#ajustes" data-t="ajustes" role="tab">3. Ajustes</a>
+<a class="tab" href="#publicar" data-t="publicar" role="tab">4. Publicar e Raio-X</a>
 </nav>
 </div></header>
 <main>
@@ -124,10 +123,7 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 16px 40px}fo
 </ol></div>
 </section>
 
-<section class="pane" id="p-comando">
-<p class="lead">Este é o comando que cria o seu site. O jeito mais fácil é preencher a Ficha (aba 1) e tocar em <b>Copiar tudo</b> no final: ele já junta a Ficha com este comando.</p>
-<div class="card"><div class="hd"><h3>Comando do site</h3><button class="btn s" data-copy="pm" type="button">Copiar comando</button></div><pre id="pm"></pre></div>
-</section>
+
 
 <section class="pane" id="p-ajustes">
 <p class="lead">Depois que o site ficar pronto, use estes comandos na <b>mesma conversa</b> do Claude. Copie, troque o que está entre colchetes e envie.</p>
@@ -191,7 +187,7 @@ No fim, me explique em poucos passos como trocar preços, fotos e o link da agen
 
 FICHA:
 {FICHA}`;
-$('pm').textContent=PROMPT.replace('{FICHA}','[cole aqui a Ficha preenchida]');
+
 
 // ===== Ficha =====
 const EXEMPLOS={
@@ -231,7 +227,7 @@ const STEPS=[
  {t:'Depoimentos e galeria',d:'Elogios reais e fotos dos seus trabalhos são o que mais convence. Se ainda não tiver, pode pular.',q:[
   ['depo','Depoimentos reais (nome + texto, com permissão da cliente)','Camila: "Amei o resultado, durou muito!"',null,false,true],
   ['galeria','Vai querer galeria de trabalhos?','Escolhendo "Agora não", você já vai para o último passo.',['Sim, vou colocar fotos dos meus trabalhos','Agora não']]]},
- {t:'Ligar a agenda',d:'Agora é a hora de fazer a agenda do Google (aba 2). Leva uns 15 minutos no computador, e no final você volta direto para cá. Quer criar o site antes? Deixe em branco: ele sai em modo demonstração, e você liga a agenda depois pela aba 4.',q:[
+ {t:'Ligar a agenda',d:'Agora é a hora de fazer a agenda do Google (aba 2). Leva uns 15 minutos no computador, e no final você volta direto para cá. Quer criar o site antes? Deixe em branco: ele sai em modo demonstração, e você liga a agenda depois pela aba 3, Ajustes.',q:[
   ['api','Link da agenda (URL do app da Web)','https://script.google.com/macros/s/...']]}
 ];
 const KEY='pnm-ficha';let A=load(KEY),cur=0;
@@ -246,7 +242,7 @@ function field([k,l,ex,opts,multi,big,exs]){
 function show(){const s=STEPS[cur],last=cur===STEPS.length-1;
  $('stepTxt').textContent=`Passo ${cur+1} de ${STEPS.length}: ${s.t}`;$('bar').style.width=((cur+1)/STEPS.length*100)+'%';
  let h=`<p class="lead">${esc(s.d)}</p>`+s.q.map(field).join('');
- if(s.q.some(q=>q[0]==='galeria'))h+=`<div class="tip" id="galInfo" ${String(A.galeria||'').startsWith('Sim')?'':'hidden'}><b>Onde colocar as fotos?</b> Não é aqui. Separe de 6 a 12 fotos dos seus trabalhos no celular ou no computador. O Claude vai criar a galeria e te dar os nomes dos arquivos (trabalho-1.jpg, trabalho-2.jpg…). Na aba 5, Publicar, você salva as fotos com esses nomes numa pasta chamada fotos e envia junto com o site.</div>`;
+ if(s.q.some(q=>q[0]==='galeria'))h+=`<div class="tip" id="galInfo" ${String(A.galeria||'').startsWith('Sim')?'':'hidden'}><b>Onde colocar as fotos?</b> Não é aqui. Separe de 6 a 12 fotos dos seus trabalhos no celular ou no computador. O Claude vai criar a galeria e te dar os nomes dos arquivos (trabalho-1.jpg, trabalho-2.jpg…). Na aba 4, Publicar, você salva as fotos com esses nomes numa pasta chamada fotos e envia junto com o site.</div>`;
  if(last&&!(A.api||'').trim())h=h.replace(`<p class="lead">${esc(s.d)}</p>`,`<p class="lead">${esc(s.d)}</p><a class="btn" href="#agenda" style="margin-bottom:14px">Fazer a agenda agora</a>`);
  if(last){const falt=STEPS.flatMap(x=>x.q).filter(([k])=>!(A[k]||'').trim()).length;
   h+=`<p class="lead">${falt?`${falt} campo(s) ficaram em branco. Tudo bem: o Claude pergunta o que precisar.`:'Tudo preenchido!'}</p>
@@ -323,7 +319,7 @@ $('aj').innerHTML=AJ.map(([t,p],i)=>`<div class="card"><div class="hd"><h3>${esc
 
 // ===== Publicar e Raio-X =====
 const CL=[
- ['Salvar o arquivo do site','No Claude, peça o arquivo final (último comando da aba 4). Baixe ou copie o código e salve com o nome index.html.'],
+ ['Salvar o arquivo do site','No Claude, peça o arquivo final (último comando da aba 3). Baixe ou copie o código e salve com o nome index.html.'],
  ['Separar as fotos','Crie uma pasta chamada fotos e salve as suas fotos com os nomes que o Claude passou. Prefira fotos em pé, bem iluminadas e com menos de 500 KB cada.'],
  ['Criar a conta no GitHub','Entre em github.com e crie uma conta grátis. O nome de usuário vira o endereço do site, então use o nome do studio, sem espaço (ex.: leticiadiasbeauty).'],
  ['Criar o repositório','Clique em "New repository" e dê o nome SEUUSUARIO.github.io, com o seu usuário exato. Deixe em Public e clique em Create repository.'],
@@ -358,7 +354,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-raiox]');i
  if(!r.n){alert('Preencha seus serviços na Ficha (passo 4) primeiro.');location.hash='#ficha';return}open(r.url,'_blank')});
 // ===== cópia e abas =====
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const pre=$(b.dataset.copy);const lbl=b.textContent;const ok=await copy(pre.textContent,null,pre);b.textContent=ok?'Copiado!':'Selecionado';setTimeout(()=>b.textContent=lbl,2000)});
-const TABS=['ficha','agenda','comando','ajustes','publicar'];
+const TABS=['ficha','agenda','ajustes','publicar'];
 function route(){const t=(location.hash||'#ficha').slice(1);const v=TABS.includes(t)?t:'ficha';
  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+v));document.querySelectorAll('.tab').forEach(a=>a.setAttribute('aria-selected',a.dataset.t===v))}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
