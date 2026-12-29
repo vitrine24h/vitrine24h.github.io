@@ -25,6 +25,7 @@ section.w{padding:56px 18px}
 .tag{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#video.vert{aspect-ratio:9/16;max-width:380px}#video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','4682761498610393');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4682761498610393&ev=PageView&noscript=1" alt=""></noscript>
@@ -242,7 +243,7 @@ footer{text-align:center;padding:30px 18px 50px;color:var(--mute);font-size:14px
    VIDEO_URL: link do vídeo no YouTube ou Vimeo (ex.: https://youtu.be/abc123).
    ========================================================== */
 const LINK_CHECKOUT = 'https://pay.kiwify.com.br/OAD1933';
-const VIDEO_URL = '';
+const VIDEO_URL = '/videos/pdf-nunca-mais.mp4';
 
 if (LINK_CHECKOUT !== '#') for (const a of document.querySelectorAll('a.btn')) a.href = LINK_CHECKOUT;
 for (const a of document.querySelectorAll('a.btn')) a.addEventListener('click', () => { if (LINK_CHECKOUT !== '#') try { fbq('track', 'InitiateCheckout', {value:47, currency:'BRL'}); } catch(e) {} });
@@ -252,6 +253,7 @@ const embed = u => {
   return '';
 };
 const src = VIDEO_URL && embed(VIDEO_URL);
+if (/\.mp4(\?|$)/.test(VIDEO_URL)) { const v = document.getElementById('video'); v.classList.add('vert'); v.innerHTML = ''; const el = document.createElement('video'); el.src = VIDEO_URL; el.poster = VIDEO_URL.replace(/\.mp4.*/, '.jpg'); el.controls = true; el.playsInline = true; el.preload = 'metadata'; el.setAttribute('playsinline', ''); v.appendChild(el); }
 if (src) { const f = document.createElement('iframe'); f.src = src; f.title = 'Demonstração do PDF Nunca Mais'; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; const v = document.getElementById('video'); v.innerHTML = ''; v.appendChild(f); }
 }
 </script>

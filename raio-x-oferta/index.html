@@ -26,6 +26,7 @@ section.w{padding:50px 18px}
 .tag{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#video.vert{aspect-ratio:9/16;max-width:380px}#video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','4682761498610393');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4682761498610393&ev=PageView&noscript=1" alt=""></noscript>
@@ -206,7 +207,7 @@ footer{text-align:center;padding:30px 18px 50px;color:var(--mute);font-size:14px
    CONFIGURAÇÃO DA PÁGINA
    VIDEO_URL: link do vídeo no YouTube ou Vimeo (ex.: https://youtu.be/abc123).
    ========================================================== */
-const VIDEO_URL = '';
+const VIDEO_URL = '/videos/raio-x-oferta.mp4';
 
 const embed = u => {
   let m = u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); if (m) return `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1`;
@@ -214,6 +215,7 @@ const embed = u => {
   return '';
 };
 const src = VIDEO_URL && embed(VIDEO_URL);
+if (/\.mp4(\?|$)/.test(VIDEO_URL)) { const v = document.getElementById('video'); v.classList.add('vert'); v.innerHTML = ''; const el = document.createElement('video'); el.src = VIDEO_URL; el.poster = VIDEO_URL.replace(/\.mp4.*/, '.jpg'); el.controls = true; el.playsInline = true; el.preload = 'metadata'; el.setAttribute('playsinline', ''); v.appendChild(el); }
 if (src) {
   const f = document.createElement('iframe');
   f.src = src; f.title = 'Vídeo do Raio-X do Lucro'; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
